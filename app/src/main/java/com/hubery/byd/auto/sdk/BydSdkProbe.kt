@@ -1,0 +1,536 @@
+package com.hubery.byd.auto.sdk
+
+import android.content.Context
+import android.content.pm.PackageInfo
+import android.content.pm.PackageManager
+import android.os.Build
+import android.os.Environment
+import android.util.Log
+import com.hubery.byd.auto.BuildConfig
+import com.hubery.byd.auto.FakeContext
+import com.hubery.byd.auto.util.VehicleSystemInfo
+import java.io.File
+import java.lang.reflect.Field
+import java.lang.reflect.Method
+import java.lang.reflect.Modifier
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+/**
+ * 只读 SDK 探针：把当前车机上 BYD 车控 SDK 的类、方法、字段常量与权限状态 dump 成文本，
+ * 供 DiLink3 适配分析使用。探针只调用 getInstance 与只读 getter，绝不调用任何 setter。
+ */
+object BydSdkProbe {
+    const val TAG = "BydSdkProbe"
+    private const val FILE_NAME = "sdk-probe.txt"
+    private const val PUBLIC_DIR = "Download/HuberyBYDAuto"
+
+    data class Result(
+        val report: String,
+        val savedPaths: List<String>
+    )
+
+    private val prefixes = listOf(
+        "bydservice.android.hardware.bydauto.",
+        "android.hardware.bydauto."
+    )
+
+    private val deviceClasses = listOf(
+        "ac.BYDAutoAcDevice",
+        "bodywork.BYDAutoBodyworkDevice",
+        "setting.BYDAutoSettingDevice",
+        "doorlock.BYDAutoDoorLockDevice",
+        "light.BYDAutoLightDevice",
+        "tyre.BYDAutoTyreDevice",
+        "pm2p5.BYDAutoPM2p5Device",
+        "engine.BYDAutoEngineDevice"
+    )
+
+    private val extraClasses = listOf(
+        "bydservice.android.hardware.bydauto.BYDAutoDevice",
+        "android.hardware.bydauto.BYDAutoDevice",
+        "bydservice.android.hardware.bydauto.ac.AbsBYDAutoAcListener",
+        "bydservice.android.hardware.IBYDAutoListener",
+        "android.hardware.bydauto.AbsBYDAutoListener",
+        "bydservice.android.hardware.bydauto.AbsBYDAutoListener"
+    )
+
+    private val bydPermissions = listOf(
+        "android.permission.BYDAUTO_AC_COMMON",
+        "android.permission.BYDAUTO_AC_GET",
+        "android.permission.BYDAUTO_AC_SET",
+        "android.permission.BYDAUTO_BODYWORK_COMMON",
+        "android.permission.BYDAUTO_BODYWORK_GET",
+        "android.permission.BYDAUTO_BODYWORK_SET",
+        "android.permission.BYDAUTO_DOOR_LOCK_COMMON",
+        "android.permission.BYDAUTO_DOOR_LOCK_GET",
+        "android.permission.BYDAUTO_DOOR_LOCK_SET",
+        "android.permission.BYDAUTO_SETTING_COMMON",
+        "android.permission.BYDAUTO_SETTING_GET",
+        "android.permission.BYDAUTO_SETTING_SET",
+        "android.permission.BYDAUTO_TYRE_COMMON",
+        "android.permission.BYDAUTO_TYRE_GET",
+        "android.permission.BYDAUTO_TYRE_SET",
+        "android.permission.BYDAUTO_LIGHT_COMMON",
+        "android.permission.BYDAUTO_LIGHT_GET",
+        "android.permission.BYDAUTO_LIGHT_SET",
+        "android.permission.BYDAUTO_PM2P5_COMMON",
+        "android.permission.BYDAUTO_ENGINE_COMMON"
+    )
+
+    private val relevantPackages = listOf(
+        "com.byd.autovoice",
+        "com.byd.airconditioning",
+        "com.byd.avc",
+        "com.byd.autoservice",
+        "com.byd.remote",
+        "com.byd.launcher"
+    )
+
+    /** 每个设备类只测这些无副作用的只读 getter，避免触碰 setter。 */
+    private val readOnlyGetters: Map<String, List<Pair<String, Int>>> = mapOf(
+        "BYDAutoAcDevice" to listOf(
+            "getAcStartState" to 0,
+            "getAcWindLevel" to 0,
+            "getAcWindMode" to 0,
+            "getAcCycleMode" to 0,
+            "getAcCompressorMode" to 0,
+            "getAcVentilationState" to 0,
+            "getRearAcStartState" to 0,
+            "getTemprature" to 1,
+            "getAcDefrostState" to 1
+        ),
+        "BYDAutoBodyworkDevice" to listOf(
+            "getDoorState" to 1,
+            "getAlarmState" to 0,
+            "getBatteryPowerValue" to 0,
+            "getBatteryVoltageLevel" to 0,
+            "getPowerLevel" to 0,
+            "getEnergyType" to 0,
+            "getAutoSystemState" to 0
+        ),
+        "BYDAutoSettingDevice" to listOf(
+            "getSteeringWheelHeatingState" to 0,
+            "getSeatHeatingState" to 1,
+            "getSeatVentilatingState" to 1,
+            "getEnergyFeedback" to 0,
+            "getSOCTarget" to 0,
+            "getChargingPort" to 0,
+            "getRearAcOnlineState" to 0,
+            "getDualTempAreaAcOnlineState" to 0
+        ),
+        "BYDAutoDoorLockDevice" to listOf(
+            "getDoorLockStatus" to 1
+        ),
+        "BYDAutoLightDevice" to listOf(
+            "getDayTimeLightState" to 0
+        ),
+        "BYDAutoTyreDevice" to listOf(
+            "getTyrePressureValue" to 1
+        ),
+        "BYDAutoPM2p5Device" to listOf(
+            "getPM2p5Value" to 0,
+            "getPM2p5Level" to 0,
+            "getPM2p5OnlineState" to 0
+        ),
+        "BYDAutoEngineDevice" to listOf(
+            "getEngineVoiceSimulatorState" to 0
+        )
+    )
+
+    @JvmStatic
+    fun run(context: Context): Result {
+        val appContext = context.applicationContext ?: context
+        val report = buildString {
+            appendLine("==== Hubery BYD SDK Probe ====")
+            appendLine("time=${SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date())}")
+            appendEnvironment(appContext, this)
+            appendPackages(appContext, this)
+            appendPermissions(appContext, this)
+            appendClasses(appContext, this)
+            appendLine()
+            appendLine("==== 探针结束（只读，未发送任何控制指令）====")
+        }
+        val savedPaths = saveReport(appContext, report)
+        logReport(report, savedPaths)
+        return Result(report, savedPaths)
+    }
+
+    /** 在后台线程运行探针，回调也在后台线程触发。 */
+    @JvmStatic
+    fun runAsync(context: Context, onDone: ((Result) -> Unit)? = null) {
+        val appContext = context.applicationContext ?: context
+        Thread({
+            val result = try {
+                run(appContext)
+            } catch (t: Throwable) {
+                Log.e(TAG, "探针异常", t)
+                Result("PROBE_CRASH: ${describeChain(t)}", emptyList())
+            }
+            onDone?.invoke(result)
+        }, "BydSdkProbe").apply { isDaemon = true }.start()
+    }
+
+    private fun appendEnvironment(context: Context, sb: StringBuilder) {
+        sb.appendLine()
+        sb.appendLine("==== 1. 环境 ====")
+        sb.appendLine("android.release=${Build.VERSION.RELEASE}")
+        sb.appendLine("android.sdk=${Build.VERSION.SDK_INT}")
+        sb.appendLine("build.manufacturer=${Build.MANUFACTURER}")
+        sb.appendLine("build.brand=${Build.BRAND}")
+        sb.appendLine("build.model=${Build.MODEL}")
+        sb.appendLine("build.device=${Build.DEVICE}")
+        sb.appendLine("build.board=${Build.BOARD}")
+        sb.appendLine("app.package=${context.packageName}")
+        sb.appendLine("app.versionName=${BuildConfig.VERSION_NAME}")
+        sb.appendLine("app.versionCode=${BuildConfig.VERSION_CODE}")
+        sb.appendLine("app.channel=${BuildConfig.CHANNEL}")
+        try {
+            VehicleSystemInfo.capture().toDiagnosticLines().forEach { sb.appendLine(it) }
+        } catch (t: Throwable) {
+            sb.appendLine("vehicle.info.error=${describeChain(t)}")
+        }
+    }
+
+    private fun appendPackages(context: Context, sb: StringBuilder) {
+        sb.appendLine()
+        sb.appendLine("==== 2. 相关系统包 ====")
+        val pm = context.packageManager
+        relevantPackages.forEach { pkg ->
+            val found = try {
+                @Suppress("DEPRECATION")
+                pm.getPackageInfo(pkg, 0)
+                true
+            } catch (_: Throwable) {
+                false
+            }
+            sb.appendLine("package.$pkg=${if (found) "FOUND" else "NOT_FOUND"}")
+        }
+    }
+
+    private fun appendPermissions(context: Context, sb: StringBuilder) {
+        sb.appendLine()
+        sb.appendLine("==== 3. 权限状态 ====")
+        bydPermissions.forEach { perm ->
+            val state = try {
+                if (context.checkSelfPermission(perm) == PackageManager.PERMISSION_GRANTED) {
+                    "GRANTED"
+                } else {
+                    "DENIED"
+                }
+            } catch (t: Throwable) {
+                "ERROR:${t.javaClass.simpleName}"
+            }
+            sb.appendLine("perm.$perm=$state")
+        }
+        sb.appendLine("---- 清单声明权限与授予标志 ----")
+        try {
+            @Suppress("DEPRECATION")
+            val info = context.packageManager.getPackageInfo(
+                context.packageName,
+                PackageManager.GET_PERMISSIONS
+            )
+            val requested = info.requestedPermissions ?: emptyArray()
+            val flags = info.requestedPermissionsFlags ?: IntArray(0)
+            requested.forEachIndexed { index, perm ->
+                val granted = index < flags.size &&
+                    (flags[index] and PackageInfo.REQUESTED_PERMISSION_GRANTED) != 0
+                sb.appendLine("declared.$perm=${if (granted) "GRANTED" else "DENIED"}")
+            }
+        } catch (t: Throwable) {
+            sb.appendLine("declared.error=${describeChain(t)}")
+        }
+    }
+
+    private fun appendClasses(context: Context, sb: StringBuilder) {
+        sb.appendLine()
+        sb.appendLine("==== 4. 候选类探测 ====")
+        val allClasses = buildList {
+            prefixes.forEach { prefix -> deviceClasses.forEach { add(prefix + it) } }
+            addAll(extraClasses)
+        }
+        allClasses.forEach { className ->
+            sb.appendLine()
+            sb.appendLine("---- class: $className ----")
+            val loaded = loadClass(className, context)
+            if (loaded == null) {
+                sb.appendLine("NOT_FOUND (Class.forName 与 context.classLoader 均失败)")
+                return@forEach
+            }
+            val (clazz, loaderLabel) = loaded
+            sb.appendLine("FOUND via $loaderLabel")
+            try {
+                appendClassStructure(clazz, sb)
+                val instance = tryCreateInstance(clazz, context, sb)
+                if (instance != null) {
+                    appendReadOnlyGetters(clazz, instance, sb)
+                }
+            } catch (t: Throwable) {
+                sb.appendLine("CLASS_PROBE_ERROR: ${describeChain(t)}")
+            }
+        }
+    }
+
+    private fun loadClass(className: String, context: Context): Pair<Class<*>, String>? {
+        try {
+            return Class.forName(className) to "default"
+        } catch (_: Throwable) {
+            // 继续尝试 context.classLoader
+        }
+        try {
+            return Class.forName(className, false, context.classLoader) to "context.classLoader"
+        } catch (_: Throwable) {
+            // 两种方式都找不到
+        }
+        return null
+    }
+
+    private fun appendClassStructure(clazz: Class<*>, sb: StringBuilder) {
+        sb.appendLine("classloader=${clazz.classLoader?.javaClass?.name ?: "bootstrap"}")
+        sb.appendLine("modifiers=${modifiersLabel(clazz.modifiers)}")
+        sb.appendLine("superclass=${clazz.superclass?.name}")
+        sb.appendLine("interfaces=${clazz.interfaces.joinToString { it.name }}")
+
+        val constructors = clazz.declaredConstructors
+        sb.appendLine("-- constructors (${constructors.size}) --")
+        constructors.forEach { c ->
+            sb.appendLine(
+                "  ${modifiersLabel(c.modifiers)} ${clazz.simpleName}" +
+                    "(${c.parameterTypes.joinToString { it.simpleName }})"
+            )
+        }
+
+        val methods = clazz.declaredMethods.sortedBy { it.name }
+        sb.appendLine("-- methods (${methods.size}) --")
+        methods.forEach { m ->
+            sb.appendLine(
+                "  ${modifiersLabel(m.modifiers)} ${m.name}" +
+                    "(${m.parameterTypes.joinToString { it.simpleName }}) : ${m.returnType.simpleName}"
+            )
+        }
+
+        val fields = clazz.declaredFields.sortedBy { it.name }
+        sb.appendLine("-- fields (${fields.size}) --")
+        fields.forEach { f ->
+            sb.appendLine(
+                "  ${modifiersLabel(f.modifiers)} ${f.type.simpleName} ${f.name}${fieldValue(f)}"
+            )
+        }
+    }
+
+    private fun modifiersLabel(modifiers: Int): String {
+        val parts = ArrayList<String>(4)
+        if (Modifier.isPublic(modifiers)) parts.add("public")
+        if (Modifier.isProtected(modifiers)) parts.add("protected")
+        if (Modifier.isPrivate(modifiers)) parts.add("private")
+        if (Modifier.isStatic(modifiers)) parts.add("static")
+        if (Modifier.isFinal(modifiers)) parts.add("final")
+        if (Modifier.isAbstract(modifiers)) parts.add("abstract")
+        if (Modifier.isSynchronized(modifiers)) parts.add("synchronized")
+        if (Modifier.isNative(modifiers)) parts.add("native")
+        return if (parts.isEmpty()) "package" else parts.joinToString(" ")
+    }
+
+    private fun fieldValue(field: Field): String {
+        if (!Modifier.isStatic(field.modifiers)) return ""
+        val type = field.type
+        val readable = type.isPrimitive ||
+            type == String::class.java ||
+            type == IntArray::class.java
+        if (!readable) return ""
+        return try {
+            field.isAccessible = true
+            when (val value = field.get(null)) {
+                null -> " = null"
+                is IntArray -> " = ${value.contentToString()}"
+                is String -> " = \"${value.take(80)}\""
+                else -> " = $value"
+            }
+        } catch (_: Throwable) {
+            " = <unreadable>"
+        }
+    }
+
+    private fun tryCreateInstance(clazz: Class<*>, context: Context, sb: StringBuilder): Any? {
+        sb.appendLine("-- getInstance 尝试 --")
+        val methods = clazz.declaredMethods.filter {
+            it.name.contains("getInstance") && Modifier.isStatic(it.modifiers)
+        }
+        if (methods.isEmpty()) {
+            sb.appendLine("  无静态 getInstance 方法")
+            return null
+        }
+        val fakeContext = FakeContext(context)
+        var instance: Any? = null
+        methods.forEach { method ->
+            val args = buildArgs(method, fakeContext)
+            if (args == null) {
+                sb.appendLine(
+                    "  SKIP ${method.name}(${method.parameterTypes.joinToString { it.simpleName }})" +
+                        " 参数类型无法构造"
+                )
+                return@forEach
+            }
+            try {
+                method.isAccessible = true
+                val result = method.invoke(null, *args)
+                sb.appendLine(
+                    "  OK ${method.name}(${method.parameterTypes.joinToString { it.simpleName }})" +
+                        " -> ${result?.javaClass?.name ?: "null"}"
+                )
+                if (instance == null && result != null) instance = result
+            } catch (t: Throwable) {
+                sb.appendLine(
+                    "  FAIL ${method.name}(${method.parameterTypes.joinToString { it.simpleName }})" +
+                        " -> ${describeChain(t)}"
+                )
+            }
+        }
+        return instance
+    }
+
+    private fun buildArgs(method: Method, fakeContext: FakeContext): Array<Any?>? {
+        val params = method.parameterTypes
+        val args = arrayOfNulls<Any?>(params.size)
+        for (i in params.indices) {
+            val type = params[i]
+            args[i] = when {
+                type.isAssignableFrom(FakeContext::class.java) -> fakeContext
+                type == Int::class.javaPrimitiveType || type == Integer::class.java -> 0
+                type == Boolean::class.javaPrimitiveType || type == java.lang.Boolean::class.java -> false
+                type == Long::class.javaPrimitiveType || type == java.lang.Long::class.java -> 0L
+                type == String::class.java -> ""
+                else -> return null
+            }
+        }
+        return args
+    }
+
+    private fun appendReadOnlyGetters(clazz: Class<*>, instance: Any, sb: StringBuilder) {
+        sb.appendLine("-- 只读 getter 测试 --")
+        val getters = readOnlyGetters[clazz.simpleName]
+        if (getters.isNullOrEmpty()) {
+            sb.appendLine("  (未配置该类只读 getter)")
+            return
+        }
+        getters.forEach { (name, argc) ->
+            val method = findReadOnlyMethod(clazz, name, argc)
+            if (method == null) {
+                sb.appendLine("  $name(argc=$argc) -> METHOD_NOT_FOUND")
+                return@forEach
+            }
+            val args: Array<Any?> = if (argc == 0) emptyArray() else arrayOf(1)
+            try {
+                method.isAccessible = true
+                val value = method.invoke(instance, *args)
+                sb.appendLine("  $name(${args.joinToString()}) -> ${formatValue(value)}")
+            } catch (t: Throwable) {
+                sb.appendLine("  $name(${args.joinToString()}) -> ERROR ${describeChain(t)}")
+            }
+        }
+    }
+
+    private fun findReadOnlyMethod(clazz: Class<*>, name: String, argc: Int): Method? {
+        val all = LinkedHashMap<String, Method>()
+        (clazz.methods.toList() + clazz.declaredMethods.toList()).forEach { method ->
+            val key = method.name + method.parameterTypes.joinToString { it.name }
+            all.putIfAbsent(key, method)
+        }
+        return all.values.firstOrNull { it.name == name && it.parameterTypes.size == argc }
+    }
+
+    private fun formatValue(value: Any?): String = when (value) {
+        null -> "null"
+        is IntArray -> "IntArray${value.contentToString()}"
+        is Array<*> -> "Array${value.contentToString()}"
+        is String -> "\"${value.take(120)}\""
+        else -> value.toString()
+    }
+
+    private fun describeChain(throwable: Throwable): String {
+        val sb = StringBuilder()
+        var current: Throwable? = throwable
+        var depth = 0
+        while (current != null && depth < 5) {
+            if (depth > 0) sb.append(" <- ")
+            sb.append(current.javaClass.name)
+            val message = current.message?.replace('\n', ' ')?.take(200)
+            if (!message.isNullOrBlank()) sb.append(": ").append(message)
+            current = current.cause
+            depth++
+        }
+        return sb.toString()
+    }
+
+    private fun saveReport(context: Context, report: String): List<String> {
+        val saved = mutableListOf<String>()
+        if (canWritePublicStorage(context)) {
+            try {
+                val dir = File(Environment.getExternalStorageDirectory(), PUBLIC_DIR)
+                if (dir.exists() || dir.mkdirs()) {
+                    val file = File(dir, FILE_NAME)
+                    file.writeText(report, Charsets.UTF_8)
+                    saved.add(file.absolutePath)
+                }
+            } catch (t: Throwable) {
+                Log.w(TAG, "写入公共目录失败", t)
+            }
+        }
+        try {
+            val dir = context.getExternalFilesDir(null)
+            if (dir != null) {
+                if (dir.exists() || dir.mkdirs()) {
+                    val file = File(dir, FILE_NAME)
+                    file.writeText(report, Charsets.UTF_8)
+                    saved.add(file.absolutePath)
+                }
+            }
+        } catch (t: Throwable) {
+            Log.w(TAG, "写入外部私有目录失败", t)
+        }
+        try {
+            val file = File(context.filesDir, FILE_NAME)
+            file.writeText(report, Charsets.UTF_8)
+            saved.add(file.absolutePath)
+        } catch (t: Throwable) {
+            Log.w(TAG, "写入内部目录失败", t)
+        }
+        return saved
+    }
+
+    private fun canWritePublicStorage(context: Context): Boolean {
+        return try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                Environment.isExternalStorageManager()
+            } else {
+                context.checkSelfPermission(android.Manifest.permission.WRITE_EXTERNAL_STORAGE) ==
+                    PackageManager.PERMISSION_GRANTED
+            }
+        } catch (_: Throwable) {
+            false
+        }
+    }
+
+    private fun logReport(report: String, savedPaths: List<String>) {
+        try {
+            Log.i(TAG, "===== SDK PROBE BEGIN =====")
+            savedPaths.forEach { Log.i(TAG, "saved: $it") }
+            report.lineSequence().forEach { line ->
+                if (line.length <= 3000) {
+                    Log.i(TAG, line)
+                } else {
+                    var start = 0
+                    while (start < line.length) {
+                        val end = minOf(start + 3000, line.length)
+                        Log.i(TAG, line.substring(start, end))
+                        start = end
+                    }
+                }
+            }
+            Log.i(TAG, "===== SDK PROBE END =====")
+        } catch (_: Throwable) {
+            // logcat 输出失败不影响文件保存
+        }
+    }
+}

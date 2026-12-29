@@ -132,11 +132,31 @@ object BYDReflectUtil {
             method.isAccessible = true
             method.invoke(null, FakeContext(context))
         } catch (_: ClassNotFoundException) {
+            FileLogger.e(TAG, "Class not found: $className")
             null
         } catch (error: Exception) {
-            FileLogger.e(TAG, "Failed to create BYD device from $className", error)
+            FileLogger.e(
+                TAG,
+                "Failed to create BYD device from $className: ${describeError(error)}",
+                error
+            )
             null
         }
+    }
+
+    private fun describeError(error: Throwable): String {
+        val sb = StringBuilder()
+        var current: Throwable? = error
+        var depth = 0
+        while (current != null && depth < 4) {
+            if (depth > 0) sb.append(" <- ")
+            sb.append(current.javaClass.name)
+            val message = current.message?.replace('\n', ' ')?.take(200)
+            if (!message.isNullOrBlank()) sb.append(": ").append(message)
+            current = current.cause
+            depth++
+        }
+        return sb.toString()
     }
 
     @JvmStatic

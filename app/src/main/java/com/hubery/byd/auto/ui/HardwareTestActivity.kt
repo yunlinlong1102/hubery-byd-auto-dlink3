@@ -12,6 +12,7 @@ import com.hubery.byd.auto.sdk.BYDAutoDoorLockDevice
 import com.hubery.byd.auto.sdk.BYDAutoLightDevice
 import com.hubery.byd.auto.sdk.BYDAutoSettingDevice
 import com.hubery.byd.auto.sdk.BYDAutoTyreDevice
+import com.hubery.byd.auto.sdk.BydSdkProbe
 import com.hubery.byd.auto.util.FileLogger
 
 class HardwareTestActivity : AppCompatActivity() {
@@ -46,6 +47,10 @@ class HardwareTestActivity : AppCompatActivity() {
         layout.addView(statusText)
 
         status("初始化完成。API是否可用:\nAC=${ac.isAvailable}\nDoor=${door.isAvailable}\nSetting=${setting.isAvailable}\nTyre=${tyre.isAvailable}\nLight=${light.isAvailable}")
+
+        addButton(layout, "【诊断】运行 SDK 探针（只读，不控车）") {
+            runSdkProbe()
+        }
 
         addButton(layout, "【空调】打开空调") {
             val ret = ac.start()
@@ -103,6 +108,30 @@ class HardwareTestActivity : AppCompatActivity() {
         addButton(layout, "【车灯】关闭日行灯") {
             val ret = light.setDayTimeLightState(0)
             status("关闭日行灯结果: $ret")
+        }
+    }
+
+    private fun runSdkProbe() {
+        status("SDK 探针运行中（后台线程，只读）…")
+        BydSdkProbe.runAsync(applicationContext) { result ->
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                val pathHint = result.savedPaths.firstOrNull()
+                    ?: "仅 logcat（tag=${BydSdkProbe.TAG}）"
+                statusText.text = buildString {
+                    appendLine("SDK 探针完成")
+                    appendLine("报告保存路径：")
+                    if (result.savedPaths.isEmpty()) {
+                        appendLine("  （文件均写入失败，仅 logcat tag=${BydSdkProbe.TAG}）")
+                    } else {
+                        result.savedPaths.forEach { appendLine("  $it") }
+                    }
+                    appendLine()
+                    append(result.report)
+                }
+                Toast.makeText(this, "探针完成，已保存：$pathHint", Toast.LENGTH_LONG).show()
+                FileLogger.i("HardwareTest", "[用户操作] SDK 探针完成，路径=$pathHint")
+            }
         }
     }
 

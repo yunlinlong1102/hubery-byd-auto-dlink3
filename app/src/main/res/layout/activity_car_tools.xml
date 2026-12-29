@@ -502,6 +502,21 @@
                                     android:text="@string/car_tools_open_setup_guide"
                                     android:textSize="11.5sp" />
                             </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:orientation="horizontal">
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btn_open_hardware_test"
+                                    style="@style/Widget.Hubery.Button.Secondary"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="40dp"
+                                    android:text="@string/car_tools_hardware_test"
+                                    android:textSize="11.5sp" />
+                            </LinearLayout>
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 

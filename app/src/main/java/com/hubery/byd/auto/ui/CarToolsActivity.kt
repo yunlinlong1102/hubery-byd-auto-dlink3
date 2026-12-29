@@ -58,6 +58,7 @@ class CarToolsActivity : BaseActivity() {
     private lateinit var btnGrantAll: MaterialButton
     private lateinit var btnOpenDevSettings: MaterialButton
     private lateinit var btnOpenSetupGuide: MaterialButton
+    private lateinit var btnOpenHardwareTest: MaterialButton
     private lateinit var btnRebootNormal: MaterialButton
     private lateinit var btnRebootBootloader: MaterialButton
     private lateinit var btnFilterAll: MaterialButton
@@ -99,6 +100,7 @@ class CarToolsActivity : BaseActivity() {
         btnGrantAll = findViewById(R.id.btn_grant_all)
         btnOpenDevSettings = findViewById(R.id.btn_open_dev_settings)
         btnOpenSetupGuide = findViewById(R.id.btn_open_setup_guide)
+        btnOpenHardwareTest = findViewById(R.id.btn_open_hardware_test)
         btnRebootNormal = findViewById(R.id.btn_reboot_normal)
         btnRebootBootloader = findViewById(R.id.btn_reboot_bootloader)
         btnFilterAll = findViewById(R.id.btn_filter_all)
@@ -113,6 +115,9 @@ class CarToolsActivity : BaseActivity() {
         btnOpenDevSettings.setOnClickListener { openDeveloperSettings() }
         btnOpenSetupGuide.setOnClickListener {
             startActivity(Intent(this, SetupGuideActivity::class.java))
+        }
+        btnOpenHardwareTest.setOnClickListener {
+            startActivity(Intent(this, HardwareTestActivity::class.java))
         }
         btnRebootNormal.setOnClickListener { confirmPowerAction(toBootloader = false) }
         btnRebootBootloader.setOnClickListener { confirmPowerAction(toBootloader = true) }
