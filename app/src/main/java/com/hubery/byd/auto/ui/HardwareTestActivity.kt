@@ -9,9 +9,12 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.hubery.byd.auto.sdk.BYDAutoAcDevice
 import com.hubery.byd.auto.sdk.BYDAutoDoorLockDevice
+import com.hubery.byd.auto.sdk.BYDAutoEnergyDevice
 import com.hubery.byd.auto.sdk.BYDAutoLightDevice
 import com.hubery.byd.auto.sdk.BYDAutoSettingDevice
+import com.hubery.byd.auto.sdk.BYDAutoStatisticDevice
 import com.hubery.byd.auto.sdk.BYDAutoTyreDevice
+import com.hubery.byd.auto.sdk.BydPlatformCompat
 import com.hubery.byd.auto.sdk.BydSdkProbe
 import com.hubery.byd.auto.util.FileLogger
 
@@ -21,6 +24,8 @@ class HardwareTestActivity : AppCompatActivity() {
     private lateinit var light: BYDAutoLightDevice
     private lateinit var setting: BYDAutoSettingDevice
     private lateinit var tyre: BYDAutoTyreDevice
+    private lateinit var energy: BYDAutoEnergyDevice
+    private lateinit var statistic: BYDAutoStatisticDevice
     private lateinit var statusText: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -31,6 +36,8 @@ class HardwareTestActivity : AppCompatActivity() {
         light = BYDAutoLightDevice(this)
         setting = BYDAutoSettingDevice(this)
         tyre = BYDAutoTyreDevice(this)
+        energy = BYDAutoEnergyDevice(this)
+        statistic = BYDAutoStatisticDevice(this)
 
         val scroll = ScrollView(this)
         val layout = LinearLayout(this).apply {
@@ -46,10 +53,18 @@ class HardwareTestActivity : AppCompatActivity() {
         }
         layout.addView(statusText)
 
-        status("初始化完成。API是否可用:\nAC=${ac.isAvailable}\nDoor=${door.isAvailable}\nSetting=${setting.isAvailable}\nTyre=${tyre.isAvailable}\nLight=${light.isAvailable}")
+        status("初始化完成。检测平台=${BydPlatformCompat.current().displayName}\nAPI是否可用:\nAC=${ac.isAvailable}\nDoor=${door.isAvailable}\nSetting=${setting.isAvailable}\nTyre=${tyre.isAvailable}\nLight=${light.isAvailable}\nEnergy=${energy.isAvailable}\nStatistic=${statistic.isAvailable}")
 
         addButton(layout, "【诊断】运行 SDK 探针（只读，不控车）") {
             runSdkProbe()
+        }
+
+        addButton(layout, "【诊断】尝试授予 BYD 权限（空调/车窗/灯/胎压/里程）") {
+            runPermissionRepair()
+        }
+
+        addButton(layout, "【读取】运行模式（HEV/EV）与总/EV/HEV里程") {
+            readEnergyAndMileage()
         }
 
         addButton(layout, "【空调】打开空调") {
@@ -131,6 +146,50 @@ class HardwareTestActivity : AppCompatActivity() {
                 }
                 Toast.makeText(this, "探针完成，已保存：$pathHint", Toast.LENGTH_LONG).show()
                 FileLogger.i("HardwareTest", "[用户操作] SDK 探针完成，路径=$pathHint")
+            }
+        }
+    }
+
+    private fun readEnergyAndMileage() {
+        val mode = energy.getEnergyMode()
+        val operation = energy.getOperationMode()
+        val mileage = statistic.getMileage()
+        status(
+            buildString {
+                appendLine("能量/里程读取：")
+                appendLine("Energy接口=${energy.isAvailable}，Statistic接口=${statistic.isAvailable}")
+                appendLine("运行模式 raw=$mode -> ${BYDAutoEnergyDevice.energyModeLabel(mode)}")
+                appendLine("驾驶模式 raw=$operation -> ${BYDAutoEnergyDevice.operationModeLabel(operation)}")
+                appendLine("总里程=${mileage.totalKm ?: "暂不可读取"}")
+                appendLine("EV里程=${mileage.evKm ?: "暂不可读取"}")
+                appendLine(
+                    "HEV里程=${mileage.hevKm ?: "暂不可读取"}" +
+                        if (mileage.hevComputed) "（总里程-EV里程推算）" else ""
+                )
+            }
+        )
+    }
+
+    private fun runPermissionRepair() {
+        status("正在尝试授予空调/车窗/灯光/胎压/里程模式 BYD 权限…")
+        BydSdkProbe.repairPermissionsAsync(applicationContext) { result ->
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                val pathHint = result.savedPaths.firstOrNull()
+                    ?: "仅 logcat（tag=${BydSdkProbe.TAG}）"
+                statusText.text = buildString {
+                    appendLine("BYD 权限诊断完成")
+                    appendLine("报告保存路径：")
+                    if (result.savedPaths.isEmpty()) {
+                        appendLine("  （文件均写入失败，仅 logcat tag=${BydSdkProbe.TAG}）")
+                    } else {
+                        result.savedPaths.forEach { appendLine("  $it") }
+                    }
+                    appendLine()
+                    append(result.report)
+                }
+                Toast.makeText(this, "权限诊断完成，已保存：$pathHint", Toast.LENGTH_LONG).show()
+                FileLogger.i("HardwareTest", "[用户操作] BYD 权限诊断完成，路径=$pathHint")
             }
         }
     }

@@ -62,6 +62,9 @@
     <uses-permission android:name="android.permission.BYDAUTO_INSTRUMENT_COMMON" />
     <uses-permission android:name="android.permission.BYDAUTO_SPEED_COMMON" />
     <uses-permission android:name="android.permission.BYDAUTO_ENERGY_COMMON" />
+    <uses-permission android:name="android.permission.BYDAUTO_ENERGY_GET" />
+    <uses-permission android:name="android.permission.BYDAUTO_STATISTIC_COMMON" />
+    <uses-permission android:name="android.permission.BYDAUTO_STATISTIC_GET" />
     <uses-permission android:name="android.permission.BYDAUTO_GEARBOX_COMMON" />
     <uses-permission android:name="android.permission.BYDAUTO_LOCATION_COMMON" />
     <uses-permission android:name="android.permission.BYDAUTO_PM2P5_COMMON" />

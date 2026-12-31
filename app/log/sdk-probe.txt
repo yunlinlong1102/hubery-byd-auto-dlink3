@@ -1,0 +1,2223 @@
+==== Hubery BYD SDK Probe ====
+time=2026-12-29 20:59:06
+
+==== 1. 环境 ====
+android.release=10
+android.sdk=29
+build.manufacturer=QUALCOMM
+build.brand=qti
+build.model=trinket for arm64
+build.device=trinket
+build.board=trinket
+app.package=com.hubery.byd.auto
+app.versionName=2.0.1
+app.versionCode=20001
+app.channel=community
+vehicle.dilinkVersion=13.1.22.2605271.1
+vehicle.mcuVersion=13.6.1.2604140.2
+vehicle.hardwareInfo=V03.E02.00.06
+vehicle.socBoard=trinket
+vehicle.boardPlatform=trinket
+vehicle.bootloaderLocked=0
+vehicle.vbmetaDeviceState=unlocked
+vehicle.verifiedBootState=orange
+vehicle.activeSlot=_a
+vehicle.adbTcpPort=5555
+vehicle.cryptoState=unencrypted
+
+==== 2. 相关系统包 ====
+package.com.byd.autovoice=FOUND
+package.com.byd.airconditioning=FOUND
+package.com.byd.avc=FOUND
+package.com.byd.autoservice=NOT_FOUND
+package.com.byd.remote=NOT_FOUND
+package.com.byd.launcher=NOT_FOUND
+
+==== 3. 权限状态 ====
+perm.android.permission.BYDAUTO_AC_COMMON=GRANTED
+perm.android.permission.BYDAUTO_AC_GET=DENIED
+perm.android.permission.BYDAUTO_AC_SET=DENIED
+perm.android.permission.BYDAUTO_BODYWORK_COMMON=GRANTED
+perm.android.permission.BYDAUTO_BODYWORK_GET=DENIED
+perm.android.permission.BYDAUTO_BODYWORK_SET=DENIED
+perm.android.permission.BYDAUTO_DOOR_LOCK_COMMON=GRANTED
+perm.android.permission.BYDAUTO_DOOR_LOCK_GET=DENIED
+perm.android.permission.BYDAUTO_DOOR_LOCK_SET=DENIED
+perm.android.permission.BYDAUTO_SETTING_COMMON=GRANTED
+perm.android.permission.BYDAUTO_SETTING_GET=DENIED
+perm.android.permission.BYDAUTO_SETTING_SET=DENIED
+perm.android.permission.BYDAUTO_TYRE_COMMON=GRANTED
+perm.android.permission.BYDAUTO_TYRE_GET=DENIED
+perm.android.permission.BYDAUTO_TYRE_SET=DENIED
+perm.android.permission.BYDAUTO_LIGHT_COMMON=GRANTED
+perm.android.permission.BYDAUTO_LIGHT_GET=DENIED
+perm.android.permission.BYDAUTO_LIGHT_SET=DENIED
+perm.android.permission.BYDAUTO_PM2P5_COMMON=GRANTED
+perm.android.permission.BYDAUTO_ENGINE_COMMON=DENIED
+---- 清单声明权限与授予标志 ----
+declared.android.permission.CAMERA=DENIED
+declared.android.permission.INTERNET=GRANTED
+declared.android.permission.ACCESS_WIFI_STATE=GRANTED
+declared.android.permission.ACCESS_NETWORK_STATE=GRANTED
+declared.android.permission.KILL_BACKGROUND_PROCESSES=GRANTED
+declared.android.permission.READ_EXTERNAL_STORAGE=GRANTED
+declared.android.permission.WRITE_SECURE_SETTINGS=GRANTED
+declared.android.permission.WRITE_EXTERNAL_STORAGE=GRANTED
+declared.android.permission.BLUETOOTH=GRANTED
+declared.android.permission.BLUETOOTH_ADMIN=GRANTED
+declared.android.permission.ACCESS_FINE_LOCATION=GRANTED
+declared.android.permission.SYSTEM_ALERT_WINDOW=DENIED
+declared.android.permission.REQUEST_INSTALL_PACKAGES=DENIED
+declared.android.permission.RECEIVE_BOOT_COMPLETED=GRANTED
+declared.android.permission.DEVICE_ACC=DENIED
+declared.android.permission.WAKE_LOCK=GRANTED
+declared.android.permission.BLUETOOTH_CONNECT=DENIED
+declared.android.permission.BLUETOOTH_SCAN=DENIED
+declared.android.permission.BLUETOOTH_ADVERTISE=DENIED
+declared.android.permission.GET_TASKS=GRANTED
+declared.android.permission.REAL_GET_TASKS=DENIED
+declared.android.permission.PACKAGE_USAGE_STATS=DENIED
+declared.android.permission.ACCESSIBILITY_SERVICE=DENIED
+declared.android.permission.RECORD_AUDIO=GRANTED
+declared.android.permission.FOREGROUND_SERVICE=GRANTED
+declared.android.permission.FOREGROUND_SERVICE_SPECIAL_USE=DENIED
+declared.android.permission.START_ACTIVITIES_FROM_BACKGROUND=DENIED
+declared.android.permission.CHANGE_WIFI_STATE=GRANTED
+declared.android.permission.MODIFY_AUDIO_SETTINGS=GRANTED
+declared.android.permission.MEDIA_CONTENT_CONTROL=DENIED
+declared.android.permission.MEDIA_CONTROL=DENIED
+declared.android.permission.QUERY_ALL_PACKAGES=DENIED
+declared.android.permission.READ_LOGS=GRANTED
+declared.android.permission.MANAGE_EXTERNAL_STORAGE=DENIED
+declared.android.permission.BYD_CAMERA=DENIED
+declared.android.permission.MODIFY_DAY_NIGHT_MODE=DENIED
+declared.android.permission.BYDAUTO_AC_COMMON=GRANTED
+declared.android.permission.BYDAUTO_AC_GET=DENIED
+declared.android.permission.BYDAUTO_AC_SET=DENIED
+declared.android.permission.BYDAUTO_BODYWORK_COMMON=GRANTED
+declared.android.permission.BYDAUTO_BODYWORK_GET=DENIED
+declared.android.permission.BYDAUTO_BODYWORK_SET=DENIED
+declared.android.permission.BYDAUTO_DOOR_LOCK_COMMON=GRANTED
+declared.android.permission.BYDAUTO_DOOR_LOCK_GET=DENIED
+declared.android.permission.BYDAUTO_DOOR_LOCK_SET=DENIED
+declared.android.permission.BYDAUTO_SETTING_COMMON=GRANTED
+declared.android.permission.BYDAUTO_SETTING_GET=DENIED
+declared.android.permission.BYDAUTO_SETTING_SET=DENIED
+declared.android.permission.BYDAUTO_TYRE_COMMON=GRANTED
+declared.android.permission.BYDAUTO_TYRE_GET=DENIED
+declared.android.permission.BYDAUTO_TYRE_SET=DENIED
+declared.android.permission.BYDAUTO_LIGHT_COMMON=GRANTED
+declared.android.permission.BYDAUTO_LIGHT_GET=DENIED
+declared.android.permission.BYDAUTO_LIGHT_SET=DENIED
+declared.android.permission.BYDAUTO_INSTRUMENT_COMMON=GRANTED
+declared.android.permission.BYDAUTO_SPEED_COMMON=GRANTED
+declared.android.permission.BYDAUTO_ENERGY_COMMON=GRANTED
+declared.android.permission.BYDAUTO_GEARBOX_COMMON=GRANTED
+declared.android.permission.BYDAUTO_LOCATION_COMMON=DENIED
+declared.android.permission.BYDAUTO_PM2P5_COMMON=GRANTED
+declared.android.permission.BYDAUTO_POWER_COMMON=DENIED
+declared.android.permission.BYDAUTO_RADIO_COMMON=DENIED
+declared.android.permission.BYDAUTO_REARVIEWMIRROR_COMMON=DENIED
+declared.android.permission.BYDAUTO_RESCUE_COMMON=DENIED
+declared.android.permission.BYDAUTO_SAFETYBELT_COMMON=DENIED
+declared.android.permission.BYDAUTO_SECURITY_COMMON=DENIED
+declared.android.permission.BYDAUTO_TEST_COMMON=DENIED
+declared.android.permission.BYDAUTO_VEHICLEDATA_COMMON=DENIED
+declared.android.permission.BYDAUTO_YUN_COMMON=DENIED
+declared.com.hubery.byd.auto.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION=GRANTED
+declared.android.permission.ACCESS_COARSE_LOCATION=DENIED
+
+==== 4. 候选类探测 ====
+
+---- class: bydservice.android.hardware.bydauto.ac.BYDAutoAcDevice ----
+NOT_FOUND (Class.forName 与 context.classLoader 均失败)
+
+---- class: bydservice.android.hardware.bydauto.bodywork.BYDAutoBodyworkDevice ----
+NOT_FOUND (Class.forName 与 context.classLoader 均失败)
+
+---- class: bydservice.android.hardware.bydauto.setting.BYDAutoSettingDevice ----
+NOT_FOUND (Class.forName 与 context.classLoader 均失败)
+
+---- class: bydservice.android.hardware.bydauto.doorlock.BYDAutoDoorLockDevice ----
+NOT_FOUND (Class.forName 与 context.classLoader 均失败)
+
+---- class: bydservice.android.hardware.bydauto.light.BYDAutoLightDevice ----
+NOT_FOUND (Class.forName 与 context.classLoader 均失败)
+
+---- class: bydservice.android.hardware.bydauto.tyre.BYDAutoTyreDevice ----
+NOT_FOUND (Class.forName 与 context.classLoader 均失败)
+
+---- class: bydservice.android.hardware.bydauto.pm2p5.BYDAutoPM2p5Device ----
+NOT_FOUND (Class.forName 与 context.classLoader 均失败)
+
+---- class: bydservice.android.hardware.bydauto.engine.BYDAutoEngineDevice ----
+NOT_FOUND (Class.forName 与 context.classLoader 均失败)
+
+---- class: android.hardware.bydauto.ac.BYDAutoAcDevice ----
+FOUND via default
+classloader=java.lang.BootClassLoader
+modifiers=public final
+superclass=android.hardware.bydauto.AbsBYDAutoDevice
+interfaces=
+-- constructors (1) --
+  private BYDAutoAcDevice(Context)
+-- methods (86) --
+  public enablePurificationFunctionPrompt(int) : int
+  public feelColdHot(int, int) : int
+  public get3daOnlineState() : int
+  public getAcCompressorManualSign() : int
+  public getAcCompressorMode() : int
+  public getAcControlMode() : int
+  public getAcCycleMode() : int
+  public getAcDefrostOnlineState() : int
+  public getAcDefrostState(int) : int
+  public getAcFaultNumShownState() : int
+  public getAcKeyActionState() : int
+  public getAcMaxCoolingState() : int
+  public getAcOnlineState() : int
+  public getAcPanelLockPromptState() : int
+  public getAcPromptBoxShownState() : int
+  public getAcPtcPreheatSignal() : int
+  public getAcRearPaneNotAvailableMenuState() : int
+  public getAcRearPanelLockState() : int
+  public getAcRemoteCtrlTime() : int
+  public getAcStartState() : int
+  public getAcSubBatteryTemperature() : int
+  public getAcTemperatureControlMode() : int
+  public getAcType() : int
+  public getAcVentilationState() : int
+  public getAcWarmState() : int
+  public getAcWarmTypeOnlineState() : int
+  public getAcWindLevel() : int
+  public getAcWindLevelManualSign() : int
+  public getAcWindMode() : int
+  public getAcWindModeManualSign() : int
+  public getAcWindModeNum() : int
+  public getAcWindModeShownState() : int
+  public getAirQualityCtrlMenuState() : int
+  public getAllStatus() : void
+  public getAutoCleanAirState() : int
+  public getDefrostRearConfig() : int
+  public getDevicetype() : int
+  public getFeatureList() : int[]
+  public getGetPermission() : String
+  public getHighTempAntivirusCountDown() : int
+  public getHighTempAntivirusState() : int
+  public static synchronized getInstance(Context) : BYDAutoAcDevice
+  public getQuickCleanAirState() : int
+  public getQuickCleanTip() : int
+  public getRearAcControlMode() : int
+  public getRearAcLockState() : int
+  public getRearAcMaxWindLevel() : int
+  public getRearAcStartState() : int
+  public getRearAcWindLevel() : int
+  public getRearAcWindMode() : int
+  public getSetPermission() : String
+  public getTemperatureUnit() : int
+  public getTemprature(int) : int
+  public getType() : int
+  public getVoiceCmdResult() : int
+  public hasFeature(String) : int
+  public postEvent(int, int, int, Object) : boolean
+  public qurAcAllStatus() : int
+  public registerListener(AbsBYDAutoAcListener) : void
+  public registerListener(AbsBYDAutoAcListener, int[]) : void
+  public reset(int, int) : int
+  public setAcCompressorMode(int, int) : int
+  public setAcControlMode(int, int) : int
+  public setAcCycleMode(int, int) : int
+  public setAcDefrostState(int, int, int) : int
+  public setAcMaxCoolingState(int) : int
+  public setAcRearPanelLockState(int) : int
+  public setAcRemoteCtrlTime(int) : int
+  public setAcTemperature(int, int, int, int) : int
+  public setAcTemperatureControlMode(int, int) : int
+  public setAcVentilationState(int, int) : int
+  public setAcWarmState(int) : int
+  public setAcWindLevel(int, int) : int
+  public setAcWindMode(int, int) : int
+  public setAllStatus() : void
+  public setAutoCleanAirState(int) : int
+  public setQuickCleanAirState(int) : int
+  public setRearAcControlMode(int, int) : int
+  public setRearAcLockState(int) : int
+  public setRearAcWindLevel(int, int) : int
+  public setRearAcWindMode(int, int) : int
+  public start(int) : int
+  public startRearAc(int) : int
+  public stop(int) : int
+  public stopRearAc(int) : int
+  public unregisterListener(AbsBYDAutoAcListener) : void
+-- fields (179) --
+  public static final int AC = 1
+  public static final int AC_AIR_QUAL_CTRL_MENU_OFF = 0
+  public static final int AC_AIR_QUAL_CTRL_MENU_ON = 1
+  public static final int AC_COMMAND_BUSY = -2147482647
+  public static final int AC_COMMAND_FAILED = -2147482648
+  public static final int AC_COMMAND_INVALID_VALUE = -2147482645
+  public static final int AC_COMMAND_SUCCESS = 0
+  public static final int AC_COMMAND_TIMEOUT = -2147482646
+  private static final String AC_COMMON_PERM = "android.permission.BYDAUTO_AC_COMMON"
+  public static final int AC_COMPRESSOR_MANUAL_SIGN_OFF = 0
+  public static final int AC_COMPRESSOR_MANUAL_SIGN_ON = 1
+  public static final int AC_COMPRESSOR_OFF = 0
+  public static final int AC_COMPRESSOR_ON = 1
+  public static final int AC_CTRLMODE_AUTO = 0
+  public static final int AC_CTRLMODE_MANUAL = 1
+  public static final int AC_CTRL_SOURCE_UI_KEY = 0
+  public static final int AC_CTRL_SOURCE_VOICE = 1
+  public static final int AC_CYCLEMODE_INLOOP = 1
+  public static final int AC_CYCLEMODE_OUTLOOP = 0
+  public static final int AC_DEFROST_5S_OFFLINE = 0
+  public static final int AC_DEFROST_5S_ONLINE = 1
+  public static final int AC_DEFROST_AREA_FRONT = 1
+  public static final int AC_DEFROST_AREA_REAR = 2
+  public static final int AC_DEFROST_STATE_OFF = 0
+  public static final int AC_DEFROST_STATE_ON = 1
+  public static final int AC_FAULT_NUM_SHOWN_STATE_INVALID = 0
+  public static final int AC_FAULT_NUM_SHOWN_STATE_OFF = 1
+  public static final int AC_FAULT_NUM_SHOWN_STATE_ON = 2
+  public static final int AC_FAULT_NUM_SHOWN_STATE_RESERVED = 3
+  private static final String AC_GET_PERM = "android.permission.BYDAUTO_AC_GET"
+  public static final int AC_KEY_ACTION_FALSE = 1
+  public static final int AC_KEY_ACTION_INVALID = 0
+  public static final int AC_KEY_ACTION_TRUE = 2
+  public static final int AC_MAX_COOLING_OFF = 0
+  public static final int AC_MAX_COOLING_ON = 1
+  public static final int AC_ONLINE_STATE_OFF = 0
+  public static final int AC_ONLINE_STATE_ON = 1
+  public static final int AC_POWER_OFF = 0
+  public static final int AC_POWER_ON = 1
+  public static final int AC_PROMPT_BOX_SHOWN_STATE_INVALID = 0
+  public static final int AC_PROMPT_BOX_SHOWN_STATE_OFF = 1
+  public static final int AC_PROMPT_BOX_SHOWN_STATE_ON = 2
+  public static final int AC_PROMPT_BOX_SHOWN_STATE_RESERVE = 3
+  public static final int AC_PTC_PREHEAT_ILLUME = 1
+  public static final int AC_PTC_PREHEAT_INVALID = 0
+  public static final int AC_PTC_PREHEAT_NOTILLUME = 2
+  public static final int AC_PTC_PREHEAT_RESERVE = 3
+  public static final int AC_REAR_LOCK_STATE_OFF = 0
+  public static final int AC_REAR_LOCK_STATE_ON = 1
+  public static final int AC_REAR_NOT_AVAILABLE_MENU_INVALID = 0
+  public static final int AC_REAR_NOT_AVAILABLE_MENU_NO_POP = 1
+  public static final int AC_REAR_NOT_AVAILABLE_MENU_POP = 2
+  public static final int AC_REAR_PANEL_LOCK_INVALID = 0
+  public static final int AC_REAR_PANEL_LOCK_LOCKED = 1
+  public static final int AC_REAR_PANEL_LOCK_PROMPT_CLOSED = 0
+  public static final int AC_REAR_PANEL_LOCK_PROMPT_OPEN = 1
+  public static final int AC_REAR_PANEL_LOCK_UNLOCKED = 2
+  public static final int AC_REMOTE_CTRL_TIME_10 = 1
+  public static final int AC_REMOTE_CTRL_TIME_15 = 2
+  public static final int AC_REMOTE_CTRL_TIME_20 = 3
+  public static final int AC_REMOTE_CTRL_TIME_25 = 4
+  public static final int AC_REMOTE_CTRL_TIME_30 = 5
+  private static final String AC_SET_PERM = "android.permission.BYDAUTO_AC_SET"
+  public static final int AC_TEMPCTRL_RANGE_SINGLE = 3
+  public static final int AC_TEMPCTRL_SEPARATE_OFF = 0
+  public static final int AC_TEMPCTRL_SEPARATE_ON = 1
+  public static final int AC_TEMPERATURE_DEPUTY = 2
+  public static final int AC_TEMPERATURE_MAIN = 1
+  public static final int AC_TEMPERATURE_MAIN_DEPUTY = 0
+  public static final int AC_TEMPERATURE_OUT = 4
+  public static final int AC_TEMPERATURE_REAR = 3
+  public static final int AC_TEMPERATURE_UNIT_OC = 1
+  public static final int AC_TEMPERATURE_UNIT_OF = 0
+  public static final int AC_TEMP_INVALID = 0
+  public static final int AC_TEMP_IN_CELSIUS_MAX = 33
+  public static final int AC_TEMP_IN_CELSIUS_MIN = 17
+  public static final int AC_TEMP_IN_FAHRENHEIT_MAX = 91
+  public static final int AC_TEMP_IN_FAHRENHEIT_MIN = 64
+  public static final int AC_TEMP_OUT_CELSIUS_MAX = 50
+  public static final int AC_TEMP_OUT_CELSIUS_MIN = -40
+  public static final int AC_TEMP_OUT_FAHRENHEIT_MAX = 122
+  public static final int AC_TEMP_OUT_FAHRENHEIT_MIN = -40
+  public static final int AC_TYPE_AUTO = 1
+  public static final int AC_TYPE_ELECTRIC = 2
+  public static final int AC_TYPE_INVALID = 0
+  public static final int AC_VENTILATION_STATE_OFF = 0
+  public static final int AC_VENTILATION_STATE_ON = 1
+  public static final int AC_WARM_FUEL = 2
+  public static final int AC_WARM_INVALID = 0
+  public static final int AC_WARM_PTC = 1
+  public static final int AC_WARM_TYPE_FLAG_FUEL = 2
+  public static final int AC_WARM_TYPE_FLAG_INVALID = 0
+  public static final int AC_WARM_TYPE_FLAG_PTC = 1
+  public static final int AC_WARM_TYPE_FLAG_PTCFUEL = 3
+  public static final int AC_WINDLEVEL_0 = 0
+  public static final int AC_WINDLEVEL_1 = 1
+  public static final int AC_WINDLEVEL_2 = 2
+  public static final int AC_WINDLEVEL_3 = 3
+  public static final int AC_WINDLEVEL_4 = 4
+  public static final int AC_WINDLEVEL_5 = 5
+  public static final int AC_WINDLEVEL_6 = 6
+  public static final int AC_WINDLEVEL_7 = 7
+  public static final int AC_WINDLEVEL_MANUAL_SIGN_OFF = 0
+  public static final int AC_WINDLEVEL_MANUAL_SIGN_ON = 1
+  public static final int AC_WINDMODE_DEFROST = 5
+  public static final int AC_WINDMODE_FACE = 1
+  public static final int AC_WINDMODE_FACEDEFROST = 7
+  public static final int AC_WINDMODE_FACEFOOT = 2
+  public static final int AC_WINDMODE_FACEFOOTDEFROST = 6
+  public static final int AC_WINDMODE_FOOT = 3
+  public static final int AC_WINDMODE_FOOTDEFROST = 4
+  public static final int AC_WINDMODE_MANUAL_SIGN_OFF = 0
+  public static final int AC_WINDMODE_MANUAL_SIGN_ON = 1
+  public static final int AC_WINDMODE_SHOWN_STATE_OFF = 0
+  public static final int AC_WINDMODE_SHOWN_STATE_ON = 1
+  public static final int AC_WIND_TOTAL_MODES_NUM_5 = 1
+  public static final int AC_WIND_TOTAL_MODES_NUM_7 = 2
+  public static final int AC_WIND_TOTAL_MODES_NUM_INVALID = 0
+  public static final int ANTIVIRUS_COUNT_DOWN_MAX = 70
+  public static final int ANTIVIRUS_COUNT_DOWN_MIN = 0
+  public static final int ANTIVIRUS_DO_NOT_NEED = 4
+  public static final int ANTIVIRUS_END = 2
+  public static final int ANTIVIRUS_EXIT_LOW_POWER = 6
+  public static final int ANTIVIRUS_INTERRUPT = 3
+  public static final int ANTIVIRUS_START = 1
+  public static final int ANTIVIRUS_START_FAIL = 5
+  public static final int AUTO_CLEAN_AIR_INVALID = 0
+  public static final int AUTO_CLEAN_AIR_OFF = 2
+  public static final int AUTO_CLEAN_AIR_ON = 1
+  public static final int COLD = 1
+  private static final boolean DEBUG = true
+  public static final int DEFROST_REAR_DEFAULT = 3
+  public static final int DEFROST_REAR_HAS_FUNC = 1
+  public static final int DEFROST_REAR_MIRROR_HEATING_HAS_FUNC = 2
+  public static final int DEFROST_REAR_NO_FUNC = 0
+  public static final int DEVICE_HAS_THE_FEATURE = 1
+  public static final int DEVICE_NOT_HAS_THE_FEATURE = 0
+  public static final int DEVICE_THE_FEATURE_LINK_ERROR = 65535
+  public static final int DEVICE_THE_FEATURE_NEVER_GET = 2
+  public static final String FEATURE_AC_449_ONLINE = "449Online"
+  public static final String FEATURE_AC_AUTO_MODE = "ACAutoMode"
+  public static final String FEATURE_AC_DEFROST = "ACDefrost"
+  public static final String FEATURE_AC_REAR_PANEL_3F1 = "ACRearPanel3f1"
+  public static final String FEATURE_AC_REAR_PANEL_408 = "ACRearPanel408"
+  public static final String FEATURE_AC_REMOTE_CTL = "ACRemoteControl"
+  public static final String FEATURE_AC_WARM_SETTING = "WarmSetting"
+  public static final int GET_QUICK_CLEAN_BEGIN = 1
+  public static final int GET_QUICK_CLEAN_END = 2
+  public static final int GET_QUICK_CLEAN_TERMINATE = 3
+  public static final int HOT = 0
+  public static final int OTA_SUB_BATTERY_TEMPRATURE_INVALID = 65535
+  public static final int OTA_SUB_BATTERY_TEMPRATURE_MAX = 160
+  public static final int OTA_SUB_BATTERY_TEMPRATURE_MIN = -60
+  public static final int PURIFICATION_FUNCTION_PROMPT_ENABLE = 1
+  public static final int QUICK_CLEAN_3DA_OFFLINE = 0
+  public static final int QUICK_CLEAN_3DA_ONLINE = 1
+  public static final int QUICK_CLEAN_INVALID = 0
+  public static final int REAR_AC = 2
+  public static final int REAR_AC_MAX_WINDLEVEL_4 = 1
+  public static final int REAR_AC_MAX_WINDLEVEL_7 = 2
+  public static final int RESET_INVALID = 0
+  public static final int RESET_ITEM_AC = 0
+  public static final int RESET_VALID = 1
+  public static final int SET_QUICK_CLEAN_CLOSE2 = 2
+  public static final int SET_QUICK_CLEAN_CLOSE3 = 3
+  public static final int SET_QUICK_CLEAN_OPEN = 1
+  protected static final String TAG = "BYDAutoAcDevice"
+  public static final int TIP_AUTO_CLEAN = 2
+  public static final int TIP_FLAG_INVALID = 0
+  public static final int TIP_QUICK_CLEAN = 1
+  public static final int VOICE_AC_ALREADY_IN_MAX_TEMP = 5
+  public static final int VOICE_AC_ALREADY_IN_MIN_TEMP = 4
+  public static final int VOICE_CMD_INVALID = 0
+  public static final int VOICE_SET_INVALID_TEMP = 2
+  public static final int VOICE_SET_INVALID_WIND_LEVEL = 3
+  public static final int VOICE_START_AC_SUCCESS = 1
+  private final Context mContext
+  private static int mDeviceType = 1000
+  private static BYDAutoAcDevice mInstance
+-- getInstance 尝试 --
+  OK getInstance(Context) -> android.hardware.bydauto.ac.BYDAutoAcDevice
+-- 只读 getter 测试 --
+  getAcStartState() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  getAcWindLevel() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  getAcWindMode() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  getAcCycleMode() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  getAcCompressorMode() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  getAcVentilationState() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  getRearAcStartState() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  getTemprature(1) -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  getAcDefrostState(1) -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+
+---- class: android.hardware.bydauto.bodywork.BYDAutoBodyworkDevice ----
+FOUND via default
+classloader=java.lang.BootClassLoader
+modifiers=public final
+superclass=android.hardware.bydauto.AbsBYDAutoDevice
+interfaces=
+-- constructors (1) --
+  private BYDAutoBodyworkDevice(Context)
+-- methods (55) --
+  public getAlarmState() : int
+  public getAllStatus() : void
+  public getAutoModelName() : int
+  public getAutoSystemState() : int
+  public getAutoType() : int
+  public getAutoVIN() : String
+  public getBatteryCapacity() : int
+  public getBatteryPowerHEV() : double
+  public getBatteryPowerValue() : int
+  public getBatteryVoltageLevel() : int
+  public getCarWindowAntiPinchConfig() : int
+  public getDataFlag(int) : int
+  public getDevicetype() : int
+  public getDoorState(int) : int
+  public getEnergyType() : int
+  public getFeatureList() : int[]
+  public getFuelElecLowPower() : int
+  public getGetPermission() : String
+  public static synchronized getInstance(Context) : BYDAutoBodyworkDevice
+  public getMessage5sOnlineState(int) : int
+  public getMoonRoofConfig() : int
+  public getPowerDayMode() : int
+  public getPowerLevel() : int
+  public getRainCloseWindow() : int
+  public getRealAutoVIN() : String
+  public getSetPermission() : String
+  public getSmartVoiceLimit() : int
+  public getSteeringWheelValue(int) : double
+  public getSunroofCloseNotice() : int
+  public getSunroofInitState() : int
+  public getSunroofPosition() : int
+  public getSunroofState() : int
+  public getSunroofWindowblindPosition() : int
+  public getType() : int
+  public getWindoblindInitState() : int
+  public getWindowOpenPercent(int) : int
+  public getWindowPermitState() : int
+  public getWindowState(int) : int
+  public hasFeature(String) : int
+  public hasMessage(int) : int
+  public postEvent(int, int, float, Object) : boolean
+  public postEvent(int, int, int, Object) : boolean
+  public queryAutoVIN() : int
+  public registerListener(AbsBYDAutoBodyworkListener) : void
+  public registerListener(AbsBYDAutoBodyworkListener, int[]) : void
+  public setAllStatus() : void
+  public setAllWindowState(int, int, int, int) : int
+  public setBodyWindowCtrlState(int, int) : int
+  public setMoonRoofAndSunshadeStop() : int
+  public setMoonRoofState(int) : int
+  public setRainCloseWindow(int) : int
+  public setSunshadeState(int) : int
+  public unregisterListener(AbsBYDAutoBodyworkListener) : void
+  public voiceCtlMoonRoof(int) : int
+  public voiceCtlSunshadePanel(int) : int
+-- fields (402) --
+  public static final int AUTO_MODEL_NEW_QIN_EV = 2
+  public static final int AUTO_MODEL_NEW_QIN_FUEL = 3
+  public static final int AUTO_MODEL_NEW_QIN_HEV = 1
+  public static final int AUTO_MODEL_NEW_TANG_EV = 6
+  public static final int AUTO_MODEL_NEW_TANG_FUEL = 5
+  public static final int AUTO_MODEL_NEW_TANG_HEV = 4
+  public static final int AUTO_MODEL_NULL = 11
+  public static final int AUTO_MODEL_SONG_18_EV = 9
+  public static final int AUTO_MODEL_SONG_18_FUEL = 7
+  public static final int AUTO_MODEL_SONG_18_HEV = 8
+  public static final int AUTO_MODEL_SONG_MAX_HEV = 10
+  public static final int AUTO_TYPE_3A = 20
+  public static final int AUTO_TYPE_3B = 36
+  public static final int AUTO_TYPE_5A = 5
+  public static final int AUTO_TYPE_5AEV = 29
+  public static final int AUTO_TYPE_5B = 22
+  public static final int AUTO_TYPE_5BH = 27
+  public static final int AUTO_TYPE_5BHE = 53
+  public static final int AUTO_TYPE_5BHI = 64
+  public static final int AUTO_TYPE_6A = 7
+  public static final int AUTO_TYPE_6B = 8
+  public static final int AUTO_TYPE_EK = 138
+  public static final int AUTO_TYPE_EL = 96
+  public static final int AUTO_TYPE_EL20 = 117
+  public static final int AUTO_TYPE_ELEBD = 149
+  public static final int AUTO_TYPE_EM2E = 127
+  public static final int AUTO_TYPE_EM2ECA_FA = 190
+  public static final int AUTO_TYPE_EM2EFB = 185
+  public static final int AUTO_TYPE_EM2EG = 241
+  public static final int AUTO_TYPE_EMEA = 95
+  public static final int AUTO_TYPE_ENEB = 231
+  public static final int AUTO_TYPE_EQEJ = 425
+  public static final int AUTO_TYPE_ESEA = 146
+  public static final int AUTO_TYPE_EUE_AB = 192
+  public static final int AUTO_TYPE_EWE_2024 = 191
+  public static final int AUTO_TYPE_F0 = 0
+  public static final int AUTO_TYPE_F3 = 1
+  public static final int AUTO_TYPE_F3R = 2
+  public static final int AUTO_TYPE_F6 = 6
+  public static final int AUTO_TYPE_G3 = 3
+  public static final int AUTO_TYPE_HA = 13
+  public static final int AUTO_TYPE_HA2E = 181
+  public static final int AUTO_TYPE_HA2EM = 101
+  public static final int AUTO_TYPE_HA2FL = 122
+  public static final int AUTO_TYPE_HA2FM = 122
+  public static final int AUTO_TYPE_HA2H = 141
+  public static final int AUTO_TYPE_HA2HE = 102
+  public static final int AUTO_TYPE_HA3H_AG = 204
+  public static final int AUTO_TYPE_HA5E = 250
+  public static final int AUTO_TYPE_HA5H = 214
+  public static final int AUTO_TYPE_HA6H_ABC = 217
+  public static final int AUTO_TYPE_HAC = 46
+  public static final int AUTO_TYPE_HAD = 50
+  public static final int AUTO_TYPE_HADA = 63
+  public static final int AUTO_TYPE_HADE = 51
+  public static final int AUTO_TYPE_HADF = 66
+  public static final int AUTO_TYPE_HADG = 85
+  public static final int AUTO_TYPE_HAEA = 49
+  public static final int AUTO_TYPE_HAEC = 62
+  public static final int AUTO_TYPE_HAEV = 28
+  public static final int AUTO_TYPE_HA_15A = 37
+  public static final int AUTO_TYPE_HB = 14
+  public static final int AUTO_TYPE_HC = 15
+  public static final int AUTO_TYPE_HCE = 92
+  public static final int AUTO_TYPE_HCF = 93
+  public static final int AUTO_TYPE_HCHY = 121
+  public static final int AUTO_TYPE_HD = 31
+  public static final int AUTO_TYPE_HDE = 98
+  public static final int AUTO_TYPE_HDE21 = 124
+  public static final int AUTO_TYPE_HDF = 99
+  public static final int AUTO_TYPE_HK = 188
+  public static final int AUTO_TYPE_HXHT = 290
+  public static final int AUTO_TYPE_KD = 131
+  public static final int AUTO_TYPE_L3 = 4
+  public static final int AUTO_TYPE_L3G = 33
+  public static final int AUTO_TYPE_M6 = 10
+  public static final int AUTO_TYPE_MEE = 44
+  public static final int AUTO_TYPE_MEEY = 109
+  public static final int AUTO_TYPE_MEF = 42
+  public static final int AUTO_TYPE_MEFD = 81
+  public static final int AUTO_TYPE_MEH = 43
+  public static final int AUTO_TYPE_MEHD = 67
+  public static final int AUTO_TYPE_MEHM = 113
+  public static final int AUTO_TYPE_MRE = 60
+  public static final int AUTO_TYPE_MRH = 57
+  public static final int AUTO_TYPE_RSA = 45
+  public static final int AUTO_TYPE_S6 = 9
+  public static final int AUTO_TYPE_S6DM = 17
+  public static final int AUTO_TYPE_S8 = 16
+  public static final int AUTO_TYPE_SA = 11
+  public static final int AUTO_TYPE_SA2E = 84
+  public static final int AUTO_TYPE_SA2EM = 112
+  public static final int AUTO_TYPE_SA2FC = 82
+  public static final int AUTO_TYPE_SA2FL = 110
+  public static final int AUTO_TYPE_SA2H = 83
+  public static final int AUTO_TYPE_SA2HG = 111
+  public static final int AUTO_TYPE_SA2HPQ = 90
+  public static final int AUTO_TYPE_SA3E = 72
+  public static final int AUTO_TYPE_SA3EE = 74
+  public static final int AUTO_TYPE_SA3EJ = 147
+  public static final int AUTO_TYPE_SA3F = 68
+  public static final int AUTO_TYPE_SA3FL = 139
+  public static final int AUTO_TYPE_SA3H = 71
+  public static final int AUTO_TYPE_SA6HC = 234
+  public static final int AUTO_TYPE_SA6HKL = 335
+  public static final int AUTO_TYPE_SADM = 12
+  public static final int AUTO_TYPE_SAEA = 40
+  public static final int AUTO_TYPE_SAEC = 70
+  public static final int AUTO_TYPE_SAED = 97
+  public static final int AUTO_TYPE_SAEG = 94
+  public static final int AUTO_TYPE_SAEV = 39
+  public static final int AUTO_TYPE_SAFG = 73
+  public static final int AUTO_TYPE_SAFJ = 73
+  public static final int AUTO_TYPE_SAH = 32
+  public static final int AUTO_TYPE_SAHA = 88
+  public static final int AUTO_TYPE_SAHB = 89
+  public static final int AUTO_TYPE_SAHC = 90
+  public static final int AUTO_TYPE_SAHE = 65
+  public static final int AUTO_TYPE_SAHG = 61
+  public static final int AUTO_TYPE_SAHX = 74
+  public static final int AUTO_TYPE_SC = 30
+  public static final int AUTO_TYPE_SC2E = 128
+  public static final int AUTO_TYPE_SC3EE = 345
+  public static final int AUTO_TYPE_SCEA = 41
+  public static final int AUTO_TYPE_SCED = 69
+  public static final int AUTO_TYPE_SCH = 35
+  public static final int AUTO_TYPE_SE = 23
+  public static final int AUTO_TYPE_SEF = 24
+  public static final int AUTO_TYPE_SEH = 48
+  public static final int AUTO_TYPE_SF = 153
+  public static final int AUTO_TYPE_SGE = 144
+  public static final int AUTO_TYPE_SGH = 145
+  public static final int AUTO_TYPE_SK2F = 130
+  public static final int AUTO_TYPE_SK2H = 129
+  public static final int AUTO_TYPE_SL2HF = 281
+  public static final int AUTO_TYPE_SLA2H_AC = 226
+  public static final int AUTO_TYPE_ST = 47
+  public static final int AUTO_TYPE_STC = 56
+  public static final int AUTO_TYPE_STE = 58
+  public static final int AUTO_TYPE_STEB = 59
+  public static final int AUTO_TYPE_STEL = 114
+  public static final int AUTO_TYPE_STEM = 60
+  public static final int AUTO_TYPE_STF = 54
+  public static final int AUTO_TYPE_STF20 = 53
+  public static final int AUTO_TYPE_STF21 = 116
+  public static final int AUTO_TYPE_STFD = 55
+  public static final int AUTO_TYPE_STH20 = 52
+  public static final int AUTO_TYPE_STH21 = 115
+  public static final int AUTO_TYPE_STHM = 56
+  public static final int AUTO_TYPE_STM = 57
+  public static final int AUTO_TYPE_SUE = 150
+  public static final int AUTO_TYPE_SUH = 151
+  public static final int AUTO_TYPE_UXE = 152
+  public static final int AUTO_TYPE_VA = 18
+  public static final int AUTO_TYPE_VB = 19
+  public static final int AUTO_TYPE_VBEV = 26
+  public static final int AUTO_TYPE_VBH = 25
+  public static final int AUTO_TYPE_VC = 21
+  public static final int AUTO_TYPE_e6B = 38
+  public static final int AUTO_TYPE_e6H = 34
+  public static final int AUTO_TYPE_e6K = 52
+  public static final int BATTERY_POWER_MAX = 255
+  public static final int BATTERY_POWER_MIN = 0
+  public static final int BODYWORK_ALARM_STATE_OFF = 0
+  public static final int BODYWORK_ALARM_STATE_ON = 1
+  public static final int BODYWORK_ALL_WINDOW_ANTI_PINCH = 4
+  public static final int BODYWORK_ANTI_PINCH_INVLAID = 0
+  public static final int BODYWORK_AUTO_SYSTEM_STATE_NORMAL = 0
+  public static final int BODYWORK_AUTO_SYSTEM_STATE_SET_SECURE = 1
+  public static final int BODYWORK_AUTO_SYSTEM_STATE_START_SECURE = 2
+  public static final int BODYWORK_AUTO_SYSTEM_STATE_UNDEFINED = 255
+  public static final int BODYWORK_BATTERY_MODE_DAY = 0
+  public static final int BODYWORK_BATTERY_MODE_INVALID = 255
+  public static final int BODYWORK_BATTERY_MODE_NIGHT = 1
+  public static final int BODYWORK_BATTERY_VOLTAGE_LEVEL_INVALID = 255
+  public static final int BODYWORK_BATTERY_VOLTAGE_LEVEL_LOW = 0
+  public static final int BODYWORK_BATTERY_VOLTAGE_LEVEL_NORMAL = 1
+  public static final int BODYWORK_CMD_DOOR_FUEL_TANK_CAP = 7
+  public static final int BODYWORK_CMD_DOOR_HOOD = 5
+  public static final int BODYWORK_CMD_DOOR_LEFT_FRONT = 1
+  public static final int BODYWORK_CMD_DOOR_LEFT_REAR = 3
+  public static final int BODYWORK_CMD_DOOR_LUGGAGE_DOOR = 6
+  public static final int BODYWORK_CMD_DOOR_RIGHT_FRONT = 2
+  public static final int BODYWORK_CMD_DOOR_RIGHT_REAR = 4
+  public static final int BODYWORK_CMD_MOON_ROOF = 5
+  public static final int BODYWORK_CMD_STEERING_WHEEL_ANGEL = 1
+  public static final int BODYWORK_CMD_STEERING_WHEEL_SPEED = 2
+  public static final int BODYWORK_CMD_SUNSHADE_PANEL = 6
+  public static final int BODYWORK_CMD_WINDOW_LEFT_FRONT = 1
+  public static final int BODYWORK_CMD_WINDOW_LEFT_REAR = 3
+  public static final int BODYWORK_CMD_WINDOW_RIGHT_FRONT = 2
+  public static final int BODYWORK_CMD_WINDOW_RIGHT_REAR = 4
+  public static final int BODYWORK_COMMAND_BUSY = -2147482647
+  public static final int BODYWORK_COMMAND_FAILED = -2147482648
+  public static final int BODYWORK_COMMAND_INVALID_VALUE = -2147482645
+  public static final int BODYWORK_COMMAND_SUCCESS = 0
+  public static final int BODYWORK_COMMAND_TIMEOUT = -2147482646
+  private static final String BODYWORK_COMMON_PERM = "android.permission.BYDAUTO_BODYWORK_COMMON"
+  public static final int BODYWORK_FRONT_WINDOW_ANTI_PINCH = 3
+  private static final String BODYWORK_GET_PERM = "android.permission.BYDAUTO_BODYWORK_GET"
+  public static final int BODYWORK_LEFT_WINDOW_ANTI_PINCH_CONFIG = 2
+  public static final int BODYWORK_LOW_POWER_BOTH = 3
+  public static final int BODYWORK_LOW_POWER_ELEC = 2
+  public static final int BODYWORK_LOW_POWER_FUEL = 1
+  public static final int BODYWORK_LOW_POWER_NORMAL = 0
+  public static final int BODYWORK_NO_ANTI_PINCH = 1
+  public static final int BODYWORK_POWER_LEVEL_ACC = 1
+  public static final int BODYWORK_POWER_LEVEL_FAKE_OK = 4
+  public static final int BODYWORK_POWER_LEVEL_INVALID = 255
+  public static final int BODYWORK_POWER_LEVEL_OFF = 0
+  public static final int BODYWORK_POWER_LEVEL_OK = 3
+  public static final int BODYWORK_POWER_LEVEL_ON = 2
+  private static final String BODYWORK_SET_PERM = "android.permission.BYDAUTO_BODYWORK_SET"
+  public static final int BODYWORK_STATE_CLOSED = 0
+  public static final int BODYWORK_STATE_OPEN = 1
+  public static final int BODYWORK_STATE_UNDEFINED = 255
+  public static final double BODYWORK_STEERING_WHEEL_ANGEL_MAX = 780.0
+  public static final double BODYWORK_STEERING_WHEEL_ANGEL_MIN = -780.0
+  public static final double BODYWORK_STEERING_WHEEL_SPEED_MAX = 1016.0
+  public static final double BODYWORK_STEERING_WHEEL_SPEED_MIN = 0.0
+  public static final int CLOSE_WINDOW_FOR_RAIN_INVALID = 0
+  public static final int CLOSE_WINDOW_FOR_RAIN_OFF = 2
+  public static final int CLOSE_WINDOW_FOR_RAIN_ON = 1
+  public static final int CONFIG_ANTI_PINCH_MOON_ROOF = 3
+  public static final int CONFIG_INNER_TIBET_MOON_ROOF = 4
+  public static final int CONFIG_MOON_ROOF_SUNSHADE_PANEL = 1
+  public static final int CONFIG_NONE = 0
+  public static final int CONFIG_NO_MOON_ROOF = 5
+  public static final int CONFIG_OUTWARD_MOON_ROOF_SUNSHADE = 6
+  public static final int CONFIG_OUTWARD_MOON_ROOF_SUNSHADE_AND_REAR_SUNSHADE = 7
+  public static final int CONFIG_SUNSHADE_PANEL = 2
+  public static final int DATA_FLAG_INVALID = 0
+  public static final int DATA_FLAG_VALID = 1
+  public static final int DATA_STWHEEL_SENSOR_CALIBRATION_STATE = 1
+  public static final int DATA_STWHEEL_SENSOR_STATE = 0
+  private static final boolean DEBUG = true
+  public static final int DEVICE_HAS_THE_FEATURE = 1
+  public static final int DEVICE_NOT_HAS_THE_FEATURE = 0
+  public static final int DEVICE_THE_FEATURE_LINK_ERROR = 65535
+  public static final int DEVICE_THE_FEATURE_NEVER_GET = 2
+  public static final int ENERGY_TYPE_EV = 1
+  public static final int ENERGY_TYPE_FUEL = 3
+  public static final int ENERGY_TYPE_HEV = 2
+  public static final String FEATURE_MOON_ROOF = "MoonRoof"
+  public static final String FEATURE_RAIN_CLOSE_WINDOW = "RainAutoCloseWindow"
+  public static final int HAS_0x005500 = 24
+  public static final int HAS_0x00D500 = 33
+  public static final int HAS_0x010D00 = 49
+  public static final int HAS_0x012300 = 18
+  public static final int HAS_0x012F00 = 5
+  public static final int HAS_0x013300 = 42
+  public static final int HAS_0x013B00 = 4
+  public static final int HAS_0x013F00 = 54
+  public static final int HAS_0x014400 = 72
+  public static final int HAS_0x015100 = 69
+  public static final int HAS_0x01C000 = 55
+  public static final int HAS_0x01D100 = 48
+  public static final int HAS_0x021800 = 43
+  public static final int HAS_0x024500 = 28
+  public static final int HAS_0x024A00 = 53
+  public static final int HAS_0x024C00 = 17
+  public static final int HAS_0x025D00 = 73
+  public static final int HAS_0x026F00 = 74
+  public static final int HAS_0x029400 = 56
+  public static final int HAS_0x030D00 = 46
+  public static final int HAS_0x032100 = 19
+  public static final int HAS_0x033400 = 51
+  public static final int HAS_0x034200 = 52
+  public static final int HAS_0x034F00 = 20
+  public static final int HAS_0x038A00 = 57
+  public static final int HAS_0x039400 = 44
+  public static final int HAS_0x039600 = 6
+  public static final int HAS_0x03AC00 = 37
+  public static final int HAS_0x03AD00 = 38
+  public static final int HAS_0x03B300 = 50
+  public static final int HAS_0x03B400 = 29
+  public static final int HAS_0x03C100 = 41
+  public static final int HAS_0x03CD00 = 47
+  public static final int HAS_0x03D901 = 80
+  public static final int HAS_0x03D902 = 81
+  public static final int HAS_0x03D903 = 82
+  public static final int HAS_0x03D904 = 83
+  public static final int HAS_0x03D905 = 84
+  public static final int HAS_0x03D906 = 85
+  public static final int HAS_0x03D911 = 86
+  public static final int HAS_0x03D955 = 34
+  public static final int HAS_0x03D956 = 87
+  public static final int HAS_0x03D958 = 88
+  public static final int HAS_0x03D959 = 89
+  public static final int HAS_0x03D95A = 90
+  public static final int HAS_0x03D95B = 91
+  public static final int HAS_0x03D95C = 92
+  public static final int HAS_0x03D95D = 93
+  public static final int HAS_0x03D9AA = 94
+  public static final int HAS_0x03F100 = 40
+  public static final int HAS_0x03FF00 = 8
+  public static final int HAS_0x040100 = 58
+  public static final int HAS_0x040400 = 59
+  public static final int HAS_0x040700 = 60
+  public static final int HAS_0x040800 = 39
+  public static final int HAS_0x040D00 = 1
+  public static final int HAS_0x041700 = 26
+  public static final int HAS_0x041800 = 11
+  public static final int HAS_0x041A00 = 61
+  public static final int HAS_0x041C00 = 62
+  public static final int HAS_0x041E00 = 30
+  public static final int HAS_0x042900 = 22
+  public static final int HAS_0x042E00 = 63
+  public static final int HAS_0x043200 = 10
+  public static final int HAS_0x043300 = 3
+  public static final int HAS_0x043400 = 64
+  public static final int HAS_0x043800 = 32
+  public static final int HAS_0x046C00 = 70
+  public static final int HAS_0x047000 = 95
+  public static final int HAS_0x047500 = 15
+  public static final int HAS_0x048004 = 35
+  public static final int HAS_0x048100 = 36
+  public static final int HAS_0x048600 = 65
+  public static final int HAS_0x048E00 = 66
+  public static final int HAS_0x048F00 = 9
+  public static final int HAS_0x049400 = 67
+  public static final int HAS_0x049C00 = 27
+  public static final int HAS_0x04A400 = 68
+  public static final int HAS_0x04A501 = 96
+  public static final int HAS_0x04A502 = 97
+  public static final int HAS_0x04A503 = 98
+  public static final int HAS_0x04A504 = 99
+  public static final int HAS_0x04A505 = 100
+  public static final int HAS_0x04A506 = 71
+  public static final int HAS_0x04A507 = 101
+  public static final int HAS_0x04A508 = 102
+  public static final int HAS_0x04A509 = 103
+  public static final int HAS_0x04A50A = 104
+  public static final int HAS_0x04A50B = 105
+  public static final int HAS_0x04B600 = 7
+  public static final int HAS_0x04B800 = 45
+  public static final int HAS_0x04BF00 = 25
+  public static final int HAS_0x04C201 = 12
+  public static final int HAS_0x04C202 = 13
+  public static final int HAS_0x04C203 = 14
+  public static final int HAS_0x04C800 = 31
+  public static final int HAS_0x04D902 = 21
+  public static final int HAS_0x04F600 = 2
+  public static final int HAS_0x04FA00 = 23
+  public static final int HAS_0x04FB00 = 16
+  public static final double MAX_BATTERY_POWER = 25.5
+  public static final int MCU_RESTART_INVALID = 0
+  public static final int MCU_RESTART_VALID = 1
+  public static final int MESSAGE_55 = 1
+  public static final int MESSAGE_OFFLINE = 0
+  public static final int MESSAGE_ONLINE = 1
+  public static final double MIN_BATTERY_POWER = 0.0
+  public static final int MOONROOF_BREATH = 253
+  public static final int MOONROOF_CLOSED = 0
+  public static final int MOONROOF_COMFORTABLE = 252
+  public static final int MOONROOF_INVALID = 255
+  public static final int MOONROOF_MIN = 21
+  public static final int MOONROOF_OPEN = 100
+  public static final int MOONROOF_STOP = 254
+  public static final int SMART_VOICE_LIMIT_INVALID = 0
+  public static final int SMART_VOICE_LIMIT_VALID = 1
+  public static final int STATE_INITIALIZED = 1
+  public static final int STATE_INVALID = 0
+  public static final int STATE_UNINITIALIZED = 2
+  public static final int SUNROOF_CLOSE = 4
+  public static final int SUNROOF_CLOSE_NOTICE_CLOSE = 1
+  public static final int SUNROOF_CLOSE_NOTICE_INVALID = 0
+  public static final int SUNROOF_INVALID = 0
+  public static final int SUNROOF_OPEN = 3
+  public static final int SUNROOF_POSITION_COMFORTABLE = 6
+  public static final int SUNROOF_POSITION_FULL_CLOSE = 2
+  public static final int SUNROOF_POSITION_FULL_OPEN = 1
+  public static final int SUNROOF_POSITION_HALF_OPEN = 3
+  public static final int SUNROOF_POSITION_INVALID = 0
+  public static final int SUNROOF_POSITION_STOP = 4
+  public static final int SUNROOF_POSITION_UPDIP = 5
+  public static final int SUNROOF_STOP = 1
+  public static final int SUNROOF_TILTUP = 2
+  public static final int SUNSHADE_INVALID = 255
+  public static final int SUNSHADE_STOP = 254
+  protected static final String TAG = "BYDAutoBodyworkDevice"
+  public static final int VOICE_CMD_CLOSE = 2
+  public static final int VOICE_CMD_HALF_OPEN = 3
+  public static final int VOICE_CMD_OPEN = 1
+  public static final int VOICE_CMD_STOP = 4
+  public static final int VOICE_CMD_VENTILATE = 5
+  public static final int WINDOW_BREATH = 5
+  public static final int WINDOW_CLOSE = 2
+  public static final int WINDOW_DISABLE = 1
+  public static final int WINDOW_ENABLE = 0
+  public static final int WINDOW_INVALID = 0
+  public static final int WINDOW_OPEN_FULL = 1
+  public static final int WINDOW_OPEN_HALF = 4
+  public static final int WINDOW_OPEN_PERCENT_MAX = 100
+  public static final int WINDOW_OPEN_PERCENT_MIN = 0
+  public static final int WINDOW_STOP = 3
+  package AbsBYDAutoBodyworkListener mBodyListener
+  private final Context mContext
+  private static int mDeviceType = 1001
+  private static BYDAutoBodyworkDevice mInstance
+  protected static int mSensorCalFlag = -1
+  protected static int mSensorFlag = -1
+-- getInstance 尝试 --
+  FAIL getInstance(Context) -> java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+
+---- class: android.hardware.bydauto.setting.BYDAutoSettingDevice ----
+FOUND via default
+classloader=java.lang.BootClassLoader
+modifiers=public final
+superclass=android.hardware.bydauto.AbsBYDAutoDevice
+interfaces=
+-- constructors (1) --
+  private BYDAutoSettingDevice(Context)
+-- methods (269) --
+  public factoryResetAll(int) : int
+  public getACAutoAir() : int
+  public getACAutoWindLevel() : int
+  public getACBTWind() : int
+  public getACPauseCycle() : int
+  public getACTunnelCycle() : int
+  public getAirLightPanelState() : int
+  public getAirLightTextNumber() : int
+  public getAirLightTextState() : int
+  public getAutoExternalRearMirrorFollowUpSwitch() : int
+  public getAutoLock() : int
+  public getAutoLockSwitch() : int
+  public getAutoLockTime() : int
+  public getAutoRainWiperState() : int
+  public getBTCallReductionWindMenuState() : int
+  public getBTMacAddr() : byte[]
+  public getBackDoorElectricMode() : int
+  public getBackDoorElectricModeOnlineState() : int
+  public getBackDoorOpenedHeight() : int
+  public getBackHomeLightDelay() : int
+  public getBackHomeLightDelayValue() : int
+  public getBackRowControl() : int
+  public getBasePadAutoRise() : int
+  public getBasePadAutoRiseState() : int
+  public getCarRecorderRecording() : int
+  public getChargingPort() : int
+  public getCourtesyLampTime() : int
+  public getCruiseBulletBox() : int
+  public getDevicetype() : int
+  public getDmPlatform() : int
+  public getDoorLock() : int
+  public getDriveConfig() : int
+  public getDriveDoorCloseInd() : int
+  public getDriverSeatAutoReturn() : int
+  public getDriverSeatBack() : int
+  public getDrivingRecorder() : int
+  public getDrivingRecorderSwitchState() : int
+  public getDualTempAreaAcOnlineState() : int
+  public getEPedalMode() : int
+  public getElecHandbrakeState() : int
+  public getEnergyFeedback() : int
+  public getEngineOilExitUpdateState() : int
+  public getEngineOilLevel() : int
+  public getEngineOilUpdateSignal() : int
+  public getExhibitionMode() : int
+  public getExhibitionStartEnginePrompt() : int
+  public getExternalRearMirrorAutoFoldSetting() : int
+  public getFeatureList() : int[]
+  public getGetPermission() : String
+  public getHandleAutoResetTime() : int
+  public getHomeLightTime() : int
+  public getIALArea() : int
+  public getIALBrightness() : int
+  public getIALBrightness(int) : int
+  public getIALColor() : int
+  public getIALColor(int) : int
+  public getIKEYBTLowPowerMode() : int
+  public getILDuration() : int
+  public getINSTheme() : int
+  public getInsBacklightCtl() : int
+  public getInsideLightDoorState() : int
+  public getInsideRearMirrorScreenSwitchState() : int
+  public static synchronized getInstance(Context) : BYDAutoSettingDevice
+  public getInstrumentAcKeyType() : int
+  public getIntelligentVoiceIND() : int
+  public getKeyPowerLowInd() : int
+  public getLPSwitchDownwindow() : int
+  public getLPSwitchUpwindow() : int
+  public getLanguage() : int
+  public getLanternLanguageMode() : int
+  public getLearnerDriverAccLimitState() : int
+  public getLearnerDriverModeState() : int
+  public getLearnerDriverModeSwitchState() : int
+  public getLeaveCarPInd() : int
+  public getLeaveHomeLightTime() : int
+  public getLeftFieldPlatform() : int
+  public getLeftHeadlampLevel() : int
+  public getLeftHomeLightDelay() : int
+  public getLeftHomeLightDelayValue() : int
+  public getLeftViewMirrorFlipAngle() : int
+  public getLockCarRiseWindow() : int
+  public getLockOff() : int
+  public getLockUpwindow() : int
+  public getLongPressUnlockWindow() : int
+  public getLowBatteryInd() : int
+  public getLowOilInd() : int
+  public getMaintainRemindState() : int
+  public getMassageLevel(int) : int
+  public getMassageMode(int) : int
+  public getMicroSwitchLockWindowState() : int
+  public getMicroSwitchUnlockWindowState() : int
+  public getMissKeyInd() : int
+  public getMultimediaMotorTemperatureState() : int
+  public getNightDRLightOnInd() : int
+  public getNightDriveLightOnReminder() : int
+  public getOffReminder() : int
+  public getOverspeedLock() : int
+  public getOverspeedLockingState() : int
+  public getPM25Power() : int
+  public getPM25Switch() : int
+  public getPM25SwitchCheck() : int
+  public getPM25TimeCheck() : int
+  public getPanoramaSunRoofOnlineState() : int
+  public getParkBrakeInd() : int
+  public getRearAcOnlineState() : int
+  public getRearAcPanelAutoLockTime() : int
+  public getRearMirrorFlip() : int
+  public getRearViewMirrorAngle() : int
+  public getRearViewMirrorAutoFoldMode() : int
+  public getRearViewMirrorAutoFoldModeOnlineState() : int
+  public getRearViewMirrorFlip() : int
+  public getRemoteControlDownwindow() : int
+  public getRemoteControlDownwindowState() : int
+  public getRemoteControlUpwindow() : int
+  public getRemoteControlUpwindowState() : int
+  public getRemoteCtlUnlockingState() : int
+  public getRemoteDrivingOnlineState() : int
+  public getRightHeadlampLevel() : int
+  public getRightViewMirrorFlipAngle() : int
+  public getSOCConfig() : int
+  public getSOCTarget() : int
+  public getSafeBeltInd() : int
+  public getSafeWarnState() : int
+  public getSeatHeatingState(int) : int
+  public getSeatHeatingState1(int) : int
+  public getSeatVentilatingState(int) : int
+  public getSetPermission() : String
+  public getSmartWelcomeLightState() : int
+  public getSpeedReminderValue() : int
+  public getStartKeyState() : int
+  public getStartOrPowerInd() : int
+  public getSteerAssis() : int
+  public getSteerAssistPermission() : int
+  public getSteerBack() : int
+  public getSteerPositionAutoReturn() : int
+  public getSteerType() : int
+  public getSteeringWheelHeatingState() : int
+  public getStopRemoteCtrlDriveInd() : int
+  public getType() : int
+  public getUnlockDownwindow() : int
+  public getUnlockSettingOnlineState() : int
+  public getVehicleState() : int
+  public getVoiceINDLevel() : int
+  public getWindscreenWiperOverhaulState(int) : int
+  public hasFeature(String) : int
+  public postEvent(int, int, int, Object) : boolean
+  public queryAllStatus() : int
+  public registerListener(AbsBYDAutoSettingListener) : void
+  public registerListener(AbsBYDAutoSettingListener, int[]) : void
+  public reset(int, int) : int
+  public resetSetting(int[], int[]) : int
+  public restoreCarDefaultValue() : int
+  public restoreDrDefaultValue() : int
+  public sendBTMacToIKEY(byte[]) : int
+  public sendOffReminder(int) : int
+  private sentBroadcastForCDRCommand(String, int) : int
+  public setACAutoAir(int) : int
+  public setACAutoWindLevel(int) : int
+  public setACBTWind(int) : int
+  public setACPauseCycle(int) : int
+  public setACTunnelCycle(int) : int
+  public setAirLightPanelState(int) : int
+  public setAllStatus() : void
+  public setAutoExternalRearMirrorFollowUpSwitch(int) : int
+  public setAutoLockSwitch(int) : int
+  public setAutoLockTime(int) : int
+  public setAutoRainWiperState(int) : int
+  public setBTCallState(int) : int
+  public setBackDoorElectricMode(int) : int
+  public setBackDoorOpenedHeight(int) : int
+  public setBackHomeLightDelay(int) : int
+  public setBackHomeLightDelayValue(int) : int
+  public setBackRowControl(int) : int
+  public setBasePadAutoRiseState(int) : int
+  private setCDRCommand(int, int) : int
+  public setCallState(int) : int
+  public setCarRecorderRecording(int) : int
+  public setCarSetReset(int, int, int, int, int, int, int, int, int, int) : int
+  public setChargingPort(int) : int
+  public setChildSeatAlarmStatus(int) : int
+  public setCourtesyLampTime(int) : int
+  public setDigitalPanelTestMode(int) : int
+  public setDoorLock(int) : int
+  public setDriveDoorCloseInd(int) : int
+  public setDriverSeatAutoReturn(int) : int
+  public setDrivingRecorderSwitchState(int) : int
+  public setDrivingRecorderUIStatus(int) : int
+  public setEPedalMode(int) : int
+  public setEnergyFeedback(int) : int
+  public setEngineOilExitUpdateState(int) : int
+  public setExhibitionStartEnginePermit(int) : int
+  public setFestivalInfo(int) : int
+  public setFormatMemoryCard(int) : int
+  public setHandleAutoResetTime(int) : int
+  public setHeadlampLevel(int) : int
+  public setIALArea(int) : int
+  public setIALArea(int, int) : int
+  public setIALBrightness(int) : int
+  public setIALBrightness(int, int, int) : int
+  public setIALColor(int) : int
+  public setIALColor(int, int, int) : int
+  public setIALInfo(int, int, int, int) : int
+  public setILDuration(int) : int
+  public setINSTheme(int) : int
+  public setInsideLightDoorState(int) : int
+  public setInsideRearMirrorScreenState(int) : int
+  public setInsideRearMirrorScreenSwitchState(int) : int
+  public setIntelligentVoiceIND(int) : int
+  public setKeyPowerLowInd(int) : int
+  public setLanguage(int) : int
+  public setLanternLanguageMode(int) : int
+  public setLearnerDriverModeSwitchState(int) : int
+  public setLeaveCarPInd(int) : int
+  public setLeftHomeLightDelay(int) : int
+  public setLeftHomeLightDelayValue(int) : int
+  public setLeftViewMirrorFlipAngle(int) : int
+  public setLockCarRiseWindow(int) : int
+  public setLockOff(int) : int
+  public setLockReplayVideo(int) : int
+  public setLongPressUnlockWindow(int) : int
+  public setLowBatteryInd(int) : int
+  public setLowOilInd(int) : int
+  public setMassageLevel(int, int) : int
+  public setMassageMode(int, int) : int
+  public setMcuPH2State(int) : int
+  public setMicroSwitchLockWindowState(int) : int
+  public setMicroSwitchUnlockWindowState(int) : int
+  public setMissKeyInd(int) : int
+  public setNightDRLightOnInd(int) : int
+  public setOverspeedLock(int) : int
+  public setOverspeedLockingState(int) : int
+  public setPM25Power(int) : int
+  public setPM25Switch(int) : int
+  public setPM25SwitchCheck(int) : int
+  public setPM25TimeCheck(int) : int
+  public setPadRotation(int) : int
+  public setParkBrakeInd(int) : int
+  public setRearAcPanelAutoLockTime(int) : int
+  public setRearViewMirrorAutoFoldMode(int) : int
+  public setRearViewMirrorFlip(int) : int
+  public setRemoteControlDownwindowState(int) : int
+  public setRemoteControlUpwindowState(int) : int
+  public setRemoteCtlUnlockingState(int) : int
+  public setRightViewMirrorFlipAngle(int) : int
+  public setSOCTarget(int) : int
+  public setSafeBeltInd(int) : int
+  public setSeatHeatingState(int, int) : int
+  public setSeatHeatingState1(int, int) : int
+  public setSeatVentilatingState(int, int) : int
+  public setSmartWelcomeLightState(int) : int
+  public setSpeedReminderValue(int) : int
+  public setStartOrPowerInd(int) : int
+  public setSteerAssis(int) : int
+  public setSteerPositionAutoReturn(int) : int
+  public setSteeringWheelHeatingState(int) : int
+  public setStopRemoteCtrlDriveInd(int) : int
+  public setTextContent(byte[]) : int
+  public setTextInfo(int, int, int, int, int, int, int, int, int) : int
+  public setUIPlatformState(int) : int
+  public setUserdefinedBodyColor(int) : int
+  public setVoiceINDLevel(int) : int
+  public setWeatherAndTempState(int, int) : int
+  public setWeatherForcast(byte[]) : int
+  public setWindscreenWiperOverhaulState(int, int) : int
+  public takeDrivingRecorderPicture() : int
+  public turnOffInsideLight() : int
+  public turnOffInsideLight(int) : int
+  public unregisterListener(AbsBYDAutoSettingListener) : void
+  public voiceCtlBackDoor(int) : int
+-- fields (532) --
+  public static final int AIR_LIGHT_PANEL_STATE_CLOSE = 2
+  public static final int AIR_LIGHT_PANEL_STATE_FIRST_POWERON = 3
+  public static final int AIR_LIGHT_PANEL_STATE_INVALID = 0
+  public static final int AIR_LIGHT_PANEL_STATE_OPEN = 1
+  public static final int AUTO_LOCK_TIME_30S = 1
+  public static final int AUTO_LOCK_TIME_60S = 2
+  public static final int AUTO_RAIN_WIPER_INVALID = 0
+  public static final int AUTO_RAIN_WIPER_OFF = 2
+  public static final int AUTO_RAIN_WIPER_ON = 1
+  public static final int BACK_DOOR_OPENED_HEIGHT_MAX = 100
+  public static final int BACK_DOOR_OPENED_HEIGHT_MIN = 15
+  public static final int BODY_COLOR_ADVENTURE_GREEN = 64
+  public static final int BODY_COLOR_ALIEN_RAINBOW = 48
+  public static final int BODY_COLOR_ARMOR = 50
+  public static final int BODY_COLOR_ATLANTIS_GREY = 57
+  public static final int BODY_COLOR_BEIA_SNOWCAP_SILVERY = 71
+  public static final int BODY_COLOR_BLACKSTONE_BLUE = 8
+  public static final int BODY_COLOR_BUILD_KILN_PURPLE = 69
+  public static final int BODY_COLOR_CAMOURFLAGE_GREEN = 58
+  public static final int BODY_COLOR_CLIMB_GREY = 63
+  public static final int BODY_COLOR_CRYSTAL_WHITE = 13
+  public static final int BODY_COLOR_CYBER_LIGHT_GOLD = 72
+  public static final int BODY_COLOR_DACHAIDAN_GREY = 51
+  public static final int BODY_COLOR_DELAND_BLACK = 6
+  public static final int BODY_COLOR_DEMON_BLACK = 35
+  public static final int BODY_COLOR_DINGANU_MOSAIC_GREEN = 73
+  public static final int BODY_COLOR_DOME_BLUE = 40
+  public static final int BODY_COLOR_FRENCH_RED = 14
+  public static final int BODY_COLOR_FRUIT_WINE_WOODEN_WEDGE = 60
+  public static final int BODY_COLOR_GALACTIC_PURPLE = 49
+  public static final int BODY_COLOR_GRAY_SMOG = 26
+  public static final int BODY_COLOR_HANGING_SUN_ORANGE = 56
+  public static final int BODY_COLOR_HERTZ_SILVER = 44
+  public static final int BODY_COLOR_HONEY_ORANGE = 18
+  public static final int BODY_COLOR_HONK_WHITE = 75
+  public static final int BODY_COLOR_INK_JADE_GREEN = 78
+  public static final int BODY_COLOR_INVALID = 0
+  public static final int BODY_COLOR_IRON_METEORITE_ASH = 47
+  public static final int BODY_COLOR_JET_BLACK = 1
+  public static final int BODY_COLOR_KANAS_LAKE_GREEN = 53
+  public static final int BODY_COLOR_LEMANG_ORANGE = 42
+  public static final int BODY_COLOR_MATTE_MINERAL_PURPLE = 70
+  public static final int BODY_COLOR_MATTE_TERRACOTTA = 76
+  public static final int BODY_COLOR_MERCURY_BLUE = 32
+  public static final int BODY_COLOR_MILKY_GREEN = 54
+  public static final int BODY_COLOR_MOUNTAIN_ASH = 7
+  public static final int BODY_COLOR_MOUNTAIN_GREEN = 24
+  public static final int BODY_COLOR_MUSHAN_PURPLE = 43
+  public static final int BODY_COLOR_NIU_NEW_NORTH_GREEN = 41
+  public static final int BODY_COLOR_PATKOUR_RED = 62
+  public static final int BODY_COLOR_PINYU_CYAN = 68
+  public static final int BODY_COLOR_POOP_PINK = 20
+  public static final int BODY_COLOR_POPULUS_EUPHRATICA = 52
+  public static final int BODY_COLOR_RED_EMPEROR = 3
+  public static final int BODY_COLOR_ROSEMARY_GREY = 29
+  public static final int BODY_COLOR_ROSE_NEBULA = 45
+  public static final int BODY_COLOR_RUSTLING_GREEN = 19
+  public static final int BODY_COLOR_SANDALWOOD_PURPLE_AND_SUNRISE_GOLD = 79
+  public static final int BODY_COLOR_SHADOW_CYAN = 67
+  public static final int BODY_COLOR_SILVER_GLAZE_WHITE = 74
+  public static final int BODY_COLOR_SILVER_SAND_BLACK = 9
+  public static final int BODY_COLOR_SILVER_TITANATE = 10
+  public static final int BODY_COLOR_SKI_WHITE = 61
+  public static final int BODY_COLOR_SKY_BLUE = 15
+  public static final int BODY_COLOR_SKY_GREEN = 25
+  public static final int BODY_COLOR_SKY_PURPLE = 65
+  public static final int BODY_COLOR_SMART_BLUE = 17
+  public static final int BODY_COLOR_SNOW_WHITE = 4
+  public static final int BODY_COLOR_SPARKING_BLUE = 21
+  public static final int BODY_COLOR_STARRY_GREEN = 46
+  public static final int BODY_COLOR_STAR_OCEAN_BLUE = 66
+  public static final int BODY_COLOR_STRATEGIC_BLUE = 11
+  public static final int BODY_COLOR_SUNSET_SODA_ORANGE = 77
+  public static final int BODY_COLOR_SURFING_BLUE = 22
+  public static final int BODY_COLOR_THE_LOST_ATLANTIS = 30
+  public static final int BODY_COLOR_TIANSHAN_WHITE = 5
+  public static final int BODY_COLOR_TIME_GREY = 2
+  public static final int BODY_COLOR_TITANIUM_EMPTY_GRAY = 12
+  public static final int BODY_COLOR_VATNAJOKULL_BLUE = 55
+  public static final int BODY_COLOR_VIBRANT_ORANGE = 16
+  public static final int BODY_COLOR_WARM_SMOKE_TEA = 59
+  public static final int BODY_COLOR_XK_BLACK = 23
+  public static final int BT_CALL_REDUCTION_WIND_MENU_OFF = 1
+  public static final int BT_CALL_REDUCTION_WIND_MENU_ON = 2
+  public static final int BT_CALL_STATE_BE_CALLED = 2
+  public static final int BT_CALL_STATE_CALL_SOMEBODY = 1
+  public static final int BT_CALL_STATE_DEFAULT = 0
+  public static final int BT_CALL_STATE_IGNORED = 4
+  public static final int BT_CALL_STATE_OVER = 5
+  public static final int BT_CALL_STATE_TALKING = 3
+  public static final int BT_LOW_POWER_MODE_ENTER = 1
+  public static final int BT_LOW_POWER_MODE_EXIT = 2
+  public static final int BT_LOW_POWER_MODE_INVALID = 0
+  public static final int CAR_REAR_VIEW_FIXED_ANGLE = 3
+  protected static final int CAR_REAR_VIEW_FIXED_ANGLE_HAL = 2
+  public static final int CAR_REAR_VIEW_MEMORY_ANGLE = 1
+  public static final int CAR_REAR_VIEW_OFF = 2
+  public static final int CAR_SETTING_INVALID = 0
+  public static final int CAR_SETTING_VALID = 1
+  private final String CDR_LOCK_VIDEO
+  private final String CDR_SWITCH
+  private final String CDR_TAKE_PICTURE
+  public static final int COURTESY_LAMP_TIME_15S = 3
+  public static final int COURTESY_LAMP_TIME_30S = 4
+  public static final int COURTESY_LAMP_TIME_7P5S = 2
+  public static final int COURTESY_LAMP_TIME_OFF = 1
+  public static final int CRUISE_NOT_PROMPT = 0
+  public static final int CRUISE_PROMPT = 1
+  private static final boolean DEBUG = true
+  public static final int DEVICE_HAS_THE_FEATURE = 1
+  public static final int DEVICE_NOT_HAS_THE_FEATURE = 0
+  public static final int DEVICE_THE_FEATURE_LINK_ERROR = 65535
+  public static final int DEVICE_THE_FEATURE_NEVER_GET = 2
+  public static final int DIMMING_CONTROLLER_INTEGRATED = 2
+  public static final int DIMMING_CONTROLLER_INVALID = 0
+  public static final int DIMMING_CONTROLLER_NOT_INTEGRATED = 1
+  public static final int DM20_SOC_TARGET_MIN = 15
+  public static final int DM25_SOC_TARGET_MIN = 25
+  public static final int DRIVER_SEAT = 1
+  public static final int DRIVE_CONFIG_EV_FOUR_WHEEL = 4
+  public static final int DRIVE_CONFIG_FOUR_WHEEL = 2
+  public static final int DRIVE_CONFIG_FRONT = 1
+  public static final int DRIVE_CONFIG_REAR = 3
+  public static final int ENGINE_OIL_LEVEL_1P8_MIN = 2
+  public static final int ENGINE_OIL_LEVEL_2P8_MIN = 3
+  public static final int ENGINE_OIL_LEVEL_3P8_MIN = 4
+  public static final int ENGINE_OIL_LEVEL_4P8_MIN = 5
+  public static final int ENGINE_OIL_LEVEL_5P8_MIN = 6
+  public static final int ENGINE_OIL_LEVEL_6P8_MIN = 7
+  public static final int ENGINE_OIL_LEVEL_7P8_MIN = 8
+  public static final int ENGINE_OIL_LEVEL_BELOW_MIN = 0
+  public static final int ENGINE_OIL_LEVEL_CONFIG = 255
+  public static final int ENGINE_OIL_LEVEL_FAULT = 13
+  public static final int ENGINE_OIL_LEVEL_MAX = 9
+  public static final int ENGINE_OIL_LEVEL_MEASUREMENT = 11
+  public static final int ENGINE_OIL_LEVEL_MIN = 1
+  public static final int ENGINE_OIL_LEVEL_OIL_OK = 12
+  public static final int ENGINE_OIL_LEVEL_OVERFILL = 10
+  public static final int ENGINE_OIL_UPDATE_SIGNAL_NO = 0
+  public static final int ENGINE_OIL_UPDATE_SIGNAL_YES = 1
+  public static final int EXHIBITION_MODE_INDOOR = 1
+  public static final int EXHIBITION_MODE_INVALID = 0
+  public static final int EXHIBITION_MODE_NON = 3
+  public static final int EXHIBITION_MODE_OUTDOOR = 2
+  public static final int EXHIBITION_START_ENGINE_FLAG_FORBID = 2
+  public static final int EXHIBITION_START_ENGINE_FLAG_INVALID = 0
+  public static final int EXHIBITION_START_ENGINE_FLAG_PERMIT = 1
+  public static final int EXHIBITION_START_ENGINE_NO_PROMPT = 1
+  public static final int EXHIBITION_START_ENGINE_PROMPT = 0
+  public static final int EXIT_UPDATE = 1
+  public static final int E_PEDAL_MODE_CLOSE = 2
+  public static final int E_PEDAL_MODE_OPEN = 1
+  public static final int FACTORY_RESET_DEFAULT = 0
+  public static final int FACTORY_RESET_DISABLE = 2
+  public static final int FACTORY_RESET_ENABLE = 1
+  public static final String FEATURE_AUTO_RAIN_WIPER = "AutoRainWiper"
+  public static final String FEATURE_BACK_DOOR = "BackDoor"
+  public static final String FEATURE_BT_CALL_REDUCTION_WIND = "BTCallReductionWind"
+  public static final String FEATURE_BT_KEY = "BluetoothKey"
+  public static final String FEATURE_CAR_REAR_MIRROR_FLIP_ANGEL = "CarRearMirrorFilpAngle"
+  public static final String FEATURE_CMD_HEADLAMP_HEIGHT_CONFIG = "HeadlampHeightConfig"
+  public static final String FEATURE_DIMMING_CONTROLLER_CONFIG = "DimmingControllerConfig"
+  public static final String FEATURE_DOOR_SC10_429 = "DoorSC19"
+  public static final String FEATURE_DRIVER_SEAT_HEATING = "DriverSeatHeating"
+  public static final String FEATURE_DRIVER_SEAT_HEATING_LEVEL1 = "DriverSeatHeatingLevel1"
+  public static final String FEATURE_DRIVER_SEAT_LEGREST_CONFIG = "DriverSeatLegrestConfig"
+  public static final String FEATURE_DRIVER_SEAT_VENTILATING = "DriverSeatVentilating"
+  public static final String FEATURE_DRIVING_RECORDER = "DrivingRecorder"
+  public static final String FEATURE_ENGINE_OIL_DETECTION = "EngineOilDetection"
+  public static final String FEATURE_E_PEDAL_MODE_STATE = "EPedalModeState"
+  public static final String FEATURE_FRONT_WINDSCREEN_WIPER_OVERHAUL = "FrontWindscreenWiperOverhaul"
+  public static final String FEATURE_IAL_AREA_CONFIG = "IALAreaConfig"
+  public static final String FEATURE_IAL_BRIGHTNESS_CONFIG = "IALBrightnessConfig"
+  public static final String FEATURE_IAL_COLOR_CINFIG = "IALColorConfig"
+  public static final String FEATURE_INSIDE_LIGHT = "InsideLight"
+  public static final String FEATURE_INSIDE_LIGHT_DOOR_ONLINE = "InsideLightDoorOnline"
+  public static final String FEATURE_INTERIOR_ATMOSPHERE_LAMP = "InteriorAtmosphereLamp"
+  public static final String FEATURE_LANTERN_LANGUAGE_MODE = "LanternLanguageMode"
+  public static final String FEATURE_LEARNER_DRIVER_MODE = "LearnerDriverMode"
+  public static final String FEATURE_MASSAGE_ONLINE_LB = "MassageOnlineLB"
+  public static final String FEATURE_MASSAGE_ONLINE_RB = "MassageOnlineRB"
+  public static final String FEATURE_OVERSPEED_LOCKING = "OverspeedLocking"
+  public static final String FEATURE_PARKING_AUTO_INNER_LOOP = "ParkingAutoInnerLoop"
+  public static final String FEATURE_PASSENGER_SEAT_HEATING = "PassengerSeatHeating"
+  public static final String FEATURE_PASSENGER_SEAT_HEATING_LEVEL1 = "PassengerSeatHeatingLevel1"
+  public static final String FEATURE_PASSENGER_SEAT_VENTILATING = "PassengerSeatVentilating"
+  public static final String FEATURE_POWER_STEERING = "PowerSteering"
+  public static final String FEATURE_REARVIEW_MIRROR_FOLLOW_UP = "RearviewMirrorFollowUp"
+  public static final String FEATURE_REAR_AC_PANEL_LOCK_TIME = "RearACPanelAutoLockTime"
+  public static final String FEATURE_REAR_LEFT_SEAT_HEATING = "RearLeftSeatHeating"
+  public static final String FEATURE_REAR_LEFT_SEAT_VENTILATING = "RearLeftSeatVentilating"
+  public static final String FEATURE_REAR_RIGHT_SEAT_HEATING = "RearRightSeatHeating"
+  public static final String FEATURE_REAR_RIGHT_SEAT_VENTILATING = "RearRightSeatVentilating"
+  public static final String FEATURE_REAR_WINDSCREEN_WIPER_OVERHAUL = "RearWindscreenWiperOverhaul"
+  public static final String FEATURE_SEAT_HEATING_AND_VENTILATING = "SeatHeatingAndVentilating"
+  public static final String FEATURE_SMART_WELCOME_LIGHT_STATE = "SmartWelcomeLightState"
+  public static final String FEATURE_SPEED_REMINDER_ONLINE = "SpeedReminderOnline"
+  public static final String FEATURE_STEERING_WHEEL_HEATING_STATE = "SteeringWheelHeatingState"
+  public static final String FEATURE_TUNNEL_AUTO_INNER_LOOP = "TunnelAutoInnerLoop"
+  public static final int FESTIVAL_INFO_CHRISTMAS = 9
+  public static final int FESTIVAL_INFO_DRAGON_BOAT_FESTIVAL = 6
+  public static final int FESTIVAL_INFO_INVALID = 0
+  public static final int FESTIVAL_INFO_LABOR_DAY = 5
+  public static final int FESTIVAL_INFO_LANTERN_FESTIVAL = 3
+  public static final int FESTIVAL_INFO_NATIONAL_DAY = 8
+  public static final int FESTIVAL_INFO_NEW_YEAR = 1
+  public static final int FESTIVAL_INFO_SPRING_FESTIVAL = 2
+  public static final int FESTIVAL_INFO_TEACHER_DAY = 7
+  public static final int FESTIVAL_INFO_WOMEN_DAY = 4
+  public static final int FRONT_WINDSCREEN_WIPER = 1
+  private static final String GET_PANARAMA_CAMERA = "vehicle.config.cam_sort"
+  public static final int HANDLE_AUTO_RESET_10MIN = 4
+  public static final int HANDLE_AUTO_RESET_2MIN = 2
+  public static final int HANDLE_AUTO_RESET_5MIN = 3
+  public static final int HANDLE_AUTO_RESET_OFF = 1
+  public static final int HEADLAMP_HEIGHT_LEVEL_INVALID = 0
+  public static final int HEADLAMP_HEIGHT_LEVEL_MAX = 11
+  public static final int HEADLAMP_HEIGHT_LEVEL_MIN = 1
+  public static final int IAL_AREA_ALL_ROW = 3
+  public static final int IAL_AREA_BACK_ROW = 2
+  public static final int IAL_AREA_FRONT_ROW = 1
+  private static final int IAL_AREA_INVALID = 0
+  private static final int IAL_BRIGHTNESS_INVALID = 0
+  public static final int IAL_BRIGHTNESS_MAX = 5
+  public static final int IAL_BRIGHTNESS_MIN = 0
+  public static final int IAL_COLD_WHITE = 2
+  public static final int IAL_COLOR_INVALID = 0
+  public static final int IAL_COLOR_NONE = 1
+  public static final int IAL_COLOR_ONE = 2
+  public static final int IAL_COLOR_SEVEN = 3
+  public static final int IAL_COLOR_THIRTYONE = 4
+  public static final int IAL_CTRL_SOURCE_UI = 0
+  public static final int IAL_CTRL_SOURCE_VOICE = 1
+  public static final int IAL_DARK_BLUE = 7
+  public static final int IAL_ICE_BLUE = 1
+  public static final int IAL_OTHER_COLOR = 31
+  public static final int IAL_RED_ORANGE = 4
+  public static final int IAL_RED_PURPLE = 6
+  public static final int IAL_TRUE_RED = 5
+  public static final int IAL_WARM_WHITE = 3
+  public static final int IL_DURATION_15_S = 3
+  public static final int IL_DURATION_30_S = 4
+  public static final int IL_DURATION_7p5_S = 2
+  public static final int IL_DURATION_OFF = 1
+  public static final int INSIDE_LIGHT_DOOR_CLOSE = 2
+  public static final int INSIDE_LIGHT_DOOR_INVALID = 0
+  public static final int INSIDE_LIGHT_DOOR_OPEN = 1
+  public static final int INSIGHT_LIGHT_OFF = 1
+  public static final int INSIGHT_LIGHT_ON = 2
+  public static final int INSTRUMENT_AC_KEY_AUTO = 2
+  public static final int INSTRUMENT_AC_KEY_AUTODIAGNOSIS_SIGNAL = 13
+  public static final int INSTRUMENT_AC_KEY_FRONT_DEFROST = 3
+  public static final int INSTRUMENT_AC_KEY_INVALID = 0
+  public static final int INSTRUMENT_AC_KEY_OFF = 1
+  public static final int INSTRUMENT_AC_KEY_PRESS_AC = 10
+  public static final int INSTRUMENT_BACKLIGHT_CTL_TYPE_N = 1
+  public static final int INSTRUMENT_BACKLIGHT_CTL_TYPE_R = 0
+  private final int INTELLIGENTV_VOICE_DVR_UI
+  private final int INTELLIGENTV_VOICE_LOCK
+  private final int INTELLIGENTV_VOICE_RECORD
+  private final int INTELLIGENTV_VOICE_TAKE_PICTURE
+  private final int KEY_LOCK_VIDEO
+  private final int KEY_TAKE_PICTURE
+  public static final int LANTERN_LANGUAGE_MODE_HL_LOCK_WELCOME = 3
+  public static final int LANTERN_LANGUAGE_MODE_HL_UNLOCK_WELCOME = 2
+  public static final int LANTERN_LANGUAGE_MODE_NONE = 1
+  public static final int LEARNER_DRIVER_ACC_LIMIT_STATE_ACTIVATED = 0
+  public static final int LEARNER_DRIVER_ACC_LIMIT_STATE_INACTIVATED = 1
+  public static final int LEARNER_DRIVER_MODE_STATE_ENTERED = 2
+  public static final int LEARNER_DRIVER_MODE_STATE_ENTERING = 1
+  public static final int LEARNER_DRIVER_MODE_STATE_ERROR = 6
+  public static final int LEARNER_DRIVER_MODE_STATE_EXITED = 4
+  public static final int LEARNER_DRIVER_MODE_STATE_EXITING = 3
+  public static final int LEARNER_DRIVER_MODE_STATE_INVALID = 0
+  public static final int LEARNER_DRIVER_MODE_STATE_UNAVAILABLE = 5
+  protected static final int LEARNER_DRIVER_MODE_SWITCH_OFF = 2
+  protected static final int LEARNER_DRIVER_MODE_SWITCH_ON = 1
+  public static final int LEFT_FIELD_PLATFORM_INVALID = 0
+  public static final int LEFT_FIELD_PLATFORM_L1 = 1
+  public static final int LEFT_FIELD_PLATFORM_L2 = 2
+  public static final int LEFT_FIELD_PLATFORM_L3 = 3
+  public static final int LEFT_FIELD_PLATFORM_L4 = 4
+  public static final int MASSAGE_LEVEL_INTENSITY1 = 1
+  public static final int MASSAGE_LEVEL_INTENSITY2 = 2
+  public static final int MASSAGE_LEVEL_INTENSITY3 = 3
+  public static final int MASSAGE_LEVEL_INVALID = 0
+  public static final int MASSAGE_MODE_CLOSE = 1
+  public static final int MASSAGE_MODE_INVALID = 0
+  public static final int MASSAGE_MODE_PULSE = 3
+  public static final int MASSAGE_MODE_SHOULDER = 6
+  public static final int MASSAGE_MODE_STRETCH = 4
+  public static final int MASSAGE_MODE_WAIST = 5
+  public static final int MASSAGE_MODE_WAVE = 2
+  public static final int MCU_PH2_STATE_H = 1
+  public static final int MCU_PH2_STATE_L = 0
+  public static final int MCU_RESTART_INVALID = 0
+  public static final int MCU_RESTART_VALID = 1
+  public static final int MULTIMEDIA_MOTOR_DIRECTION_LAND_TO_VERT = 1
+  public static final int MULTIMEDIA_MOTOR_DIRECTION_VERT_TO_LAND = 2
+  public static final int MULTIMEDIA_MOTOR_EVENTS_TRIGGER_ANTIPINCH = 1
+  public static final int MULTIMEDIA_MOTOR_EVENTS_TRIGGER_LOCKEDROTOR = 2
+  public static final int MULTIMEDIA_MOTOR_STATUS_START = 1
+  public static final int MULTIMEDIA_MOTOR_STATUS_STOP = 2
+  public static final int MULTIMEDIA_MOTOR_SWITCH_TRIGGER_0 = 1
+  public static final int MULTIMEDIA_MOTOR_SWITCH_TRIGGER_90 = 2
+  public static final int MULTIMEDIA_MOTOR_TEMP_NORMAL = 1
+  public static final int MULTIMEDIA_MOTOR_TEMP_OVERHEAT = 2
+  public static final int MULTIMEDIA_MOTOR_VOLTAGE_HIGHT = 3
+  public static final int MULTIMEDIA_MOTOR_VOLTAGE_LOW = 2
+  public static final int MULTIMEDIA_MOTOR_VOLTAGE_NORMAL = 1
+  public static final int NEED_NOTICE = 2
+  public static final int NIGHT_DRIVE_LIGHT_ON_REMINDER_OFF = 0
+  public static final int NIGHT_DRIVE_LIGHT_ON_REMINDER_ON = 1
+  public static final int NOT_NEED_NOTICE = 1
+  public static final int OVERSPEED_LOCKING_OFF = 0
+  public static final int OVERSPEED_LOCKING_ON = 1
+  public static final int PASSENGER_SEAT = 2
+  public static final int REARVIEW_MIRROR_AUTO_FOLD_INVALID = 0
+  public static final int REARVIEW_MIRROR_AUTO_FOLD_NO = 1
+  public static final int REARVIEW_MIRROR_AUTO_FOLD_YES = 2
+  public static final int REAR_AC_PANEL_AUTO_LOCK_0S = 1
+  public static final int REAR_AC_PANEL_AUTO_LOCK_15S = 4
+  public static final int REAR_AC_PANEL_AUTO_LOCK_5S = 2
+  public static final int REAR_AC_PANEL_AUTO_LOCK_8S = 3
+  public static final int REAR_AC_PANEL_AUTO_LOCK_INVALID = 0
+  public static final int REAR_LEFT_SEAT = 3
+  public static final int REAR_RIGHT_SEAT = 4
+  public static final int REAR_WINDSCREEN_WIPER = 2
+  public static final int REMINDER_FINISH = 2
+  public static final int REMINDER_INVALID = 0
+  public static final int REMINDER_POWER_ONOFF = 2
+  public static final int REMINDER_REMINDING = 1
+  public static final int REMINDER_SHUTDOWN_POWER = 1
+  public static final int REMOTE_CONTROL_UNLOCKING_OFF = 0
+  public static final int REMOTE_CONTROL_UNLOCKING_ON = 1
+  public static final int REQUEST_UPDATE = 0
+  public static final int RESET_INVALID = 0
+  public static final int RESET_ITEM_ATMP = 4
+  public static final int RESET_ITEM_BACK_LIGHT = 6
+  public static final int RESET_ITEM_DOOR_WINDOW = 0
+  public static final int RESET_ITEM_LOCK = 1
+  public static final int RESET_ITEM_READING_LIGHT = 5
+  public static final int RESET_ITEM_REAR_MIRROR = 3
+  public static final int RESET_ITEM_SEAT_SELF_RETURN = 2
+  public static final int RESET_VALID = 1
+  public static final int RESTORE_DEFAULT_VALUES = 1
+  public static final int ROTATION_HORIZONTAL = 1
+  public static final int ROTATION_VERTICAL = 2
+  public static final int SEAT_HEATING_HIGH = 3
+  public static final int SEAT_HEATING_LEVEL1_CLOSE = 5
+  public static final int SEAT_HEATING_LEVEL1_OFF = 1
+  public static final int SEAT_HEATING_LEVEL1_ON = 2
+  public static final int SEAT_HEATING_LEVEL1_OPEN = 4
+  public static final int SEAT_HEATING_LEVEL3 = 4
+  public static final int SEAT_HEATING_LEVEL3_ON = 6
+  public static final int SEAT_HEATING_LOW = 2
+  public static final int SEAT_HEATING_OFF = 1
+  public static final int SEAT_VENTILATING_HIGH = 3
+  public static final int SEAT_VENTILATING_LEVEL1_CLOSE = 5
+  public static final int SEAT_VENTILATING_LEVEL1_OPEN = 4
+  public static final int SEAT_VENTILATING_LEVEL3 = 4
+  public static final int SEAT_VENTILATING_LEVEL3_ON = 6
+  public static final int SEAT_VENTILATING_LOW = 2
+  public static final int SEAT_VENTILATING_OFF = 1
+  public static final int SETTING_CMD_MASSAGE_LB = 1
+  public static final int SETTING_CMD_MASSAGE_RB = 2
+  public static final int SETTING_COMMAND_BUSY = -2147482647
+  public static final int SETTING_COMMAND_FAILED = -2147482648
+  public static final int SETTING_COMMAND_INVALID = -2147482645
+  public static final int SETTING_COMMAND_SUCCESS = 0
+  public static final int SETTING_COMMAND_TIMEOUT = -2147482646
+  private static final String SETTING_COMMON_PERM = "android.permission.BYDAUTO_SETTING_COMMON"
+  static final String SETTING_GET_PERM = "android.permission.BYDAUTO_SETTING_GET"
+  static final String SETTING_SET_PERM = "android.permission.BYDAUTO_SETTING_SET"
+  public static final int SET_AC_AUTO_AIR_COMFORT = 2
+  public static final int SET_AC_AUTO_AIR_ECONOMY = 1
+  public static final int SET_AC_AUTO_AIR_SMARTS = 3
+  public static final int SET_AC_AUTO_WIND_LV_LARGE = 3
+  public static final int SET_AC_AUTO_WIND_LV_MEDIUM = 2
+  public static final int SET_AC_AUTO_WIND_LV_SMALL = 1
+  public static final int SET_ALL_INTERFACE_SETTINGS_AND_KEY = 3
+  public static final int SET_ALL_INTERFACE_SETTINGS_NO_KEY = 2
+  public static final int SET_CAR_LIGHT_DELAY_VALUE_MAX = 60
+  public static final int SET_CAR_LIGHT_DELAY_VALUE_MIN = 0
+  public static final int SET_CAR_LOCK_OFF_4DOORS = 0
+  public static final int SET_CAR_LOCK_OFF_DR_SIDE = 1
+  public static final int SET_CAR_REAR_VIEW_FLIP_ANGLE_MAX = 8
+  public static final int SET_CAR_REAR_VIEW_FLIP_ANGLE_MIN = 0
+  public static final int SET_CAR_SPEECH_VOL_HIGH = 3
+  public static final int SET_CAR_SPEECH_VOL_LOW = 1
+  public static final int SET_CAR_SPEECH_VOL_MEDIUM = 2
+  public static final int SET_CHARGE_PORT_LOCK_MODE = 2
+  public static final int SET_CHILD_SEAT_ALARM_STATUS = 2
+  public static final int SET_CHILD_SEAT_NO_ALARM_STATUS = 1
+  public static final int SET_DM_PLATFORM_INVALID = 0
+  public static final int SET_DM_PLATFORM_ONE = 1
+  public static final int SET_DM_PLATFORM_TWO = 2
+  public static final int SET_DR_ENERGY_FB_LARGE = 2
+  public static final int SET_DR_ENERGY_FB_STANDARD = 1
+  public static final int SET_DR_SOC_TARGET_MAX = 70
+  public static final int SET_DR_SOC_TARGET_MIN = 0
+  public static final int SET_DR_ST_ASSIS_COMFORT = 1
+  public static final int SET_DR_ST_ASSIS_SPORT = 2
+  public static final int SET_DR_SWITCH_FAIL = 0
+  public static final int SET_DR_SWITCH_FAIL_WHILE_LOCKING = 2
+  public static final int SET_DR_SWITCH_SUCCESS = 1
+  public static final int SET_INSIDE_REAR_SCREEN_COMPASS = 2
+  public static final int SET_INSIDE_REAR_SCREEN_OFF = 3
+  public static final int SET_INSIDE_REAR_SCREEN_VIDEO_RECORDING = 1
+  public static final int SET_INS_THEME_MAX = 10
+  public static final int SET_INS_THEME_MIN = 1
+  public static final int SET_INVALID = 255
+  public static final int SET_LANGUAGE_ARABIC = 5
+  public static final int SET_LANGUAGE_COMPLEX_CHINESE = 2
+  public static final int SET_LANGUAGE_ENGLISH = 3
+  public static final int SET_LANGUAGE_RUSSIAN = 4
+  public static final int SET_LANGUAGE_SIMPLE_CHINESE = 1
+  public static final int SET_NO_DETECT = 0
+  public static final int SET_NO_INTERFACE_ALL_SETTINGS = 0
+  public static final int SET_OFF = 0
+  public static final int SET_ON = 1
+  public static final int SET_ONLINE = 1
+  public static final int SET_ONLY_RECORD = 1
+  public static final int SET_PM25_SWITCH_OFF_ALL = 3
+  public static final int SET_PM25_SWITCH_ON_ALL = 0
+  public static final int SET_PM25_SWITCH_ON_IN = 1
+  public static final int SET_PM25_SWITCH_ON_OUT = 2
+  public static final int SET_STEER_ASSIST_FORBIT = 1
+  public static final int SET_STEER_ASSIST_PERMISSION = 0
+  public static final int SET_UNINVALID = 255
+  private int SINGLE_DOOR_OPEN_OFF
+  private int SINGLE_DOOR_OPEN_ON
+  public static final int SMART_WELCOME_LIGHT_CLOSE = 2
+  public static final int SMART_WELCOME_LIGHT_INVALID = 0
+  public static final int SMART_WELCOME_LIGHT_OPEN = 1
+  public static final int SOC_CONFIG_DM20 = 3
+  public static final int SOC_CONFIG_DM25 = 2
+  public static final int SOC_CONFIG_OFFLINE = 1
+  public static final int SPEED_REMINDER_MAX = 240
+  public static final int SPEED_REMINDER_MIN = 60
+  public static final int SPEED_REMINDER_MPH_MAX = 150
+  public static final int SPEED_REMINDER_MPH_MIN = 35
+  public static final int SPEED_REMINDER_OFF = 241
+  public static final int SPEED_REMINDER_TO_SET_MPH_ON = 75
+  public static final int SPEED_REMINDER_TO_SET_ON = 120
+  public static final int START_KEY_BOTH_VALID = 3
+  public static final int START_KEY_INVALID = 0
+  public static final int START_KEY_SIG1_VALID = 1
+  public static final int START_KEY_SIG2_VALID = 2
+  public static final int STATE_LOCK_RECORD = 2
+  public static final int STATE_NORMAL_RECORD = 1
+  public static final int STATE_TAKE_PICTURE = 4
+  public static final int STEERING_WHEEL_HEATING_INVALID = 0
+  public static final int STEERING_WHEEL_HEATING_OFF = 1
+  public static final int STEERING_WHEEL_HEATING_ON = 2
+  public static final int STEER_INVALID = 0
+  public static final int STEER_QIN_WITHOUT_ACC = 3
+  public static final int STEER_QIN_WITH_ACC = 4
+  public static final int STEER_YUAN_WITHOUT_ACC = 1
+  public static final int STEER_YUAN_WITH_ACC = 2
+  protected static final String TAG = "BYDAutoSettingDevice"
+  public static final int TEMP_VALUE_MAX = 164
+  public static final int TEMP_VALUE_MIN = -80
+  public static final int TEST_MODE_ENTER = 1
+  public static final int TEST_MODE_INVALID = 0
+  public static final int TEXT_ANIMATION_TYPE_INVALID = 0
+  public static final int TEXT_ANIMATION_TYPE_MAX = 14
+  public static final int TEXT_ANIMATION_TYPE_MIN = 2
+  public static final int TEXT_BACKGROUND_INVALID = 0
+  public static final int TEXT_BACKGROUND_NUMBER_MAX = 14
+  public static final int TEXT_BACKGROUND_NUMBER_MIN = 2
+  public static final int TEXT_COLOR_B_VALUE_INVALID = 0
+  public static final int TEXT_COLOR_B_VALUE_MAX = 254
+  public static final int TEXT_COLOR_B_VALUE_MIN = 1
+  public static final int TEXT_COLOR_G_VALUE_INVALID = 0
+  public static final int TEXT_COLOR_G_VALUE_MAX = 254
+  public static final int TEXT_COLOR_G_VALUE_MIN = 1
+  public static final int TEXT_COLOR_R_VALUE_INVALID = 0
+  public static final int TEXT_COLOR_R_VALUE_MAX = 254
+  public static final int TEXT_COLOR_R_VALUE_MIN = 1
+  public static final int TEXT_CONTENT_LENGTH_MAX = 255
+  public static final int TEXT_CONTENT_LENGTH_MIN = 1
+  public static final int TEXT_INFO_NUMBER_INVALID = 0
+  public static final int TEXT_INFO_NUMBER_MAX = 62
+  public static final int TEXT_INFO_NUMBER_MIN = 1
+  public static final int TEXT_NO_ANIMATION = 1
+  public static final int TEXT_NO_BACKGROUND = 1
+  public static final int TEXT_PLAY_SPEED_INVALID = 0
+  public static final int TEXT_PLAY_SPEED_MAX = 14
+  public static final int TEXT_PLAY_SPEED_MIN = 2
+  public static final int TEXT_PLAY_SPEED_SHOW_NOW = 1
+  public static final int TEXT_SIZE_INVALID = 0
+  public static final int TEXT_SIZE_MAX = 254
+  public static final int TEXT_SIZE_MIN = 1
+  public static final int TEXT_STATE_INVALID = 0
+  public static final int TEXT_STATE_READ = 1
+  public static final int TEXT_STATE_READING = 1
+  public static final int TEXT_STATE_READ_COMPLETE = 2
+  public static final int TEXT_STATE_READ_FAILURE = 3
+  public static final int TEXT_STATE_WRITE = 2
+  public static final int TEXT_STATE_WRITE_COMPLETE = 5
+  public static final int TEXT_STATE_WRITE_FAILURE = 6
+  public static final int TEXT_STATE_WRITING = 4
+  public static final int UI_GENERATION_ONE = 0
+  public static final int UI_GENERATION_ONE_PONIT_FIVE = 1
+  public static final int VEHICLE_STATE_BT_ON = 6
+  public static final int VEHICLE_STATE_EXHIBITION_MODE = 8
+  public static final int VEHICLE_STATE_HIGH_TEMP_DISINFECT = 7
+  public static final int VEHICLE_STATE_INVALID = 0
+  public static final int VEHICLE_STATE_NON_REMOTE_BOOT = 2
+  public static final int VEHICLE_STATE_OUTDOOR_EXHIBITION_MODE = 9
+  public static final int VEHICLE_STATE_PRESS_STARTUP = 5
+  public static final int VEHICLE_STATE_REMOTE_BOOT = 1
+  public static final int VEHICLE_STATE_REMOTE_CONTROL_START = 3
+  public static final int VEHICLE_STATE_SMART_CHARGE = 4
+  public static final int VOICE_CMD_CLOSE = 3
+  public static final int VOICE_CMD_OPEN = 1
+  public static final int VOICE_CMD_STOP = 2
+  public static final int WEATHER_FORCAST_BYTE_LEN = 33
+  public static final int WEATHER_STATE_CLOUDY = 1
+  public static final int WEATHER_STATE_INVALID = 0
+  public static final int WEATHER_STATE_RAINY = 3
+  public static final int WEATHER_STATE_SNOWY = 4
+  public static final int WEATHER_STATE_SUNNY = 2
+  public static final int WINDSCREEN_WIPER_OVERHAUL_CLOSE = 2
+  public static final int WINDSCREEN_WIPER_OVERHAUL_INVALID = 0
+  public static final int WINDSCREEN_WIPER_OVERHAUL_OPEN = 1
+  public static final int WINDSCREEN_WIPER_UNALLOWED_OVERHAUL = 3
+  private IBYDCDRService mBydCDRService
+  private final Context mContext
+  private static int mDeviceType = 1023
+  private static BYDAutoSettingDevice mInstance
+-- getInstance 尝试 --
+  OK getInstance(Context) -> android.hardware.bydauto.setting.BYDAutoSettingDevice
+-- 只读 getter 测试 --
+  getSteeringWheelHeatingState() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  getSeatHeatingState(1) -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  getSeatVentilatingState(1) -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  getEnergyFeedback() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  getSOCTarget() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  getChargingPort() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  getRearAcOnlineState() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  getDualTempAreaAcOnlineState() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+
+---- class: android.hardware.bydauto.doorlock.BYDAutoDoorLockDevice ----
+FOUND via default
+classloader=java.lang.BootClassLoader
+modifiers=public final
+superclass=android.hardware.bydauto.AbsBYDAutoDevice
+interfaces=
+-- constructors (1) --
+  private BYDAutoDoorLockDevice(Context)
+-- methods (11) --
+  public getDevicetype() : int
+  public getDoorLockStatus(int) : int
+  public getFeatureList() : int[]
+  public getGetPermission() : String
+  public static synchronized getInstance(Context) : BYDAutoDoorLockDevice
+  public getSetPermission() : String
+  public getType() : int
+  public postEvent(int, int, int, Object) : boolean
+  public registerListener(AbsBYDAutoDoorLockListener) : void
+  public registerListener(AbsBYDAutoDoorLockListener, int[]) : void
+  public unregisterListener(AbsBYDAutoDoorLockListener) : void
+-- fields (23) --
+  private static final boolean DEBUG = true
+  public static final int DOOR_LOCK_AREA_BACK = 5
+  public static final int DOOR_LOCK_AREA_CHILDLOCK_LEFT = 6
+  public static final int DOOR_LOCK_AREA_CHILDLOCK_RIGHT = 7
+  public static final int DOOR_LOCK_AREA_LEFT_FRONT = 1
+  public static final int DOOR_LOCK_AREA_LEFT_REAR = 2
+  public static final int DOOR_LOCK_AREA_RIGHT_FRONT = 3
+  public static final int DOOR_LOCK_AREA_RIGHT_REAR = 4
+  public static final int DOOR_LOCK_COMMAND_BUSY = -2147482647
+  public static final int DOOR_LOCK_COMMAND_FAILED = -2147482648
+  public static final int DOOR_LOCK_COMMAND_INVALID_VALUE = -2147482645
+  public static final int DOOR_LOCK_COMMAND_SUCCESS = 0
+  public static final int DOOR_LOCK_COMMAND_TIMEOUT = -2147482646
+  private static final String DOOR_LOCK_COMMON_PERM = "android.permission.BYDAUTO_DOOR_LOCK_COMMON"
+  static final String DOOR_LOCK_GET_PERM = "android.permission.BYDAUTO_DOOR_LOCK_GET"
+  static final String DOOR_LOCK_SET_PERM = "android.permission.BYDAUTO_DOOR_LOCK_SET"
+  public static final int DOOR_LOCK_STATE_INVALID = 0
+  public static final int DOOR_LOCK_STATE_LOCK = 2
+  public static final int DOOR_LOCK_STATE_UNLOCK = 1
+  protected static final String TAG = "BYDAutoDoorLockDevice"
+  private final Context mContext
+  private static int mDeviceType = 1041
+  private static BYDAutoDoorLockDevice mInstance
+-- getInstance 尝试 --
+  OK getInstance(Context) -> android.hardware.bydauto.doorlock.BYDAutoDoorLockDevice
+-- 只读 getter 测试 --
+  getDoorLockStatus(1) -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+
+---- class: android.hardware.bydauto.light.BYDAutoLightDevice ----
+FOUND via default
+classloader=java.lang.BootClassLoader
+modifiers=public final
+superclass=android.hardware.bydauto.AbsBYDAutoDevice
+interfaces=
+-- constructors (1) --
+  private BYDAutoLightDevice(Context)
+-- methods (29) --
+  public getAFSSwitch() : int
+  public getAllStatus() : void
+  public getDayRunningLightState() : int
+  public getDayTimeLightState() : int
+  public getDevicetype() : int
+  public getDoubleFlashLightState() : int
+  public getFeatureList() : int[]
+  public getGetPermission() : String
+  public getGroupHeadlightState(int) : int
+  public getIlluminationIntensityLevel() : int
+  public static synchronized getInstance(Context) : BYDAutoLightDevice
+  public getLightAdbState(int) : int
+  public getLightAutoStatus() : int
+  public getLightStatus(int) : int
+  public getReversingLightState() : int
+  public getSequentialLightState() : int
+  public getSetPermission() : String
+  public getStopLightState() : int
+  public getTurnLightFlashState() : int
+  public getTurnLightState() : int
+  public getTurnLightState(int) : int
+  public getType() : int
+  public hasFeature(String) : int
+  public postEvent(int, int, int, Object) : boolean
+  public registerListener(AbsBYDAutoLightListener) : void
+  public registerListener(AbsBYDAutoLightListener, int[]) : void
+  public setAcLightAdbState(int) : int
+  public setDayTimeLightState(int) : int
+  public unregisterListener(AbsBYDAutoLightListener) : void
+-- fields (101) --
+  public static final int DAYTIME_LIGHT_CLOSE = 2
+  public static final int DAYTIME_LIGHT_INVALID = 0
+  public static final int DAYTIME_LIGHT_OPEN = 1
+  public static final int DAYTIME_LIGHT_UNDEFINED = 3
+  public static final int DAY_RUNNING_LIGHT_INVALID = 0
+  public static final int DAY_RUNNING_LIGHT_OFF = 2
+  public static final int DAY_RUNNING_LIGHT_ON = 1
+  private static final boolean DEBUG = true
+  public static final int DEVICE_HAS_THE_FEATURE = 1
+  public static final int DEVICE_NOT_HAS_THE_FEATURE = 0
+  public static final int DEVICE_THE_FEATURE_LINK_ERROR = 65535
+  public static final int DEVICE_THE_FEATURE_NEVER_GET = 2
+  public static final int DOUBLE_FLASH_INVALID = 0
+  public static final int DOUBLE_FLASH_OFF = 2
+  public static final int DOUBLE_FLASH_ON = 1
+  public static final String FEATURE_DAY_RUNNING_LIGHT_3AC = "DayRunningLight3ac"
+  public static final String FEATURE_DAY_RUNNING_LIGHT_475 = "DayRunningLight475"
+  public static final String FEATURE_DAY_RUNNING_LIGHT_CONFIG = "DayRunningLightConfig"
+  public static final String FEATURE_LIGHT_LEFT_ADB = "LeftADB"
+  public static final String FEATURE_LIGHT_RIGHT_ADB = "RightADB"
+  public static final int LEFT_TURN_LIGHT = 1
+  public static final int LIGHT_ADB_ACTIVATION = 3
+  public static final int LIGHT_ADB_FAULT = 5
+  public static final int LIGHT_ADB_INVALID = 0
+  public static final int LIGHT_ADB_OFF = 1
+  public static final int LIGHT_ADB_STANDBY = 2
+  public static final int LIGHT_ADB_STATE_INVALID = 0
+  public static final int LIGHT_ADB_STATE_OFF = 2
+  public static final int LIGHT_ADB_STATE_ON = 1
+  public static final int LIGHT_ADB_WORKING = 4
+  public static final int LIGHT_COMMAND_BUSY = -2147482647
+  public static final int LIGHT_COMMAND_FAILED = -2147482648
+  public static final int LIGHT_COMMAND_INVALID = -2147482645
+  public static final int LIGHT_COMMAND_SUCCESS = 0
+  public static final int LIGHT_COMMAND_TIMEOUT = -2147482646
+  public static final int LIGHT_FL_ADB = 0
+  public static final int LIGHT_FOOT = 8
+  public static final int LIGHT_FRONT_FOG = 6
+  public static final int LIGHT_FR_ADB = 1
+  static final String LIGHT_GET_PERM = "android.permission.BYDAUTO_LIGHT_GET"
+  public static final int LIGHT_GROUP_LEFT = 0
+  public static final int LIGHT_GROUP_RIGHT = 1
+  public static final int LIGHT_HAS_DEVICE = 1
+  public static final int LIGHT_HIGH_BEAM = 3
+  public static final int LIGHT_ILLUM_LEVEL1 = 1
+  public static final int LIGHT_ILLUM_LEVEL2 = 2
+  public static final int LIGHT_ILLUM_LEVEL3 = 3
+  public static final int LIGHT_ILLUM_LEVEL4 = 4
+  public static final int LIGHT_ILLUM_LEVEL5 = 5
+  public static final int LIGHT_LEFT_TURN_SIGNAL = 4
+  public static final int LIGHT_LOW_BEAM = 2
+  public static final int LIGHT_NOT_HAS_DEVICE = 2
+  public static final int LIGHT_OFF = 0
+  public static final int LIGHT_ON = 1
+  public static final int LIGHT_REAR_FOG = 7
+  public static final int LIGHT_RIGHT_TURN_SIGNAL = 5
+  static final String LIGHT_SET_PERM = "android.permission.BYDAUTO_LIGHT_SET"
+  public static final int LIGHT_SIDE = 1
+  public static final int LIGHT_STATE_FAULT = 1
+  public static final int LIGHT_STATE_INVALID = 2
+  public static final int LIGHT_STATE_NORMAL = 0
+  public static final int REVERSING_LIGHT_INVALID = 0
+  public static final int REVERSING_LIGHT_OFF = 2
+  public static final int REVERSING_LIGHT_ON = 1
+  public static final int RIGHT_TURN_LIGHT = 2
+  public static final int SEQUENTIAL_LIGHT_INVALID = 3
+  public static final int SEQUENTIAL_LIGHT_OFF = 1
+  public static final int SEQUENTIAL_LIGHT_ON = 0
+  public static final int STOP_LIGHT_FLASH = 2
+  public static final int STOP_LIGHT_INVALID = 0
+  public static final int STOP_LIGHT_OFF = 3
+  public static final int STOP_LIGHT_ON = 1
+  protected static final String TAG = "BYDAutoLightDevice"
+  public static final int TURN_LIGHT_FLASH_DANGER = 6
+  public static final int TURN_LIGHT_FLASH_EMERG = 7
+  public static final int TURN_LIGHT_FLASH_FAST = 9
+  public static final int TURN_LIGHT_FLASH_REAR_END = 8
+  public static final int TURN_LIGHT_INVALID = 0
+  public static final int TURN_LIGHT_LEFT_FLASH_FAST = 3
+  public static final int TURN_LIGHT_LEFT_FLASH_NORMAL = 2
+  public static final int TURN_LIGHT_LEFT_LONG = 3
+  public static final int TURN_LIGHT_LEFT_SHORT = 2
+  public static final int TURN_LIGHT_LONG = 2
+  public static final int TURN_LIGHT_NOT_FLASH = 1
+  public static final int TURN_LIGHT_OFF = 1
+  public static final int TURN_LIGHT_RIGHT_FLASH_FAULT = 5
+  public static final int TURN_LIGHT_RIGHT_FLASH_NORMAL = 4
+  public static final int TURN_LIGHT_RIGHT_LONG = 5
+  public static final int TURN_LIGHT_RIGHT_SHORT = 4
+  public static final int TURN_LIGHT_SHORT = 1
+  private final Context mContext
+  private static int mDeviceType = 1004
+  private static int mFrontFogLightIsOn = 0
+  private static int mHighBeamLightIsOn = 0
+  private static BYDAutoLightDevice mInstance
+  private static int mLeftTurnLightIsOn = 0
+  private static int mLightAutoIsOn = 0
+  private static int mLowBeamLightIsOn = 0
+  private static int mRearFogLightIsOn = 0
+  private static int mRightTurnLightIsOn = 0
+  private static int mSideLightIsOn = 0
+-- getInstance 尝试 --
+  OK getInstance(Context) -> android.hardware.bydauto.light.BYDAutoLightDevice
+-- 只读 getter 测试 --
+  getDayTimeLightState() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+
+---- class: android.hardware.bydauto.tyre.BYDAutoTyreDevice ----
+FOUND via default
+classloader=java.lang.BootClassLoader
+modifiers=public final
+superclass=android.hardware.bydauto.AbsBYDAutoDevice
+interfaces=
+-- constructors (1) --
+  private BYDAutoTyreDevice(Context)
+-- methods (22) --
+  public getAllStatus() : void
+  public getDevicetype() : int
+  public getFeatureList() : int[]
+  public getGetPermission() : String
+  public getIndirectTyreSystemState() : int
+  public static synchronized getInstance(Context) : BYDAutoTyreDevice
+  public getSetPermission() : String
+  public getType() : int
+  public getTyreAirLeakState(int) : int
+  public getTyreBatteryState() : int
+  public getTyreBatteryValue(int) : double
+  public getTyrePressureState(int) : int
+  public getTyrePressureValue(int) : int
+  public getTyreSignalState(int) : int
+  public getTyreSystemState() : int
+  public getTyreTemperatureState() : int
+  public hasFeature(String) : int
+  public postEvent(int, int, int, Object) : boolean
+  public registerListener(AbsBYDAutoTyreListener) : void
+  public registerListener(AbsBYDAutoTyreListener, int[]) : void
+  public setIndirectTyreConfirm(int) : int
+  public unregisterListener(AbsBYDAutoTyreListener) : void
+-- fields (52) --
+  private static final boolean DEBUG = true
+  public static final int DEVICE_HAS_THE_FEATURE = 1
+  public static final int DEVICE_NOT_HAS_THE_FEATURE = 0
+  public static final int DEVICE_THE_FEATURE_LINK_ERROR = 65535
+  public static final int DEVICE_THE_FEATURE_NEVER_GET = 2
+  public static final String FEATURE_INDIRECT_TYRE_PRESSURE_DISPLAY = "IndirectTyrePressureDisplay"
+  public static final String FEATURE_INDIRECT_TYRE_PRESSURE_ONLINE = "IndirectTyrePressureMonitor"
+  public static final String FEATURE_TYRE_PRESSURE_ONLINE = "TyrePressureMonitor"
+  public static final int INDIRECT_TYRE_PRESSURE_CONFIRM = 1
+  public static final int INDITECT_TYRE_SYSTEM_RESETTING = 1
+  public static final int INDITECT_TYRE_SYSTEM_RESET_FAILED = 3
+  public static final int INDITECT_TYRE_SYSTEM_RESET_SUCCESS = 2
+  protected static final String TAG = "BYDAutoTyreDevice"
+  public static final int TYRE_AIR_LEAK_STATE_NORMAL = 0
+  public static final int TYRE_AIR_LEAK_STATE_QUICK = 1
+  public static final int TYRE_AIR_LEAK_STATE_SLOW = 2
+  public static final int TYRE_BATTERY_STATE_LOW = 1
+  public static final int TYRE_BATTERY_STATE_NORMAL = 0
+  public static final double TYRE_BATTERY_VOLTAGE_MAX = 40.0
+  public static final double TYRE_BATTERY_VOLTAGE_MIN = 0.0
+  public static final int TYRE_COMMAND_AREA_LEFT_FRONT = 1
+  public static final int TYRE_COMMAND_AREA_LEFT_REAR = 3
+  public static final int TYRE_COMMAND_AREA_RIGHT_FRONT = 2
+  public static final int TYRE_COMMAND_AREA_RIGHT_REAR = 4
+  public static final int TYRE_COMMAND_BUSY = -2147482647
+  public static final int TYRE_COMMAND_FAILED = -2147482648
+  public static final int TYRE_COMMAND_INVALID_VALUE = -2147482645
+  public static final int TYRE_COMMAND_SUCCESS = 0
+  public static final int TYRE_COMMAND_TIMEOUT = -2147482646
+  static final String TYRE_GET_PERM = "android.permission.BYDAUTO_TYRE_GET"
+  public static final int TYRE_PRESSURE_STATE_NORMAL = 0
+  public static final int TYRE_PRESSURE_STATE_OVERPRESSURE = 1
+  public static final int TYRE_PRESSURE_STATE_UNDERPRESSURE = 2
+  public static final int TYRE_PRESSURE_VALUE_MAX = 4094
+  public static final int TYRE_PRESSURE_VALUE_MIN = 0
+  static final String TYRE_SET_PERM = "android.permission.BYDAUTO_TYRE_SET"
+  public static final int TYRE_SIGNAL_STATE_ERROR = 1
+  public static final int TYRE_SIGNAL_STATE_NORMAL = 0
+  public static final int TYRE_SYSTEM_STATE_BREAKDOWN = 3
+  public static final int TYRE_SYSTEM_STATE_MASKED = 4
+  public static final int TYRE_SYSTEM_STATE_NORMAL = 0
+  public static final int TYRE_SYSTEM_STATE_SELF_CHECKING = 1
+  public static final int TYRE_SYSTEM_STATE_SIGNAL_ANOMAL = 2
+  public static final double TYRE_TEMPERATURE_MAX = 369.4
+  public static final double TYRE_TEMPERATURE_MIN = -40.0
+  public static final int TYRE_TEMPERATURE_STATE_HIGH = 2
+  public static final int TYRE_TEMPERATURE_STATE_NORMAL = 0
+  public static final int TYRE_TEMPERATURE_STATE_SLEEP = 3
+  public static final int TYRE_TEMPERATURE_STATE_SUPER_HIGH = 1
+  private final Context mContext
+  private static int mDeviceType = 1016
+  private static BYDAutoTyreDevice mInstance
+-- getInstance 尝试 --
+  OK getInstance(Context) -> android.hardware.bydauto.tyre.BYDAutoTyreDevice
+-- 只读 getter 测试 --
+  getTyrePressureValue(1) -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+
+---- class: android.hardware.bydauto.pm2p5.BYDAutoPM2p5Device ----
+FOUND via default
+classloader=java.lang.BootClassLoader
+modifiers=public final
+superclass=android.hardware.bydauto.AbsBYDAutoDevice
+interfaces=
+-- constructors (1) --
+  private BYDAutoPM2p5Device(Context)
+-- methods (24) --
+  public getAllStatus() : void
+  public getDevicetype() : int
+  public getFeatureList() : int[]
+  public getGetPermission() : String
+  public static synchronized getInstance(Context) : BYDAutoPM2p5Device
+  public getPM2p5AnionState() : int
+  public getPM2p5CheckState() : int[]
+  public getPM2p5DualChannelDetectState() : int
+  public getPM2p5Level() : int[]
+  public getPM2p5OnlineState() : int
+  public getPM2p5Value() : int[]
+  public getPM2p5WarningInfo() : int
+  public getPromptInfo() : int
+  public getSetPermission() : String
+  public getType() : int
+  public hasFeature(String) : int
+  public postEvent(int, int, int, Object) : boolean
+  public registerListener(AbsBYDAutoPM2p5Listener) : void
+  public registerListener(AbsBYDAutoPM2p5Listener, int[]) : void
+  public setAllStatus() : void
+  public setPM2p5AnionDetectState(int) : int
+  public setPM2p5DualChannelDetectState(int) : int
+  public syncPM2p5AllStatus() : int
+  public unregisterListener(AbsBYDAutoPM2p5Listener) : void
+-- fields (39) --
+  private static final boolean DEBUG = true
+  public static final int DEVICE_HAS_THE_FEATURE = 1
+  public static final int DEVICE_NOT_HAS_THE_FEATURE = 0
+  public static final int DEVICE_THE_FEATURE_LINK_ERROR = 65535
+  public static final String FEATURE_ANION_DETECT = "AnionDetect"
+  public static final String FEATURE_DUAL_CHANNEL_DETECT = "DualChannelDetect"
+  public static final int PM2P5_COMMAND_BUSY = -2147482647
+  public static final int PM2P5_COMMAND_FAILED = -2147482648
+  public static final int PM2P5_COMMAND_INVALID_VALUE = -2147482645
+  public static final int PM2P5_COMMAND_SUCCESS = 0
+  public static final int PM2P5_COMMAND_TIMEOUT = -2147482646
+  private static final String PM2P5_GET_PERM = "android.permission.BYDAUTO_PM2P5_GET"
+  public static final int PM2P5_LEVEL_EXCELLENT = 1
+  public static final int PM2P5_LEVEL_GOOD = 2
+  public static final int PM2P5_LEVEL_HEAVY = 5
+  public static final int PM2P5_LEVEL_INVALID = 0
+  public static final int PM2P5_LEVEL_LOW_GRADE = 3
+  public static final int PM2P5_LEVEL_MIDDLE = 4
+  public static final int PM2P5_LEVEL_SERIOUS = 6
+  public static final int PM2P5_ONLINE_STATE_NULL = 0
+  public static final int PM2P5_ONLINE_STATE_OFF = 2
+  public static final int PM2P5_ONLINE_STATE_ON = 1
+  private static final String PM2P5_SET_PERM = "android.permission.BYDAUTO_PM2P5_SET"
+  public static final int PM2P5_STATE_OFF = 0
+  public static final int PM2P5_STATE_ON = 1
+  public static final int PM2P5_VALUE_MAX = 3000
+  public static final int PM2P5_VALUE_MIN = 0
+  public static final int PROMPT_INFO_INNER_LOOP = 2
+  public static final int PROMPT_INFO_NORMAL = 0
+  public static final int PROMPT_INFO_START_AC = 1
+  public static final int STATE_CLOSE = 2
+  public static final int STATE_OPEN = 1
+  protected static final String TAG = "BYDAutoPM2p5Device"
+  public static final int WARNING_INFO_EXCESS_IN = 1
+  public static final int WARNING_INFO_EXCESS_OUT = 2
+  public static final int WARNING_INFO_NORMAL = 0
+  private final Context mContext
+  private static int mDeviceType = 1008
+  private static BYDAutoPM2p5Device mInstance
+-- getInstance 尝试 --
+  OK getInstance(Context) -> android.hardware.bydauto.pm2p5.BYDAutoPM2p5Device
+-- 只读 getter 测试 --
+  getPM2p5Value() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  getPM2p5Level() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  getPM2p5OnlineState() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+
+---- class: android.hardware.bydauto.engine.BYDAutoEngineDevice ----
+FOUND via default
+classloader=java.lang.BootClassLoader
+modifiers=public final
+superclass=android.hardware.bydauto.AbsBYDAutoDevice
+interfaces=
+-- constructors (1) --
+  private BYDAutoEngineDevice(Context)
+-- methods (25) --
+  public getAllStatus() : void
+  public getDevicetype() : int
+  public getEngineCode() : String
+  public getEngineCoolantLevel() : int
+  public getEngineDisplacement() : double
+  public getEnginePower() : int
+  public getEngineSimulatorVoiceSource() : int
+  public getEngineSpeed() : int
+  public getEngineSpeedWarningValue() : int
+  public getEngineState() : byte[]
+  public getEngineVoiceSimulatorState() : int
+  public getFeatureList() : int[]
+  public getGetPermission() : String
+  public static synchronized getInstance(Context) : BYDAutoEngineDevice
+  public getOilLevel() : int
+  public getSetPermission() : String
+  public getType() : int
+  public hasFeature(String) : int
+  public postEvent(int, int, byte[], Object) : boolean
+  public registerListener(AbsBYDAutoEngineListener) : void
+  public registerListener(AbsBYDAutoEngineListener, int[]) : void
+  public setAllStatus() : void
+  public setEngineSimulatorVoiceSource(int) : int
+  public setEngineVoiceSimulatorState(int) : int
+  public unregisterListener(AbsBYDAutoEngineListener) : void
+-- fields (65) --
+  private static final boolean DEBUG = true
+  public static final int DEVICE_HAS_THE_FEATURE = 1
+  public static final int DEVICE_NOT_HAS_THE_FEATURE = 0
+  public static final int DEVICE_THE_FEATURE_LINK_ERROR = 65535
+  public static final int DEVICE_THE_FEATURE_NEVER_GET = 2
+  public static final int ENGINE_CAPACITY_MAX = 250
+  public static final int ENGINE_CAPACITY_MIN = 0
+  public static final int ENGINE_COMMAND_BUSY = -2147482647
+  public static final int ENGINE_COMMAND_FAILED = -2147482648
+  public static final int ENGINE_COMMAND_INVALID_VALUE = -2147482645
+  public static final int ENGINE_COMMAND_SUCCESS = 0
+  public static final int ENGINE_COMMAND_TIMEOUT = -2147482646
+  public static final int ENGINE_COOLANT_LEVEL_LOW = 2
+  public static final int ENGINE_COOLANT_LEVEL_NORMAL = 1
+  public static final int ENGINE_COOLING_FAN_TEMPERATURE_MAX = 1
+  public static final int ENGINE_COOLING_FAN_TEMPERATURE_MIN = 0
+  public static final double ENGINE_DISPLACEMENT_MAX = 25.5
+  public static final double ENGINE_DISPLACEMENT_MIN = 0.0
+  private static final String ENGINE_GET_PERM = "android.permission.BYDAUTO_ENGINE_GET"
+  public static final int ENGINE_IDLING_STATE_OFF = 0
+  public static final int ENGINE_IDLING_STATE_ON = 1
+  public static final double ENGINE_MILEAGE_MAX = 1677721.5
+  public static final double ENGINE_MILEAGE_MIN = 0.0
+  public static final int ENGINE_OIL_MAX = 254
+  public static final int ENGINE_OIL_MIN = 0
+  public static final int ENGINE_POWER_MAX = 300
+  public static final int ENGINE_POWER_MIN = -100
+  private static final String ENGINE_SET_PERM = "android.permission.BYDAUTO_ENGINE_SET"
+  public static final int ENGINE_SIMULATOR_VOICE_SOURCE_1 = 1
+  public static final int ENGINE_SIMULATOR_VOICE_SOURCE_2 = 2
+  public static final int ENGINE_SIMULATOR_VOICE_SOURCE_3 = 3
+  public static final int ENGINE_SPEED_MAX = 8000
+  public static final int ENGINE_SPEED_MIN = 0
+  public static final int ENGINE_SPEED_WARNING_NO = 1
+  public static final int ENGINE_SPEED_WARNING_YES = 0
+  public static final int ENGINE_STATE_BREAKDOWN = 2
+  public static final int ENGINE_STATE_NORMAL = 1
+  public static final int ENGINE_TARGET_IDLING_VALUE_MAX = 2540
+  public static final int ENGINE_TARGET_IDLING_VALUE_MIN = 0
+  public static final String ENGINE_TYPE1 = "371QA"
+  public static final String ENGINE_TYPE10 = "488QA"
+  public static final String ENGINE_TYPE11 = "4G15"
+  public static final String ENGINE_TYPE12 = "4G18"
+  public static final String ENGINE_TYPE13 = "4G69"
+  public static final String ENGINE_TYPE14 = "473QE"
+  public static final String ENGINE_TYPE15 = "471ZQA"
+  public static final String ENGINE_TYPE2 = "473QB"
+  public static final String ENGINE_TYPE3 = "473QC"
+  public static final String ENGINE_TYPE4 = "473QD"
+  public static final String ENGINE_TYPE5 = "476ZQA"
+  public static final String ENGINE_TYPE6 = "483QA"
+  public static final String ENGINE_TYPE7 = "483QB"
+  public static final String ENGINE_TYPE8 = "483QB CNG"
+  public static final String ENGINE_TYPE9 = "487ZQA"
+  public static final int ENGINE_VOICE_SIMULATOR_OFF = 0
+  public static final int ENGINE_VOICE_SIMULATOR_ON = 1
+  public static final int ENGINE_WATER_TEMPERATURE_ABNORMAL = 255
+  public static final int ENGINE_WATER_TEMPERATURE_MAX = 194
+  public static final int ENGINE_WATER_TEMPERATURE_MIN = -60
+  public static final String FEATURE_ENGINE_VOICE_SIMULATOR = "EngineVoiceSimulator"
+  public static final String FEATURE_ENGINE_VOICE_SOURCE = "EngineVoiceSource"
+  protected static final String TAG = "BYDAutoEngineDevice"
+  private final Context mContext
+  private static int mDeviceType = 1012
+  private static BYDAutoEngineDevice mInstance
+-- getInstance 尝试 --
+  OK getInstance(Context) -> android.hardware.bydauto.engine.BYDAutoEngineDevice
+-- 只读 getter 测试 --
+  getEngineVoiceSimulatorState() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+
+---- class: bydservice.android.hardware.bydauto.BYDAutoDevice ----
+NOT_FOUND (Class.forName 与 context.classLoader 均失败)
+
+---- class: android.hardware.bydauto.BYDAutoDevice ----
+NOT_FOUND (Class.forName 与 context.classLoader 均失败)
+
+---- class: bydservice.android.hardware.bydauto.ac.AbsBYDAutoAcListener ----
+NOT_FOUND (Class.forName 与 context.classLoader 均失败)
+
+---- class: bydservice.android.hardware.IBYDAutoListener ----
+NOT_FOUND (Class.forName 与 context.classLoader 均失败)
+
+---- class: android.hardware.bydauto.AbsBYDAutoListener ----
+NOT_FOUND (Class.forName 与 context.classLoader 均失败)
+
+---- class: bydservice.android.hardware.bydauto.AbsBYDAutoListener ----
+NOT_FOUND (Class.forName 与 context.classLoader 均失败)
+
+==== 探针结束（只读，未发送任何控制指令）====

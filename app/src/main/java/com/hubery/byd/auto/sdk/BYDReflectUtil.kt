@@ -61,7 +61,12 @@ object BYDReflectUtil {
         }
     }
 
-    private fun resolveMethod(clazz: Class<*>, methodName: String, paramCount: Int): Method? {
+    private fun resolveMethod(
+        clazz: Class<*>,
+        methodName: String,
+        paramCount: Int,
+        logMissing: Boolean = true
+    ): Method? {
         val cache = cacheFor(clazz)
         val methods = methodsFor(cache, paramCount)
         methods[methodName]?.let { return it }
@@ -82,41 +87,37 @@ object BYDReflectUtil {
                 methods.putIfAbsent(methodName, method) ?: method
             } catch (_: NoSuchMethodException) {
                 missingMethods.add(key)
-                FileLogger.e(
-                    TAG,
-                    "Method not found: ${clazz.name}.$methodName(int x $paramCount)"
-                )
+                if (logMissing) {
+                    FileLogger.e(
+                        TAG,
+                        "Method not found: ${clazz.name}.$methodName(int x $paramCount)"
+                    )
+                }
                 null
             } catch (error: Exception) {
                 missingMethods.add(key)
-                FileLogger.e(
-                    TAG,
-                    "Method lookup failed: ${clazz.name}.$methodName(int x $paramCount)",
-                    error
-                )
+                if (logMissing) {
+                    FileLogger.e(
+                        TAG,
+                        "Method lookup failed: ${clazz.name}.$methodName(int x $paramCount)",
+                        error
+                    )
+                }
                 null
             }
         }
     }
 
-    /** 获取 BYDAutoDevice 实例，并在新旧包名之间回退。 */
+    /**
+     * 获取 BYDAutoDevice 实例。
+     * 由平台兼容层决定优先前缀：DiLink4 保持 bydservice 优先，DiLink3 优先 android.hardware，
+     * 同时始终保留另一套前缀回退。
+     */
     @JvmStatic
     fun getDeviceInstance(context: Context, className: String): Any? {
-        tryGetInstance(context, className)?.let { instance ->
-            FileLogger.i(TAG, "BYD device ready via $className")
-            return instance
-        }
-
-        val altPath = when {
-            className.startsWith("bydservice.android.hardware.bydauto.") ->
-                className.replace("bydservice.android.hardware.bydauto.", "android.hardware.bydauto.")
-            className.startsWith("android.hardware.bydauto.") ->
-                className.replace("android.hardware.bydauto.", "bydservice.android.hardware.bydauto.")
-            else -> null
-        }
-        altPath?.let { path ->
-            tryGetInstance(context, path)?.let { instance ->
-                FileLogger.i(TAG, "BYD device ready via $path")
+        for (candidate in BydPlatformCompat.candidateClassNames(className)) {
+            tryGetInstance(context, candidate)?.let { instance ->
+                FileLogger.i(TAG, "BYD device ready via $candidate")
                 return instance
             }
         }
@@ -167,6 +168,19 @@ object BYDReflectUtil {
             method.invoke(target) as Int
         } catch (error: Exception) {
             reportMethodFailure(method, error)
+        }
+    }
+
+    /** 可选 getter：方法不存在时静默返回 null，用于不同 DiLink 版本的兼容回退。 */
+    @JvmStatic
+    fun callOptionalIntMethod(target: Any?, methodName: String): Int? {
+        if (target == null) return null
+        val method = resolveMethod(target.javaClass, methodName, 0, logMissing = false) ?: return null
+        return try {
+            method.invoke(target) as Int
+        } catch (error: Exception) {
+            reportMethodFailure(method, error)
+            null
         }
     }
 

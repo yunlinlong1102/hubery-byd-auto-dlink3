@@ -18,11 +18,14 @@ import com.hubery.byd.auto.manager.VehicleStateManager
 import com.hubery.byd.auto.sdk.BYDAutoAcDevice
 import com.hubery.byd.auto.sdk.BYDAutoBodyworkDevice
 import com.hubery.byd.auto.sdk.BYDAutoDoorLockDevice
+import com.hubery.byd.auto.sdk.BYDAutoEnergyDevice
 import com.hubery.byd.auto.sdk.BYDAutoEngineDevice
 import com.hubery.byd.auto.sdk.BYDAutoLightDevice
 import com.hubery.byd.auto.sdk.BYDAutoPM2p5Device
 import com.hubery.byd.auto.sdk.BYDAutoSettingDevice
+import com.hubery.byd.auto.sdk.BYDAutoStatisticDevice
 import com.hubery.byd.auto.sdk.BYDAutoTyreDevice
+import com.hubery.byd.auto.sdk.BydPlatformCompat
 import com.hubery.byd.auto.service.BYDCoreService
 import com.hubery.byd.auto.service.NavBarAccessibilityService
 import com.hubery.byd.auto.util.FileLogger
@@ -1003,6 +1006,40 @@ class BydVehicleControlBackend(context: Context) : VehicleControlBackend {
                 }
             } else if (scope == StatusScope.PM25) {
                 parts.add("PM2.5：接口未连接")
+            }
+        }
+
+        // 兼容设计：DiLink4 的 all 查询保持原输出不变；DiLink3 的 all 追加运行模式/里程。
+        // 显式查询 energy 时两个平台都尝试，接口不可用则优雅降级。
+        val includeEnergy = scope == StatusScope.ENERGY ||
+            (scope == StatusScope.ALL && BydPlatformCompat.isDiLink3())
+        if (includeEnergy) {
+            val energy = BYDAutoEnergyDevice(appContext)
+            val statistic = BYDAutoStatisticDevice(appContext)
+            val energyParts = mutableListOf<String>()
+            if (energy.isAvailable) {
+                val mode = energy.getEnergyMode()
+                if (mode >= 0) {
+                    energyParts.add("运行模式：${BYDAutoEnergyDevice.energyModeLabel(mode)}")
+                }
+                val operation = energy.getOperationMode()
+                if (operation >= 0) {
+                    energyParts.add("驾驶模式：${BYDAutoEnergyDevice.operationModeLabel(operation)}")
+                }
+            }
+            if (statistic.isAvailable) {
+                val mileage = statistic.getMileage()
+                mileage.totalKm?.let { energyParts.add("总里程：${it}公里") }
+                mileage.evKm?.let { energyParts.add("EV里程：${it}公里") }
+                mileage.hevKm?.let {
+                    val note = if (mileage.hevComputed) "（总里程减EV里程推算）" else ""
+                    energyParts.add("HEV里程：${it}公里$note")
+                }
+            }
+            if (energyParts.isNotEmpty()) {
+                parts.add(energyParts.joinToString("，"))
+            } else if (scope == StatusScope.ENERGY) {
+                parts.add("运行模式与里程：接口未连接或暂不可读取")
             }
         }
 

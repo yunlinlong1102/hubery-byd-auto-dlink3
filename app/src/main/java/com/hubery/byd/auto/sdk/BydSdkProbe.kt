@@ -8,6 +8,7 @@ import android.os.Environment
 import android.util.Log
 import com.hubery.byd.auto.BuildConfig
 import com.hubery.byd.auto.FakeContext
+import com.hubery.byd.auto.adb.LocalAdbClient
 import com.hubery.byd.auto.util.VehicleSystemInfo
 import java.io.File
 import java.lang.reflect.Field
@@ -24,7 +25,21 @@ import java.util.Locale
 object BydSdkProbe {
     const val TAG = "BydSdkProbe"
     private const val FILE_NAME = "sdk-probe.txt"
+    private const val PERM_FILE_NAME = "sdk-perm.txt"
     private const val PUBLIC_DIR = "Download/HuberyBYDAuto"
+
+    /** 当前阶段处理空调（含除霜）、车窗、日间行车灯、四轮胎压、运行模式与里程所需权限，不处理门锁。 */
+    private val targetBydPermissions = listOf(
+        "android.permission.BYDAUTO_AC_GET",
+        "android.permission.BYDAUTO_AC_SET",
+        "android.permission.BYDAUTO_BODYWORK_GET",
+        "android.permission.BYDAUTO_BODYWORK_SET",
+        "android.permission.BYDAUTO_LIGHT_GET",
+        "android.permission.BYDAUTO_LIGHT_SET",
+        "android.permission.BYDAUTO_TYRE_GET",
+        "android.permission.BYDAUTO_ENERGY_GET",
+        "android.permission.BYDAUTO_STATISTIC_GET"
+    )
 
     data class Result(
         val report: String,
@@ -44,7 +59,9 @@ object BydSdkProbe {
         "light.BYDAutoLightDevice",
         "tyre.BYDAutoTyreDevice",
         "pm2p5.BYDAutoPM2p5Device",
-        "engine.BYDAutoEngineDevice"
+        "engine.BYDAutoEngineDevice",
+        "energy.BYDAutoEnergyDevice",
+        "statistic.BYDAutoStatisticDevice"
     )
 
     private val extraClasses = listOf(
@@ -76,7 +93,11 @@ object BydSdkProbe {
         "android.permission.BYDAUTO_LIGHT_GET",
         "android.permission.BYDAUTO_LIGHT_SET",
         "android.permission.BYDAUTO_PM2P5_COMMON",
-        "android.permission.BYDAUTO_ENGINE_COMMON"
+        "android.permission.BYDAUTO_ENGINE_COMMON",
+        "android.permission.BYDAUTO_ENERGY_COMMON",
+        "android.permission.BYDAUTO_ENERGY_GET",
+        "android.permission.BYDAUTO_STATISTIC_COMMON",
+        "android.permission.BYDAUTO_STATISTIC_GET"
     )
 
     private val relevantPackages = listOf(
@@ -136,6 +157,22 @@ object BydSdkProbe {
         ),
         "BYDAutoEngineDevice" to listOf(
             "getEngineVoiceSimulatorState" to 0
+        ),
+        "BYDAutoEnergyDevice" to listOf(
+            "getEnergyMode" to 0,
+            "getOperationMode" to 0,
+            "getPowerGenerationState" to 0,
+            "getPowerGenerationValue" to 0,
+            "getRoadSurfaceMode" to 0
+        ),
+        "BYDAutoStatisticDevice" to listOf(
+            "getTotalMileageValue" to 0,
+            "getEVMileageValue" to 0,
+            "getHEVMileageValue" to 0,
+            "getElecPercentageValue" to 0,
+            "getElecDrivingRangeValue" to 0,
+            "getFuelDrivingRangeValue" to 0,
+            "getFuelPercentageValue" to 0
         )
     )
 
@@ -172,6 +209,125 @@ object BydSdkProbe {
         }, "BydSdkProbe").apply { isDaemon = true }.start()
     }
 
+    /**
+     * 尝试通过本地 ADB 为空调/车窗/灯光/胎压/运行模式与里程的 BYD GET/SET 权限授权，并 dump 权限分类信息。
+     * 结果写入 sdk-perm.txt（公共下载目录、应用外部目录、应用内部目录）与 logcat。
+     */
+    @JvmStatic
+    fun repairPermissions(context: Context): Result {
+        val appContext = context.applicationContext ?: context
+        val packageName = appContext.packageName
+        val report = buildString {
+            appendLine("==== Hubery BYD Permission Repair ====")
+            appendLine("time=${SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date())}")
+            appendLine("package=$packageName")
+            appendLine("byd.platform=${BydPlatformCompat.current().displayName}")
+            appendLine()
+            val adb = LocalAdbClient.getInstance(appContext)
+            var connected = adb.isConnected
+            if (!connected) {
+                for (i in 0 until 5) {
+                    if (adb.generateConnection()) {
+                        connected = true
+                        break
+                    }
+                    Thread.sleep(500)
+                }
+            }
+            appendLine("localAdb.connected=$connected")
+            if (!connected) {
+                appendLine("无法连接本地 ADB，无法尝试授权。请确认车机 ADB 5555 已开启。")
+            } else {
+                appendLine()
+                appendLine("-- adb 环境 --")
+                appendLine("id -> ${adb.exec("id").trim()}")
+                appendLine("ro.debuggable -> ${adb.exec("getprop ro.debuggable").trim()}")
+                val suPath = adb.exec("which su").trim()
+                appendLine("which su -> ${suPath.ifBlank { "(none)" }}")
+                val hasSu = suPath.isNotBlank() && !suPath.contains("not found", ignoreCase = true)
+                if (hasSu) {
+                    appendLine("su -c id -> ${adb.exec("su -c id").trim()}")
+                }
+                appendLine()
+                appendLine("-- 权限状态与 pm grant 尝试 --")
+                targetBydPermissions.forEach { permission ->
+                    val before = permissionStatus(appContext, permission)
+                    appendLine("$permission: before=$before")
+                    if (before != "GRANTED") {
+                        val cmd = "pm grant $packageName $permission"
+                        val output = adb.exec(cmd).trim()
+                        appendLine("  $cmd -> ${output.ifBlank { "(no output)" }}")
+                        var after = permissionStatus(appContext, permission)
+                        appendLine("  after pm grant: $after")
+                        if (after != "GRANTED" && hasSu) {
+                            val suCmd = "su -c $cmd"
+                            val suOutput = adb.exec(suCmd).trim()
+                            appendLine("  $suCmd -> ${suOutput.ifBlank { "(no output)" }}")
+                            after = permissionStatus(appContext, permission)
+                            appendLine("  after su pm grant: $after")
+                        }
+                    }
+                }
+                val grantedCount = targetBydPermissions.count { permissionStatus(appContext, it) == "GRANTED" }
+                appendLine()
+                appendLine("-- 结果汇总 --")
+                appendLine("granted=$grantedCount/${targetBydPermissions.size}")
+                if (grantedCount == targetBydPermissions.size) {
+                    appendLine("全部授权成功。请彻底退出并重新打开 App（让空调/车身/灯光/胎压/能量/里程设备重新连接），再测试空调、除霜、车窗、日行灯、胎压和运行模式/里程读取。")
+                } else {
+                    appendLine("仍有权限未授予。若 pm grant 报 not a changeable permission type，说明是签名/特权权限，需要走 root 或广播方案。")
+                }
+                appendLine()
+                appendLine("-- dumpsys package 中 AC/BODYWORK/LIGHT/TYRE/ENERGY/STATISTIC 权限分类 --")
+                val dump = adb.exec("dumpsys package $packageName") ?: ""
+                val lines = dump.lineSequence().map { it.trim() }.filter {
+                    it.contains("BYDAUTO_AC_") ||
+                        it.contains("BYDAUTO_BODYWORK_") ||
+                        it.contains("BYDAUTO_LIGHT_") ||
+                        it.contains("BYDAUTO_TYRE_") ||
+                        it.contains("BYDAUTO_ENERGY_") ||
+                        it.contains("BYDAUTO_STATISTIC_") ||
+                        it.startsWith("requested permissions:") ||
+                        it.startsWith("install permissions:") ||
+                        it.startsWith("runtime permissions:")
+                }.toList()
+                if (lines.isEmpty()) {
+                    appendLine("(未获取到相关行，dumpsys 输出长度=${dump.length})")
+                } else {
+                    lines.forEach { appendLine(it) }
+                }
+            }
+            appendLine()
+            appendLine("==== 结束 ====")
+        }
+        val savedPaths = saveReport(appContext, report, PERM_FILE_NAME)
+        logReport(report, savedPaths)
+        return Result(report, savedPaths)
+    }
+
+    /** 在后台线程尝试授予 BYD 权限，回调也在后台线程触发。 */
+    @JvmStatic
+    fun repairPermissionsAsync(context: Context, onDone: ((Result) -> Unit)? = null) {
+        val appContext = context.applicationContext ?: context
+        Thread({
+            val result = try {
+                repairPermissions(appContext)
+            } catch (t: Throwable) {
+                Log.e(TAG, "权限修复异常", t)
+                Result("PERM_REPAIR_CRASH: ${describeChain(t)}", emptyList())
+            }
+            onDone?.invoke(result)
+        }, "BydPermRepair").apply { isDaemon = true }.start()
+    }
+
+    private fun permissionStatus(context: Context, permission: String): String {
+        return if (context.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED) {
+            "GRANTED"
+        } else {
+            "DENIED"
+        }
+    }
+
     private fun appendEnvironment(context: Context, sb: StringBuilder) {
         sb.appendLine()
         sb.appendLine("==== 1. 环境 ====")
@@ -186,6 +342,7 @@ object BydSdkProbe {
         sb.appendLine("app.versionName=${BuildConfig.VERSION_NAME}")
         sb.appendLine("app.versionCode=${BuildConfig.VERSION_CODE}")
         sb.appendLine("app.channel=${BuildConfig.CHANNEL}")
+        sb.appendLine("byd.platform=${BydPlatformCompat.current().displayName}")
         try {
             VehicleSystemInfo.capture().toDiagnosticLines().forEach { sb.appendLine(it) }
         } catch (t: Throwable) {
@@ -463,13 +620,13 @@ object BydSdkProbe {
         return sb.toString()
     }
 
-    private fun saveReport(context: Context, report: String): List<String> {
+    private fun saveReport(context: Context, report: String, fileName: String = FILE_NAME): List<String> {
         val saved = mutableListOf<String>()
         if (canWritePublicStorage(context)) {
             try {
                 val dir = File(Environment.getExternalStorageDirectory(), PUBLIC_DIR)
                 if (dir.exists() || dir.mkdirs()) {
-                    val file = File(dir, FILE_NAME)
+                    val file = File(dir, fileName)
                     file.writeText(report, Charsets.UTF_8)
                     saved.add(file.absolutePath)
                 }
@@ -481,7 +638,7 @@ object BydSdkProbe {
             val dir = context.getExternalFilesDir(null)
             if (dir != null) {
                 if (dir.exists() || dir.mkdirs()) {
-                    val file = File(dir, FILE_NAME)
+                    val file = File(dir, fileName)
                     file.writeText(report, Charsets.UTF_8)
                     saved.add(file.absolutePath)
                 }
@@ -490,7 +647,7 @@ object BydSdkProbe {
             Log.w(TAG, "写入外部私有目录失败", t)
         }
         try {
-            val file = File(context.filesDir, FILE_NAME)
+            val file = File(context.filesDir, fileName)
             file.writeText(report, Charsets.UTF_8)
             saved.add(file.absolutePath)
         } catch (t: Throwable) {

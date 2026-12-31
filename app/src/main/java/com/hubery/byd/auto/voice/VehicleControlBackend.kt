@@ -96,6 +96,7 @@ enum class StatusScope(val id: String) {
     BATTERY("battery"),
     TYRE("tyre"),
     PM25("pm25"),
+    ENERGY("energy"),
     FEATURES("features");
 
     companion object {

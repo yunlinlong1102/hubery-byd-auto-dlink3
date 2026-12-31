@@ -411,13 +411,13 @@ object VoiceVehicleToolRegistry {
                 "scope",
                 JSONObject()
                     .put("type", "string")
-                    .put("enum", JSONArray(listOf("all", "ac", "bodywork", "battery", "tyre", "pm25", "features")))
-                    .put("description", "查询范围：all=综合，ac=空调，bodywork=车门后备箱引擎盖，battery=电量，tyre=四轮胎压，pm25=车内外PM2.5与负离子，features=模拟音/方向盘加热/日行灯/能量回馈。")
+                    .put("enum", JSONArray(listOf("all", "ac", "bodywork", "battery", "tyre", "pm25", "energy", "features")))
+                    .put("description", "查询范围：all=综合，ac=空调，bodywork=车门后备箱引擎盖，battery=电量，tyre=四轮胎压，pm25=车内外PM2.5与负离子，energy=整车运行模式（HEV/EV）与总里程/EV里程/HEV里程，features=模拟音/方向盘加热/日行灯/能量回馈。")
             )
 
         return functionTool(
             name = TOOL_QUERY_STATUS,
-            description = "查询当前车辆空调、车门车身、电量、胎压、PM2.5或模拟音等扩展功能状态。",
+            description = "查询当前车辆空调、车门车身、电量、胎压、PM2.5、整车运行模式（HEV/EV）、总里程/EV里程/HEV里程或模拟音等扩展功能状态。",
             properties = properties,
             required = emptyList()
         )
