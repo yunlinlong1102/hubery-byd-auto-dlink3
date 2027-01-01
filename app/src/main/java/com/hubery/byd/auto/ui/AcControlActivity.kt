@@ -8,7 +8,10 @@ import android.widget.TextView
 import android.widget.Toast
 import com.hubery.byd.auto.sdk.BYDAutoAcDevice
 import com.hubery.byd.auto.sdk.BYDEventListener
+import com.hubery.byd.auto.sdk.BydPlatformCompat
 import com.hubery.byd.auto.util.FileLogger
+import com.hubery.byd.auto.vehicle.BydShellAcBridge
+import com.hubery.byd.auto.voice.AcControlRequest
 
 class AcControlActivity : BaseActivity() {
     private var ac: BYDAutoAcDevice? = null
@@ -62,49 +65,105 @@ class AcControlActivity : BaseActivity() {
 
 
         addButton(layout, "开启空调") {
-            val ret = ac?.start() ?: -999
-            val msg = "AC start => $ret"
-            FileLogger.d(TAG, "[AC_ACTION] $msg")
-            Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+            if (BydPlatformCompat.isDiLink3()) {
+                runDiLink3Ac("开启空调", AcControlRequest(power = true))
+            } else {
+                val ret = ac?.start() ?: -999
+                val msg = "AC start => $ret"
+                FileLogger.d(TAG, "[AC_ACTION] $msg")
+                Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+            }
         }
         addButton(layout, "关闭空调") {
-            val ret = ac?.stop() ?: -999
-            val msg = "AC stop => $ret"
-            FileLogger.d(TAG, "[AC_ACTION] $msg")
-            Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+            if (BydPlatformCompat.isDiLink3()) {
+                runDiLink3Ac("关闭空调", AcControlRequest(power = false))
+            } else {
+                val ret = ac?.stop() ?: -999
+                val msg = "AC stop => $ret"
+                FileLogger.d(TAG, "[AC_ACTION] $msg")
+                Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+            }
         }
         addButton(layout, "内循环") {
-            val ret = ac?.setAcCycleMode(1) ?: -999
-            val msg = "AC inloop => $ret"
-            FileLogger.d(TAG, "[AC_ACTION] $msg")
-            Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+            if (BydPlatformCompat.isDiLink3()) {
+                runDiLink3Ac("内循环", AcControlRequest(cycleMode = "inner"))
+            } else {
+                val ret = ac?.setAcCycleMode(1) ?: -999
+                val msg = "AC inloop => $ret"
+                FileLogger.d(TAG, "[AC_ACTION] $msg")
+                Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+            }
         }
         addButton(layout, "外循环") {
-            val ret = ac?.setAcCycleMode(0) ?: -999
-            val msg = "AC outloop => $ret"
-            FileLogger.d(TAG, "[AC_ACTION] $msg")
-            Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+            if (BydPlatformCompat.isDiLink3()) {
+                runDiLink3Ac("外循环", AcControlRequest(cycleMode = "outer"))
+            } else {
+                val ret = ac?.setAcCycleMode(0) ?: -999
+                val msg = "AC outloop => $ret"
+                FileLogger.d(TAG, "[AC_ACTION] $msg")
+                Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+            }
         }
         addButton(layout, "吹面") {
-            val ret = ac?.setAcWindMode(1) ?: -999
-            val msg = "AC face => $ret"
-            FileLogger.d(TAG, "[AC_ACTION] $msg")
-            Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+            if (BydPlatformCompat.isDiLink3()) {
+                runDiLink3Ac("吹面", AcControlRequest(windMode = "face"))
+            } else {
+                val ret = ac?.setAcWindMode(1) ?: -999
+                val msg = "AC face => $ret"
+                FileLogger.d(TAG, "[AC_ACTION] $msg")
+                Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+            }
         }
         addButton(layout, "吹脚") {
-            val ret = ac?.setAcWindMode(3) ?: -999
-            val msg = "AC foot => $ret"
-            FileLogger.d(TAG, "[AC_ACTION] $msg")
-            Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+            if (BydPlatformCompat.isDiLink3()) {
+                runDiLink3Ac("吹脚", AcControlRequest(windMode = "foot"))
+            } else {
+                val ret = ac?.setAcWindMode(3) ?: -999
+                val msg = "AC foot => $ret"
+                FileLogger.d(TAG, "[AC_ACTION] $msg")
+                Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+            }
         }
         addButton(layout, "风量+1") {
-            val level = ac?.getAcWindLevel() ?: 0
-            val ret = ac?.setAcWindLevel(level + 1) ?: -999
-            val msg = "AC wind level=$level set=$ret"
-            FileLogger.d(TAG, "[AC_ACTION] $msg")
-            Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+            if (BydPlatformCompat.isDiLink3()) {
+                runDiLink3Ac("风量+1", AcControlRequest(windLevelDelta = 1))
+            } else {
+                val level = ac?.getAcWindLevel() ?: 0
+                val ret = ac?.setAcWindLevel(level + 1) ?: -999
+                val msg = "AC wind level=$level set=$ret"
+                FileLogger.d(TAG, "[AC_ACTION] $msg")
+                Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+            }
+        }
+        addButton(layout, "主驾温度设为24度") {
+            if (BydPlatformCompat.isDiLink3()) {
+                runDiLink3Ac("主驾温度24度", AcControlRequest(driverTemp = 24))
+            } else {
+                Toast.makeText(this, "DiLink4 请使用原空调控制通道", Toast.LENGTH_SHORT).show()
+            }
+        }
+        addButton(layout, "前挡除霜") {
+            if (BydPlatformCompat.isDiLink3()) {
+                runDiLink3Ac("打开前挡除霜", AcControlRequest(defrostFront = true))
+            } else {
+                Toast.makeText(this, "DiLink4 请使用原空调控制通道", Toast.LENGTH_SHORT).show()
+            }
         }
         addButton(layout, "刷新状态") { refreshStatus() }
+    }
+
+    private fun runDiLink3Ac(label: String, request: AcControlRequest) {
+        updateAcStatus("$label 执行中（ADB helper）…")
+        Thread {
+            val result = BydShellAcBridge.controlAc(applicationContext, request)
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                val msg = "$label：ok=${result.ok}\n${result.message}"
+                updateAcStatus(msg)
+                FileLogger.i(TAG, "[AC_ACTION] $msg")
+                Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+            }
+        }.start()
     }
 
     private fun updateAcStatus(statusText: String) {
@@ -112,6 +171,10 @@ class AcControlActivity : BaseActivity() {
     }
 
     private fun refreshStatus() {
+        if (BydPlatformCompat.isDiLink3()) {
+            mStatus.text = "DiLink3 模式：通过本机 ADB shell helper + BYD native autoservice 控制空调，写入后会读回状态确认。"
+            return
+        }
         val currAc = ac
         if (currAc == null || !currAc.isAvailable) {
             mStatus.text = "BYD AC 不可用（非车机环境）"

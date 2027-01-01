@@ -10,6 +10,8 @@ object VoiceVehicleToolRegistry {
     const val TOOL_CONTROL_SEAT = "control_seat"
     const val TOOL_CONTROL_SYSTEM_UI = "control_system_ui"
     const val TOOL_CONTROL_VEHICLE_FEATURE = "control_vehicle_feature"
+    const val TOOL_CONTROL_VEHICLE_EXTRA = "control_vehicle_extra"
+    const val TOOL_READ_CAR_STATE = "read_car_state"
     const val TOOL_NAVIGATE_PRESET = "navigate_preset"
     const val TOOL_NAVIGATE_TO = "navigate_to"
     const val TOOL_OPEN_APP = "open_app"
@@ -27,6 +29,8 @@ object VoiceVehicleToolRegistry {
         tools.put(controlSeatTool())
         tools.put(controlSystemUiTool())
         tools.put(controlVehicleFeatureTool())
+        tools.put(controlVehicleExtraTool())
+        tools.put(readCarStateTool())
         tools.put(navigatePresetTool())
         tools.put(navigateToTool())
         tools.put(openAppTool())
@@ -263,6 +267,132 @@ object VoiceVehicleToolRegistry {
             description = "控制车辆扩展功能：引擎模拟音（模拟声浪）开关与音源、方向盘加热、日间行车灯、能量回馈模式。禁止用 open_app 去找“模拟音”或“模拟声”。至少传一个字段。",
             properties = properties,
             required = emptyList()
+        )
+    }
+
+    private fun controlVehicleExtraTool(): JSONObject {
+        val properties = JSONObject()
+            .put("driver_window_position", JSONObject().put("type", "integer").put("description", "主驾车窗开度百分比 0~100（0=全关，100=全开）。"))
+            .put("passenger_window_position", JSONObject().put("type", "integer").put("description", "副驾车窗开度百分比 0~100。"))
+            .put("rear_left_window_position", JSONObject().put("type", "integer").put("description", "左后车窗开度百分比 0~100。"))
+            .put("rear_right_window_position", JSONObject().put("type", "integer").put("description", "右后车窗开度百分比 0~100。"))
+            .put("sunshade_percent", JSONObject().put("type", "integer").put("description", "遮阳帘开度百分比 0~100（0=完全关闭，100=完全打开）。"))
+            .put(
+                "trunk",
+                JSONObject().put("type", "string").put("enum", JSONArray(listOf("open", "stop", "close")))
+                    .put("description", "后备箱动作：open=打开，stop=停止，close=关闭。仅 P 挡允许操作。")
+            )
+            .put(
+                "screen_rotation",
+                JSONObject().put("type", "string").put("enum", JSONArray(listOf("horizontal", "vertical")))
+                    .put("description", "中控屏旋转：horizontal=横屏，vertical=竖屏。")
+            )
+            .put("mirror_auto_fold", JSONObject().put("type", "boolean").put("description", "后视镜锁车自动折叠：true=开，false=关。"))
+            .put("mirror_tilt_reverse", JSONObject().put("type", "boolean").put("description", "倒车后视镜自动下翻：true=开，false=关。"))
+            .put(
+                "ambient_color",
+                JSONObject().put("type", "string")
+                    .put("enum", JSONArray(listOf("pink", "purple", "dark_blue", "blue", "sky_blue", "cyan", "mint", "light_green", "green", "lime", "yellow", "gold", "amber", "orange", "deep_orange", "red", "crimson", "coral", "warm_white", "cold_white", "ice_blue")))
+                    .put("description", "氛围灯颜色。")
+            )
+            .put("ambient_brightness", JSONObject().put("type", "integer").put("description", "氛围灯亮度 1~6。"))
+            .put("ambient_dynamic", JSONObject().put("type", "boolean").put("description", "氛围灯动态效果开关。"))
+            .put(
+                "fridge_mode",
+                JSONObject().put("type", "string").put("enum", JSONArray(listOf("off", "cool", "heat")))
+                    .put("description", "冰箱模式：off=关闭，cool=制冷，heat=加热。")
+            )
+            .put("fridge_cool_temperature", JSONObject().put("type", "integer").put("description", "冰箱制冷温度 -6~6 摄氏度。"))
+            .put("fridge_heat_temperature", JSONObject().put("type", "integer").put("description", "冰箱加热温度 35~50 摄氏度。"))
+            .put("seat_driver_massage", JSONObject().put("type", "integer").put("description", "主驾按摩档位 0=关闭，1=低，2=中，3=高。"))
+            .put("seat_passenger_massage", JSONObject().put("type", "integer").put("description", "副驾按摩档位 0=关闭，1=低，2=中，3=高。"))
+            .put("cabin_light", JSONObject().put("type", "boolean").put("description", "车内顶灯开关：true=开，false=关。"))
+            .put(
+                "dashcam_record",
+                JSONObject().put("type", "string").put("enum", JSONArray(listOf("start", "stop")))
+                    .put("description", "行车记录仪录像：start=开始，stop=停止。")
+            )
+            .put("dashcam_photo", JSONObject().put("type", "boolean").put("description", "行车记录仪拍照：传 true 拍照。"))
+            .put("dashcam_lock", JSONObject().put("type", "boolean").put("description", "保存/锁定当前行车记录仪紧急视频：传 true 保存。"))
+            .put("dashcam_audio", JSONObject().put("type", "boolean").put("description", "行车记录仪录音开关。"))
+            .put(
+                "dashcam_collision_sensitivity",
+                JSONObject().put("type", "string").put("enum", JSONArray(listOf("low", "middle", "high")))
+                    .put("description", "行车记录仪碰撞灵敏度：low=低，middle=中，high=高。")
+            )
+            .put("media_mute", JSONObject().put("type", "boolean").put("description", "媒体静音：true=静音，false=取消静音。"))
+            .put("navigation_volume", JSONObject().put("type", "integer").put("description", "导航音量 0~10。"))
+            .put(
+                "sound_focus",
+                JSONObject().put("type", "string").put("enum", JSONArray(listOf("whole_car", "front", "back_seats")))
+                    .put("description", "声场聚焦：whole_car=全车，front=前排，back_seats=后排。")
+            )
+            .put("space_sound", JSONObject().put("type", "boolean").put("description", "空间音效开关。"))
+            .put(
+                "space_sound_mode",
+                JSONObject().put("type", "string").put("enum", JSONArray(listOf("soft", "standard", "strong")))
+                    .put("description", "空间音效强度：soft=轻柔，standard=标准，strong=强劲。")
+            )
+            .put(
+                "headrest_sound",
+                JSONObject().put("type", "string").put("enum", JSONArray(listOf("off", "surround", "interactive", "exclusive")))
+                    .put("description", "头枕音响模式：off=关闭，surround=环绕，interactive=互动，exclusive=独享。")
+            )
+            .put(
+                "sound_style",
+                JSONObject().put("type", "string").put("enum", JSONArray(listOf("fidelity", "soft", "dynamic", "heavy", "speech", "custom")))
+                    .put("description", "丹拿音效风格：fidelity=原声，soft=轻柔，dynamic=动感，heavy=震撼，speech=人声，custom=自定义。")
+            )
+
+        return functionTool(
+            name = TOOL_CONTROL_VEHICLE_EXTRA,
+            description = "控制车辆扩展功能：车窗百分比开度、遮阳帘百分比、后备箱、中控屏旋转、后视镜自动折叠/倒车下翻、氛围灯颜色/亮度/动态、冰箱模式与温度、主副驾按摩档位、车内顶灯、行车记录仪、媒体静音、导航音量、声场聚焦、空间音效、头枕音响、丹拿音效风格。至少传一个字段；天窗本体出于安全不予控制。",
+            properties = properties,
+            required = emptyList()
+        )
+    }
+
+    private fun readCarStateTool(): JSONObject {
+        val properties = JSONObject().put(
+            "what",
+            JSONObject().put("type", "string")
+                .put(
+                    "enum",
+                    JSONArray(
+                        listOf(
+                            "tyres",
+                            "outside_temperature",
+                            "inside_temperature",
+                            "air_quality",
+                            "headrest_sound",
+                            "driver_presence",
+                            "gear",
+                            "location",
+                            "media_volume",
+                            "all"
+                        )
+                    )
+                )
+                .put(
+                    "description",
+                    "要读取的车机状态：" +
+                        "tyres=四轮胎压/温度/胎压报警状态；" +
+                        "outside_temperature=车外温度；" +
+                        "inside_temperature=车内温度；" +
+                        "air_quality=车内/车外 PM2.5 与负离子；" +
+                        "headrest_sound=头枕音响模式；" +
+                        "driver_presence=主驾座椅是否有人、主驾门是否关闭；" +
+                        "gear=当前挡位 P/R/N/D；" +
+                        "location=Android 最近记录的车辆位置；" +
+                        "media_volume=当前媒体音量与最大值；" +
+                        "all=读取以上全部车机状态。"
+                )
+        )
+        return functionTool(
+            name = TOOL_READ_CAR_STATE,
+            description = "只读读取比亚迪车机状态：胎压、车内外温度、PM2.5 空气质量、头枕音响、主驾在位/车门、挡位、车辆位置、媒体音量。用于回答“胎压多少”“外面多少度”“车内空气怎么样”“现在什么挡位”“音量多大”等只读问题，不修改车辆任何设置。",
+            properties = properties,
+            required = listOf("what")
         )
     }
 

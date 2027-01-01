@@ -264,11 +264,13 @@ interface VehicleControlBackend {
     fun controlSeat(seat: SeatTarget, feature: SeatFeature, level: Int?, massageMode: MassageMode? = null): VehicleOpResult
     fun controlSystemUi(action: SystemUiAction, firstApp: String? = null, secondApp: String? = null): VehicleOpResult
     fun controlVehicleFeature(request: VehicleFeatureRequest): VehicleOpResult
+    fun controlVehicleCommand(commandId: String, value: Int): VehicleOpResult
     fun navigatePreset(destination: NavPreset): VehicleOpResult
     fun navigateTo(action: NavAction, destination: String? = null): VehicleOpResult
     fun openApp(appName: String): VehicleOpResult
     fun playMusic(request: MusicPlayRequest): VehicleOpResult
     fun controlMedia(action: MediaAction, volumePercent: Int? = null, step: Int? = null): VehicleOpResult
     fun queryVehicleStatus(scope: StatusScope): VehicleOpResult
+    fun readCarState(what: String): VehicleOpResult
     fun controlDoorLock(lock: Boolean): VehicleOpResult
 }

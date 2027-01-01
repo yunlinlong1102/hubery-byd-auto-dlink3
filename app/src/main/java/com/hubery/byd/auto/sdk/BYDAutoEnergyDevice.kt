@@ -47,6 +47,11 @@ class BYDAutoEnergyDevice(context: Context) {
 
         const val ENERGY_OPERATION_ECONOMY = 1
         const val ENERGY_OPERATION_SPORT = 2
+        const val ENERGY_OPERATION_NORMAL = 3
+        const val ENERGY_OPERATION_KEEP = 3
+        const val ENERGY_OPERATION_SNOW = 4
+        const val ENERGY_OPERATION_MUDDY = 5
+        const val ENERGY_OPERATION_SAND = 6
 
         fun energyModeLabel(mode: Int): String = when (mode) {
             ENERGY_MODE_STOP -> "停止"
@@ -61,6 +66,10 @@ class BYDAutoEnergyDevice(context: Context) {
         fun operationModeLabel(mode: Int): String = when (mode) {
             ENERGY_OPERATION_ECONOMY -> "经济"
             ENERGY_OPERATION_SPORT -> "运动"
+            ENERGY_OPERATION_NORMAL -> "标准/保电"
+            ENERGY_OPERATION_SNOW -> "雪地"
+            ENERGY_OPERATION_MUDDY -> "泥地"
+            ENERGY_OPERATION_SAND -> "沙地"
             else -> "未知($mode)"
         }
     }

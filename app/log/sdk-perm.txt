@@ -1,0 +1,526 @@
+==== Hubery BYD Permission Repair ====
+time=2027-01-01 14:36:14
+package=com.hubery.byd.auto
+byd.platform=DiLink3
+
+localAdb.connected=true
+
+-- adb 环境 --
+id -> uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid) context=u:r:shell:s0
+ro.debuggable -> 0
+which su -> (none)
+
+-- 权限状态与 pm grant 尝试 --
+android.permission.BYDAUTO_AC_GET: before=DENIED
+  pm grant com.hubery.byd.auto android.permission.BYDAUTO_AC_GET -> Security exception: Permission android.permission.BYDAUTO_AC_GET requested by com.hubery.byd.auto is not a changeable permission type
+
+java.lang.SecurityException: Permission android.permission.BYDAUTO_AC_GET requested by com.hubery.byd.auto is not a changeable permission type
+	at com.android.server.pm.permission.BasePermission.enforceDeclaredUsedAndRuntimeOrDevelopment(BasePermission.java:448)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(PermissionManagerService.java:2238)
+	at com.android.server.pm.permission.PermissionManagerService.access$1100(PermissionManagerService.java:122)
+	at com.android.server.pm.permission.PermissionManagerService$PermissionManagerServiceInternalImpl.grantRuntimePermission(PermissionManagerService.java:3239)
+	at com.android.server.pm.PackageManagerService.grantRuntimePermission(PackageManagerService.java:5840)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(PackageManagerShellCommand.java:1955)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:230)
+	at android.os.ShellCommand.exec(ShellCommand.java:104)
+	at com.android.server.pm.PackageManagerService.onShellCommand(PackageManagerService.java:22185)
+	at android.os.Binder.shellCommand(Binder.java:881)
+	at android.os.Binder.onTransact(Binder.java:765)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4876)
+	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:4101)
+	at android.os.Binder.execTransactInternal(Binder.java:1021)
+	at android.os.Binder.execTransact(Binder.java:994)
+  after pm grant: DENIED
+android.permission.BYDAUTO_AC_SET: before=DENIED
+  pm grant com.hubery.byd.auto android.permission.BYDAUTO_AC_SET -> Security exception: Permission android.permission.BYDAUTO_AC_SET requested by com.hubery.byd.auto is not a changeable permission type
+
+java.lang.SecurityException: Permission android.permission.BYDAUTO_AC_SET requested by com.hubery.byd.auto is not a changeable permission type
+	at com.android.server.pm.permission.BasePermission.enforceDeclaredUsedAndRuntimeOrDevelopment(BasePermission.java:448)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(PermissionManagerService.java:2238)
+	at com.android.server.pm.permission.PermissionManagerService.access$1100(PermissionManagerService.java:122)
+	at com.android.server.pm.permission.PermissionManagerService$PermissionManagerServiceInternalImpl.grantRuntimePermission(PermissionManagerService.java:3239)
+	at com.android.server.pm.PackageManagerService.grantRuntimePermission(PackageManagerService.java:5840)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(PackageManagerShellCommand.java:1955)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:230)
+	at android.os.ShellCommand.exec(ShellCommand.java:104)
+	at com.android.server.pm.PackageManagerService.onShellCommand(PackageManagerService.java:22185)
+	at android.os.Binder.shellCommand(Binder.java:881)
+	at android.os.Binder.onTransact(Binder.java:765)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4876)
+	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:4101)
+	at android.os.Binder.execTransactInternal(Binder.java:1021)
+	at android.os.Binder.execTransact(Binder.java:994)
+  after pm grant: DENIED
+android.permission.BYDAUTO_BODYWORK_GET: before=DENIED
+  pm grant com.hubery.byd.auto android.permission.BYDAUTO_BODYWORK_GET -> Security exception: Permission android.permission.BYDAUTO_BODYWORK_GET requested by com.hubery.byd.auto is not a changeable permission type
+
+java.lang.SecurityException: Permission android.permission.BYDAUTO_BODYWORK_GET requested by com.hubery.byd.auto is not a changeable permission type
+	at com.android.server.pm.permission.BasePermission.enforceDeclaredUsedAndRuntimeOrDevelopment(BasePermission.java:448)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(PermissionManagerService.java:2238)
+	at com.android.server.pm.permission.PermissionManagerService.access$1100(PermissionManagerService.java:122)
+	at com.android.server.pm.permission.PermissionManagerService$PermissionManagerServiceInternalImpl.grantRuntimePermission(PermissionManagerService.java:3239)
+	at com.android.server.pm.PackageManagerService.grantRuntimePermission(PackageManagerService.java:5840)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(PackageManagerShellCommand.java:1955)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:230)
+	at android.os.ShellCommand.exec(ShellCommand.java:104)
+	at com.android.server.pm.PackageManagerService.onShellCommand(PackageManagerService.java:22185)
+	at android.os.Binder.shellCommand(Binder.java:881)
+	at android.os.Binder.onTransact(Binder.java:765)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4876)
+	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:4101)
+	at android.os.Binder.execTransactInternal(Binder.java:1021)
+	at android.os.Binder.execTransact(Binder.java:994)
+  after pm grant: DENIED
+android.permission.BYDAUTO_BODYWORK_SET: before=DENIED
+  pm grant com.hubery.byd.auto android.permission.BYDAUTO_BODYWORK_SET -> Security exception: Permission android.permission.BYDAUTO_BODYWORK_SET requested by com.hubery.byd.auto is not a changeable permission type
+
+java.lang.SecurityException: Permission android.permission.BYDAUTO_BODYWORK_SET requested by com.hubery.byd.auto is not a changeable permission type
+	at com.android.server.pm.permission.BasePermission.enforceDeclaredUsedAndRuntimeOrDevelopment(BasePermission.java:448)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(PermissionManagerService.java:2238)
+	at com.android.server.pm.permission.PermissionManagerService.access$1100(PermissionManagerService.java:122)
+	at com.android.server.pm.permission.PermissionManagerService$PermissionManagerServiceInternalImpl.grantRuntimePermission(PermissionManagerService.java:3239)
+	at com.android.server.pm.PackageManagerService.grantRuntimePermission(PackageManagerService.java:5840)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(PackageManagerShellCommand.java:1955)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:230)
+	at android.os.ShellCommand.exec(ShellCommand.java:104)
+	at com.android.server.pm.PackageManagerService.onShellCommand(PackageManagerService.java:22185)
+	at android.os.Binder.shellCommand(Binder.java:881)
+	at android.os.Binder.onTransact(Binder.java:765)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4876)
+	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:4101)
+	at android.os.Binder.execTransactInternal(Binder.java:1021)
+	at android.os.Binder.execTransact(Binder.java:994)
+  after pm grant: DENIED
+android.permission.BYDAUTO_LIGHT_GET: before=DENIED
+  pm grant com.hubery.byd.auto android.permission.BYDAUTO_LIGHT_GET -> Security exception: Permission android.permission.BYDAUTO_LIGHT_GET requested by com.hubery.byd.auto is not a changeable permission type
+
+java.lang.SecurityException: Permission android.permission.BYDAUTO_LIGHT_GET requested by com.hubery.byd.auto is not a changeable permission type
+	at com.android.server.pm.permission.BasePermission.enforceDeclaredUsedAndRuntimeOrDevelopment(BasePermission.java:448)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(PermissionManagerService.java:2238)
+	at com.android.server.pm.permission.PermissionManagerService.access$1100(PermissionManagerService.java:122)
+	at com.android.server.pm.permission.PermissionManagerService$PermissionManagerServiceInternalImpl.grantRuntimePermission(PermissionManagerService.java:3239)
+	at com.android.server.pm.PackageManagerService.grantRuntimePermission(PackageManagerService.java:5840)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(PackageManagerShellCommand.java:1955)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:230)
+	at android.os.ShellCommand.exec(ShellCommand.java:104)
+	at com.android.server.pm.PackageManagerService.onShellCommand(PackageManagerService.java:22185)
+	at android.os.Binder.shellCommand(Binder.java:881)
+	at android.os.Binder.onTransact(Binder.java:765)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4876)
+	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:4101)
+	at android.os.Binder.execTransactInternal(Binder.java:1021)
+	at android.os.Binder.execTransact(Binder.java:994)
+  after pm grant: DENIED
+android.permission.BYDAUTO_LIGHT_SET: before=DENIED
+  pm grant com.hubery.byd.auto android.permission.BYDAUTO_LIGHT_SET -> Security exception: Permission android.permission.BYDAUTO_LIGHT_SET requested by com.hubery.byd.auto is not a changeable permission type
+
+java.lang.SecurityException: Permission android.permission.BYDAUTO_LIGHT_SET requested by com.hubery.byd.auto is not a changeable permission type
+	at com.android.server.pm.permission.BasePermission.enforceDeclaredUsedAndRuntimeOrDevelopment(BasePermission.java:448)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(PermissionManagerService.java:2238)
+	at com.android.server.pm.permission.PermissionManagerService.access$1100(PermissionManagerService.java:122)
+	at com.android.server.pm.permission.PermissionManagerService$PermissionManagerServiceInternalImpl.grantRuntimePermission(PermissionManagerService.java:3239)
+	at com.android.server.pm.PackageManagerService.grantRuntimePermission(PackageManagerService.java:5840)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(PackageManagerShellCommand.java:1955)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:230)
+	at android.os.ShellCommand.exec(ShellCommand.java:104)
+	at com.android.server.pm.PackageManagerService.onShellCommand(PackageManagerService.java:22185)
+	at android.os.Binder.shellCommand(Binder.java:881)
+	at android.os.Binder.onTransact(Binder.java:765)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4876)
+	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:4101)
+	at android.os.Binder.execTransactInternal(Binder.java:1021)
+	at android.os.Binder.execTransact(Binder.java:994)
+  after pm grant: DENIED
+android.permission.BYDAUTO_TYRE_GET: before=DENIED
+  pm grant com.hubery.byd.auto android.permission.BYDAUTO_TYRE_GET -> Security exception: Permission android.permission.BYDAUTO_TYRE_GET requested by com.hubery.byd.auto is not a changeable permission type
+
+java.lang.SecurityException: Permission android.permission.BYDAUTO_TYRE_GET requested by com.hubery.byd.auto is not a changeable permission type
+	at com.android.server.pm.permission.BasePermission.enforceDeclaredUsedAndRuntimeOrDevelopment(BasePermission.java:448)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(PermissionManagerService.java:2238)
+	at com.android.server.pm.permission.PermissionManagerService.access$1100(PermissionManagerService.java:122)
+	at com.android.server.pm.permission.PermissionManagerService$PermissionManagerServiceInternalImpl.grantRuntimePermission(PermissionManagerService.java:3239)
+	at com.android.server.pm.PackageManagerService.grantRuntimePermission(PackageManagerService.java:5840)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(PackageManagerShellCommand.java:1955)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:230)
+	at android.os.ShellCommand.exec(ShellCommand.java:104)
+	at com.android.server.pm.PackageManagerService.onShellCommand(PackageManagerService.java:22185)
+	at android.os.Binder.shellCommand(Binder.java:881)
+	at android.os.Binder.onTransact(Binder.java:765)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4876)
+	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:4101)
+	at android.os.Binder.execTransactInternal(Binder.java:1021)
+	at android.os.Binder.execTransact(Binder.java:994)
+  after pm grant: DENIED
+android.permission.BYDAUTO_ENERGY_GET: before=DENIED
+  pm grant com.hubery.byd.auto android.permission.BYDAUTO_ENERGY_GET -> Security exception: Permission android.permission.BYDAUTO_ENERGY_GET requested by com.hubery.byd.auto is not a changeable permission type
+
+java.lang.SecurityException: Permission android.permission.BYDAUTO_ENERGY_GET requested by com.hubery.byd.auto is not a changeable permission type
+	at com.android.server.pm.permission.BasePermission.enforceDeclaredUsedAndRuntimeOrDevelopment(BasePermission.java:448)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(PermissionManagerService.java:2238)
+	at com.android.server.pm.permission.PermissionManagerService.access$1100(PermissionManagerService.java:122)
+	at com.android.server.pm.permission.PermissionManagerService$PermissionManagerServiceInternalImpl.grantRuntimePermission(PermissionManagerService.java:3239)
+	at com.android.server.pm.PackageManagerService.grantRuntimePermission(PackageManagerService.java:5840)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(PackageManagerShellCommand.java:1955)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:230)
+	at android.os.ShellCommand.exec(ShellCommand.java:104)
+	at com.android.server.pm.PackageManagerService.onShellCommand(PackageManagerService.java:22185)
+	at android.os.Binder.shellCommand(Binder.java:881)
+	at android.os.Binder.onTransact(Binder.java:765)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4876)
+	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:4101)
+	at android.os.Binder.execTransactInternal(Binder.java:1021)
+	at android.os.Binder.execTransact(Binder.java:994)
+  after pm grant: DENIED
+android.permission.BYDAUTO_STATISTIC_GET: before=DENIED
+  pm grant com.hubery.byd.auto android.permission.BYDAUTO_STATISTIC_GET -> Security exception: Permission android.permission.BYDAUTO_STATISTIC_GET requested by com.hubery.byd.auto is not a changeable permission type
+
+java.lang.SecurityException: Permission android.permission.BYDAUTO_STATISTIC_GET requested by com.hubery.byd.auto is not a changeable permission type
+	at com.android.server.pm.permission.BasePermission.enforceDeclaredUsedAndRuntimeOrDevelopment(BasePermission.java:448)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(PermissionManagerService.java:2238)
+	at com.android.server.pm.permission.PermissionManagerService.access$1100(PermissionManagerService.java:122)
+	at com.android.server.pm.permission.PermissionManagerService$PermissionManagerServiceInternalImpl.grantRuntimePermission(PermissionManagerService.java:3239)
+	at com.android.server.pm.PackageManagerService.grantRuntimePermission(PackageManagerService.java:5840)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(PackageManagerShellCommand.java:1955)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:230)
+	at android.os.ShellCommand.exec(ShellCommand.java:104)
+	at com.android.server.pm.PackageManagerService.onShellCommand(PackageManagerService.java:22185)
+	at android.os.Binder.shellCommand(Binder.java:881)
+	at android.os.Binder.onTransact(Binder.java:765)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4876)
+	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:4101)
+	at android.os.Binder.execTransactInternal(Binder.java:1021)
+	at android.os.Binder.execTransact(Binder.java:994)
+  after pm grant: DENIED
+
+-- 结果汇总 --
+granted=0/9
+仍有权限未授予。若 pm grant 报 not a changeable permission type，说明是签名/特权权限，需要走 root 或广播方案。
+
+-- dumpsys package 中 AC/BODYWORK/LIGHT/TYRE/ENERGY/STATISTIC 权限分类 --
+requested permissions:
+android.permission.BYDAUTO_AC_COMMON
+android.permission.BYDAUTO_AC_GET
+android.permission.BYDAUTO_AC_SET
+android.permission.BYDAUTO_BODYWORK_COMMON
+android.permission.BYDAUTO_BODYWORK_GET
+android.permission.BYDAUTO_BODYWORK_SET
+android.permission.BYDAUTO_TYRE_COMMON
+android.permission.BYDAUTO_TYRE_GET
+android.permission.BYDAUTO_TYRE_SET
+android.permission.BYDAUTO_LIGHT_COMMON
+android.permission.BYDAUTO_LIGHT_GET
+android.permission.BYDAUTO_LIGHT_SET
+android.permission.BYDAUTO_ENERGY_COMMON
+android.permission.BYDAUTO_ENERGY_GET
+android.permission.BYDAUTO_STATISTIC_COMMON
+android.permission.BYDAUTO_STATISTIC_GET
+install permissions:
+android.permission.BYDAUTO_BODYWORK_COMMON: granted=true
+android.permission.BYDAUTO_AC_COMMON: granted=true
+android.permission.BYDAUTO_TYRE_COMMON: granted=true
+android.permission.BYDAUTO_ENERGY_COMMON: granted=true
+android.permission.BYDAUTO_STATISTIC_COMMON: granted=true
+android.permission.BYDAUTO_LIGHT_COMMON: granted=true
+runtime permissions:
+
+-- BYD 权限定义（protectionLevel / 定义包） --
+permdef.android.permission.BYDAUTO_AC_GET:
+  Permission [android.permission.BYDAUTO_AC_GET] (18df80):
+  sourcePackage=com.byd.auto.permission
+  uid=10009 gids=null type=0 prot=signature
+  perm=Permission{bb059b9 android.permission.BYDAUTO_AC_GET}
+  packageSetting=PackageSetting{2ac85f3 com.byd.auto.permission/10009}
+permdef.android.permission.BYDAUTO_AC_SET:
+  Permission [android.permission.BYDAUTO_AC_SET] (382c1fe):
+  sourcePackage=com.byd.auto.permission
+  uid=10009 gids=null type=0 prot=signature
+  perm=Permission{e3c2d5f android.permission.BYDAUTO_AC_SET}
+  packageSetting=PackageSetting{2ac85f3 com.byd.auto.permission/10009}
+permdef.android.permission.BYDAUTO_BODYWORK_GET:
+  Permission [android.permission.BYDAUTO_BODYWORK_GET] (8d9c379):
+  sourcePackage=com.byd.auto.permission
+  uid=10009 gids=null type=0 prot=signature
+  perm=Permission{6dd48be android.permission.BYDAUTO_BODYWORK_GET}
+  packageSetting=PackageSetting{2ac85f3 com.byd.auto.permission/10009}
+permdef.android.permission.BYDAUTO_BODYWORK_SET:
+  Permission [android.permission.BYDAUTO_BODYWORK_SET] (9560d1f):
+  sourcePackage=com.byd.auto.permission
+  uid=10009 gids=null type=0 prot=signature
+  perm=Permission{69d386c android.permission.BYDAUTO_BODYWORK_SET}
+  packageSetting=PackageSetting{2ac85f3 com.byd.auto.permission/10009}
+permdef.android.permission.BYDAUTO_LIGHT_GET:
+  Permission [android.permission.BYDAUTO_LIGHT_GET] (14ad612):
+  sourcePackage=com.byd.auto.permission
+  uid=10009 gids=null type=0 prot=signature
+  perm=Permission{e02d1e3 android.permission.BYDAUTO_LIGHT_GET}
+  packageSetting=PackageSetting{2ac85f3 com.byd.auto.permission/10009}
+permdef.android.permission.BYDAUTO_LIGHT_SET:
+  Permission [android.permission.BYDAUTO_LIGHT_SET] (bb8b7e0):
+  sourcePackage=com.byd.auto.permission
+  uid=10009 gids=null type=0 prot=signature
+  perm=Permission{cecba99 android.permission.BYDAUTO_LIGHT_SET}
+  packageSetting=PackageSetting{2ac85f3 com.byd.auto.permission/10009}
+permdef.android.permission.BYDAUTO_TYRE_GET:
+  Permission [android.permission.BYDAUTO_TYRE_GET] (1f0458f):
+  sourcePackage=com.byd.auto.permission
+  uid=10009 gids=null type=0 prot=signature
+  perm=Permission{419601c android.permission.BYDAUTO_TYRE_GET}
+  packageSetting=PackageSetting{2ac85f3 com.byd.auto.permission/10009}
+permdef.android.permission.BYDAUTO_ENERGY_GET:
+  Permission [android.permission.BYDAUTO_ENERGY_GET] (71328ce):
+  sourcePackage=com.byd.auto.permission
+  uid=10009 gids=null type=0 prot=signature
+  perm=Permission{6eb53ef android.permission.BYDAUTO_ENERGY_GET}
+  packageSetting=PackageSetting{2ac85f3 com.byd.auto.permission/10009}
+permdef.android.permission.BYDAUTO_STATISTIC_GET:
+  Permission [android.permission.BYDAUTO_STATISTIC_GET] (a97191a):
+  sourcePackage=com.byd.auto.permission
+  uid=10009 gids=null type=0 prot=signature
+  perm=Permission{17cc4b android.permission.BYDAUTO_STATISTIC_GET}
+  packageSetting=PackageSetting{2ac85f3 com.byd.auto.permission/10009}
+permdef.android.permission.BYDAUTO_AC_COMMON:
+  Permission [android.permission.BYDAUTO_AC_COMMON] (f9ce113):
+  sourcePackage=android
+  uid=1000 gids=null type=0 prot=normal
+  perm=Permission{a11cf50 android.permission.BYDAUTO_AC_COMMON}
+  packageSetting=PackageSetting{d5552e2 android/1000}
+permdef.android.permission.BYDAUTO_ENERGY_COMMON:
+  Permission [android.permission.BYDAUTO_ENERGY_COMMON] (fad8662):
+  sourcePackage=android
+  uid=1000 gids=null type=0 prot=normal
+  perm=Permission{da043f3 android.permission.BYDAUTO_ENERGY_COMMON}
+  packageSetting=PackageSetting{d5552e2 android/1000}
+permdef.android.permission.BYDAUTO_STATISTIC_COMMON:
+  Permission [android.permission.BYDAUTO_STATISTIC_COMMON] (8183657):
+  sourcePackage=android
+  uid=1000 gids=null type=0 prot=normal
+  perm=Permission{127d544 android.permission.BYDAUTO_STATISTIC_COMMON}
+  packageSetting=PackageSetting{d5552e2 android/1000}
+
+-- 系统应用导出组件（评估无 root 代理路线） --
+### com.byd.airconditioning ###
+dump.length=37117
+  codePath=/system/priv-app/AirConditioning
+  versionName=1.0
+  privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVILEGED ]
+  -- BYD 权限（最多 40 行） --
+  android.permission.BYDAUTO_REMINDER_GET
+  android.permission.BYDAUTO_AC_GET
+  android.permission.BYDAUTO_AC_SET
+  android.permission.BYDAUTO_BODYWORK_GET
+  android.permission.BYDAUTO_PM2P5_GET
+  android.permission.BYDAUTO_SETTING_GET
+  android.permission.BYDAUTO_SETTING_SET
+  android.permission.BYDAUTO_ENERGY_GET
+  android.permission.BYDAUTO_AC_COMMON
+  android.permission.BYDAUTO_BODYWORK_COMMON
+  android.permission.BYDAUTO_SETTING_COMMON
+  android.permission.BYDAUTO_PANORAMA_GET: granted=true
+  android.permission.BYDAUTO_PANORAMA_SET: granted=true
+  android.permission.BYDAUTO_POWER_GET: granted=true
+  android.permission.BYDAUTO_POWER_SET: granted=true
+  android.permission.BYDAUTO_ENGINE_GET: granted=true
+  android.permission.BYDAUTO_ENGINE_SET: granted=true
+  android.permission.BYDAUTO_ENERGY_GET: granted=true
+  android.permission.BYDAUTO_ENERGY_SET: granted=true
+  android.permission.BYDAUTO_OTA_GET: granted=true
+  android.permission.BYDAUTO_OTA_SET: granted=true
+  android.permission.BYDAUTO_AUDIO_COMMON: granted=true
+  android.permission.BYDAUTO_BODYWORK_COMMON: granted=true
+  android.permission.BYDAUTO_AC_COMMON: granted=true
+  android.permission.BYDAUTO_VIDEO_GET: granted=true
+  android.permission.BYDAUTO_VIDEO_SET: granted=true
+  android.permission.BYDAUTO_GEARBOX_GET: granted=true
+  android.permission.BYDAUTO_CPUTEMPRATURE_SET: granted=true
+  android.permission.BYDAUTO_CHARGING_GET: granted=true
+  android.permission.BYDAUTO_CHARGING_SET: granted=true
+  android.permission.BYDAUTO_CHARGING_COMMON: granted=true
+  android.permission.BYDAUTO_INSTRUMENT_COMMON: granted=true
+  android.permission.BYDAUTO_AC_GET: granted=true
+  android.permission.BYDAUTO_AC_SET: granted=true
+  android.permission.BYDAUTO_ENERGY_COMMON: granted=true
+  android.permission.BYDAUTO_SAFETY_BELT_GET: granted=true
+  android.permission.BYDAUTO_GB_GET: granted=true
+  android.permission.BYDAUTO_TIME_GET: granted=true
+  android.permission.BYDAUTO_TIME_SET: granted=true
+  android.permission.BYDAUTO_SETTING_GET: granted=true
+  ...(truncated total=133)
+  -- Activity Resolver Table: --
+  Non-Data Actions:
+  OPEN_AIR_CONDITIONING:
+  d3282e com.byd.airconditioning/.mainactivity.FullScreenMainActivity filter e69f436
+  Action: "android.intent.action.popupactivity"
+  Action: "OPEN_AIR_CONDITIONING_PM2P5"
+  Action: "OPEN_AIR_CONDITIONING"
+  Action: "android.intent.action.MAIN"
+  Category: "android.intent.category.MONKEY"
+  Category: "android.intent.category.DEFAULT"
+  android.intent.action.MAIN:
+  d3282e com.byd.airconditioning/.mainactivity.FullScreenMainActivity filter e69f436
+  Action: "android.intent.action.popupactivity"
+  Action: "OPEN_AIR_CONDITIONING_PM2P5"
+  Action: "OPEN_AIR_CONDITIONING"
+  Action: "android.intent.action.MAIN"
+  Category: "android.intent.category.MONKEY"
+  Category: "android.intent.category.DEFAULT"
+  OPEN_AIR_CONDITIONING_PM2P5:
+  d3282e com.byd.airconditioning/.mainactivity.FullScreenMainActivity filter e69f436
+  Action: "android.intent.action.popupactivity"
+  Action: "OPEN_AIR_CONDITIONING_PM2P5"
+  Action: "OPEN_AIR_CONDITIONING"
+  Action: "android.intent.action.MAIN"
+  Category: "android.intent.category.MONKEY"
+  Category: "android.intent.category.DEFAULT"
+  android.intent.action.popupactivity:
+  d3282e com.byd.airconditioning/.mainactivity.FullScreenMainActivity filter e69f436
+  Action: "android.intent.action.popupactivity"
+  Action: "OPEN_AIR_CONDITIONING_PM2P5"
+  Action: "OPEN_AIR_CONDITIONING"
+  Action: "android.intent.action.MAIN"
+  Category: "android.intent.category.MONKEY"
+  Category: "android.intent.category.DEFAULT"
+### com.byd.autovoice ###
+dump.length=42701
+  codePath=/system/app/BydAutoVoice
+  versionName=v7.13.68.260525
+  privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE ]
+  -- BYD 权限（最多 40 行） --
+  android.permission.BYDAUTO_PANORAMA_GET: granted=true
+  android.permission.BYDAUTO_PANORAMA_SET: granted=true
+  android.permission.BYDAUTO_POWER_GET: granted=true
+  android.permission.BYDAUTO_POWER_SET: granted=true
+  android.permission.BYDAUTO_ENGINE_GET: granted=true
+  android.permission.BYDAUTO_ENGINE_SET: granted=true
+  android.permission.BYDAUTO_ENERGY_GET: granted=true
+  android.permission.BYDAUTO_ENERGY_SET: granted=true
+  android.permission.BYDAUTO_OTA_GET: granted=true
+  android.permission.BYDAUTO_OTA_SET: granted=true
+  android.permission.BYDAUTO_AUDIO_COMMON: granted=true
+  android.permission.BYDAUTO_BODYWORK_COMMON: granted=true
+  android.permission.BYDAUTO_AC_COMMON: granted=true
+  android.permission.BYDAUTO_VIDEO_GET: granted=true
+  android.permission.BYDAUTO_VIDEO_SET: granted=true
+  android.permission.BYDAUTO_GEARBOX_GET: granted=true
+  android.permission.BYDAUTO_CPUTEMPRATURE_SET: granted=true
+  android.permission.BYDAUTO_CHARGING_GET: granted=true
+  android.permission.BYDAUTO_CHARGING_SET: granted=true
+  android.permission.BYDAUTO_CHARGING_COMMON: granted=true
+  android.permission.BYDAUTO_INSTRUMENT_COMMON: granted=true
+  android.permission.BYDAUTO_AC_GET: granted=true
+  android.permission.BYDAUTO_AC_SET: granted=true
+  android.permission.BYDAUTO_ENERGY_COMMON: granted=true
+  android.permission.BYDAUTO_SAFETY_BELT_GET: granted=true
+  android.permission.BYDAUTO_GB_GET: granted=true
+  android.permission.BYDAUTO_TIME_GET: granted=true
+  android.permission.BYDAUTO_TIME_SET: granted=true
+  android.permission.BYDAUTO_SETTING_GET: granted=true
+  android.permission.BYDAUTO_SETTING_SET: granted=true
+  android.permission.BYDAUTO_PANORAMA_COMMON: granted=true
+  android.permission.BYDAUTO_SPEED_GET: granted=true
+  android.permission.BYDAUTO_SPEED_SET: granted=true
+  android.permission.BYDAUTO_SETTING_COMMON: granted=true
+  android.permission.BYDAUTO_ADAS_GET: granted=true
+  android.permission.BYDAUTO_ADAS_SET: granted=true
+  android.permission.BYDAUTO_RADAR_GET: granted=true
+  android.permission.BYDAUTO_RADAR_SET: granted=true
+  android.permission.BYDAUTO_VERSION_GET: granted=true
+  android.permission.BYDAUTO_VERSION_SET: granted=true
+  ...(truncated total=122)
+  -- Activity Resolver Table: --
+  Non-Data Actions:
+  android.intent.action.MAIN:
+  3b0d348 com.byd.autovoice/.MainActivity filter e75d6e6
+  Action: "android.intent.action.MAIN"
+  Category: "android.intent.category.LAUNCHER"
+  -- Service Resolver Table: --
+  Non-Data Actions:
+  com.byd.autovoice.NAVI_TTS:
+  aca1592 com.byd.autovoice/.service.NaviTTSService filter b452779
+  Action: "com.byd.autovoice.NAVI_TTS"
+  Category: "android.intent.category.DEFAULT"
+  com.byd.autovoice_iflytekapi.action:
+  b89db63 com.byd.autovoice/.service.swys.SYWSService filter e6d4c40
+  Action: "com.byd.autovoice_iflytekapi.action"
+  Category: "android.intent.category.DEFAULT"
+  -- Receiver Resolver Table: --
+  Schemes:
+  file:
+  45a15e1 com.byd.autovoice/.service.USBReceiver filter cd57bc3
+  Action: "android.intent.action.MEDIA_MOUNTED"
+  Action: "android.intent.action.MEDIA_UNMOUNTED"
+  Scheme: "file"
+  mPriority=1000, mOrder=0, mHasPartialTypes=false
+  -- ContentProvider Authorities: --
+  [com.byd.autovoice.provider]:
+  Provider{806a019 com.byd.autovoice/.service.provider.AutoVoiceProvider}
+  applicationInfo=ApplicationInfo{beff8de com.byd.autovoice}
+  [com.byd.provider.auto_data_1024]:
+  Provider{c1cc360 com.byd.autovoice/.service.provider.MyProviderData}
+  applicationInfo=ApplicationInfo{beff8de com.byd.autovoice}
+### com.byd.avc ###
+dump.length=36583
+  codePath=/system/app/AutoVideo
+  versionName=1.0.20250830
+  privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE ]
+  -- BYD 权限（最多 40 行） --
+  android.permission.BYDAUTO_RADAR_SET
+  android.permission.BYDAUTO_RADAR_GET
+  android.permission.BYDAUTO_GEARBOX_SET
+  android.permission.BYDAUTO_GEARBOX_GET
+  android.permission.BYDAUTO_VIDEO_SET
+  android.permission.BYDAUTO_VIDEO_GET
+  android.permission.BYDAUTO_PANORAMA_SET
+  android.permission.BYDAUTO_PANORAMA_GET
+  android.permission.BYDAUTO_AUDIO_SET
+  android.permission.BYDAUTO_AUDIO_GET
+  android.permission.BYDAUTO_AC_COMMON
+  android.permission.BYDAUTO_BODYWORK_COMMON
+  android.permission.BYDAUTO_DOOR_LOCK_COMMON
+  android.permission.BYDAUTO_INSTRUMENT_COMMON
+  android.permission.BYDAUTO_PANORAMA_COMMON
+  android.permission.BYDAUTO_SETTING_COMMON
+  android.permission.BYDAUTO_AUDIO_COMMON
+  android.permission.BYDAUTO_PANORAMA_GET: granted=true
+  android.permission.BYDAUTO_PANORAMA_SET: granted=true
+  android.permission.BYDAUTO_POWER_GET: granted=true
+  android.permission.BYDAUTO_POWER_SET: granted=true
+  android.permission.BYDAUTO_ENGINE_GET: granted=true
+  android.permission.BYDAUTO_ENGINE_SET: granted=true
+  android.permission.BYDAUTO_ENERGY_GET: granted=true
+  android.permission.BYDAUTO_ENERGY_SET: granted=true
+  android.permission.BYDAUTO_OTA_GET: granted=true
+  android.permission.BYDAUTO_OTA_SET: granted=true
+  android.permission.BYDAUTO_AUDIO_COMMON: granted=true
+  android.permission.BYDAUTO_BODYWORK_COMMON: granted=true
+  android.permission.BYDAUTO_AC_COMMON: granted=true
+  android.permission.BYDAUTO_VIDEO_GET: granted=true
+  android.permission.BYDAUTO_VIDEO_SET: granted=true
+  android.permission.BYDAUTO_GEARBOX_GET: granted=true
+  android.permission.BYDAUTO_CPUTEMPRATURE_SET: granted=true
+  android.permission.BYDAUTO_CHARGING_GET: granted=true
+  android.permission.BYDAUTO_CHARGING_SET: granted=true
+  android.permission.BYDAUTO_CHARGING_COMMON: granted=true
+  android.permission.BYDAUTO_INSTRUMENT_COMMON: granted=true
+  android.permission.BYDAUTO_AC_GET: granted=true
+  android.permission.BYDAUTO_AC_SET: granted=true
+  ...(truncated total=139)
+  -- Activity Resolver Table: --
+  Non-Data Actions:
+  android.intent.action.MAIN:
+  17553db com.byd.avc/.AutoVideoActivity filter 9ebc421
+  Action: "android.intent.action.MAIN"
+  Category: "android.intent.category.LAUNCHER"
+  -- Service Resolver Table: --
+  Non-Data Actions:
+  com.byd.action.AVCSERVICE:
+  8033951 com.byd.avc/.AutoVideoService filter 86d6207
+  Action: "com.byd.action.AVCSERVICE"
+  Category: "android.intent.category.DEFAULT"
+  -- Receiver Resolver Table: --
+  Non-Data Actions:
+  android.intent.action.BOOT_COMPLETED:
+  4e39e78 com.byd.avc/.AutoVideoReceiver filter 1aac046
+  Action: "android.intent.action.BOOT_COMPLETED"
+  mPriority=1000, mOrder=0, mHasPartialTypes=false
+
+==== 结束 ====

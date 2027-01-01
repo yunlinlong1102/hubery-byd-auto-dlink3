@@ -34,6 +34,8 @@ class VoiceVehicleToolExecutor(
             VoiceVehicleToolRegistry.TOOL_CONTROL_SEAT -> executeSeat(call.callId, args)
             VoiceVehicleToolRegistry.TOOL_CONTROL_SYSTEM_UI -> executeSystemUi(call.callId, args)
             VoiceVehicleToolRegistry.TOOL_CONTROL_VEHICLE_FEATURE -> executeVehicleFeature(call.callId, args)
+            VoiceVehicleToolRegistry.TOOL_CONTROL_VEHICLE_EXTRA -> executeVehicleExtra(call.callId, args)
+            VoiceVehicleToolRegistry.TOOL_READ_CAR_STATE -> executeReadCarState(call.callId, args)
             VoiceVehicleToolRegistry.TOOL_NAVIGATE_PRESET -> executeNavigate(call.callId, args)
             VoiceVehicleToolRegistry.TOOL_NAVIGATE_TO -> executeNavigateTo(call.callId, args)
             VoiceVehicleToolRegistry.TOOL_OPEN_APP -> executeOpenApp(call.callId, args)
@@ -172,6 +174,173 @@ class VoiceVehicleToolExecutor(
             op.releaseAudioFocusAfterReply,
             op.postReplyAction
         )
+    }
+
+    private fun executeVehicleExtra(callId: String, args: JSONObject): VoiceToolExecutionOutcome {
+        val ops = ArrayList<Pair<String, Int>>()
+        fun add(commandId: String, value: Int) {
+            ops.add(commandId to value)
+        }
+
+        // 工具参数是“开度”：0=全关，100=全开；注册表命令是“闭合百分比”：0=全开，100=全关，需要反转
+        args.optIntOrNull("driver_window_position")?.let { add("window.driver.position", (100 - it).coerceIn(0, 100)) }
+        args.optIntOrNull("passenger_window_position")?.let { add("window.passenger.position", (100 - it).coerceIn(0, 100)) }
+        args.optIntOrNull("rear_left_window_position")?.let { add("window.rearLeft.position", (100 - it).coerceIn(0, 100)) }
+        args.optIntOrNull("rear_right_window_position")?.let { add("window.rearRight.position", (100 - it).coerceIn(0, 100)) }
+        args.optIntOrNull("sunshade_percent")?.let { add("sunshade.percent", it) }
+
+        args.optNonBlankString("trunk")?.let { raw ->
+            val value = when (raw.trim().lowercase()) {
+                "open" -> 1
+                "stop" -> 2
+                "close" -> 3
+                else -> return outcome(callId, false, "不支持的后备箱动作 trunk：$raw", "后备箱参数无效")
+            }
+            add("trunk", value)
+        }
+        args.optNonBlankString("screen_rotation")?.let { raw ->
+            val value = when (raw.trim().lowercase()) {
+                "horizontal" -> 1
+                "vertical" -> 2
+                else -> return outcome(callId, false, "不支持的屏幕方向 screen_rotation：$raw", "屏幕方向无效")
+            }
+            add("screen.rotation", value)
+        }
+        args.optBooleanOrNull("mirror_auto_fold")?.let { add("mirrors.autoFold", if (it) 1 else 0) }
+        args.optBooleanOrNull("mirror_tilt_reverse")?.let { add("mirrors.tiltInReverse", if (it) 1 else 0) }
+
+        args.optNonBlankString("ambient_color")?.let { raw ->
+            val value = when (raw.trim().lowercase()) {
+                "pink", "magenta" -> 4
+                "purple" -> 8
+                "dark_blue" -> 12
+                "blue" -> 16
+                "sky_blue" -> 24
+                "cyan" -> 32
+                "mint" -> 48
+                "light_green" -> 52
+                "green" -> 56
+                "lime" -> 64
+                "yellow" -> 80
+                "gold" -> 84
+                "amber" -> 88
+                "orange" -> 92
+                "deep_orange" -> 96
+                "red" -> 104
+                "crimson" -> 108
+                "coral" -> 112
+                "warm_white" -> 116
+                "cold_white" -> 124
+                "ice_blue" -> 127
+                else -> return outcome(callId, false, "不支持的氛围灯颜色 ambient_color：$raw", "氛围灯参数无效")
+            }
+            add("ambient.color", value)
+        }
+        args.optIntOrNull("ambient_brightness")?.let { add("ambient.brightness", it) }
+        args.optBooleanOrNull("ambient_dynamic")?.let { add("ambient.dynamic", if (it) 1 else 2) }
+
+        args.optNonBlankString("fridge_mode")?.let { raw ->
+            val value = when (raw.trim().lowercase()) {
+                "off" -> 3
+                "cool" -> 1
+                "heat" -> 2
+                else -> return outcome(callId, false, "不支持的冰箱模式 fridge_mode：$raw", "冰箱参数无效")
+            }
+            add("fridge.mode", value)
+        }
+        args.optIntOrNull("fridge_cool_temperature")?.let { add("fridge.cool.temperature", it) }
+        args.optIntOrNull("fridge_heat_temperature")?.let { add("fridge.heat.temperature", it) }
+
+        args.optIntOrNull("seat_driver_massage")?.let { add("seat.driver.massage", it) }
+        args.optIntOrNull("seat_passenger_massage")?.let { add("seat.passenger.massage", it) }
+        args.optBooleanOrNull("cabin_light")?.let { add("cabin.light", if (it) 2 else 1) }
+
+        args.optNonBlankString("dashcam_record")?.let { raw ->
+            val value = when (raw.trim().lowercase()) {
+                "start" -> 1
+                "stop" -> 0
+                else -> return outcome(callId, false, "不支持的行车记录仪录像动作：$raw", "行车记录仪参数无效")
+            }
+            add("dashcam.record", value)
+        }
+        if (args.optBooleanOrNull("dashcam_photo") == true) add("dashcam.photo", 0)
+        if (args.optBooleanOrNull("dashcam_lock") == true) add("dashcam.lock", 0)
+        args.optBooleanOrNull("dashcam_audio")?.let { add("dashcam.audio", if (it) 1 else 0) }
+        args.optNonBlankString("dashcam_collision_sensitivity")?.let { raw ->
+            val value = when (raw.trim().lowercase()) {
+                "low" -> 6
+                "middle" -> 7
+                "high" -> 8
+                else -> return outcome(callId, false, "不支持的行车记录仪灵敏度：$raw", "行车记录仪参数无效")
+            }
+            add("dashcam.collisionSensitivity", value)
+        }
+
+        args.optBooleanOrNull("media_mute")?.let { add("audio.mediaMute", if (it) 2 else 1) }
+        args.optIntOrNull("navigation_volume")?.let { add("audio.navigationVolume", it) }
+        args.optNonBlankString("sound_focus")?.let { raw ->
+            val value = when (raw.trim().lowercase()) {
+                "whole_car" -> 6
+                "front" -> 7
+                "back_seats" -> 4
+                else -> return outcome(callId, false, "不支持的声场聚焦 sound_focus：$raw", "音效参数无效")
+            }
+            add("audio.soundFocus", value)
+        }
+        args.optBooleanOrNull("space_sound")?.let { add("audio.spaceSound", if (it) 2 else 1) }
+        args.optNonBlankString("space_sound_mode")?.let { raw ->
+            val value = when (raw.trim().lowercase()) {
+                "soft" -> 1
+                "standard" -> 2
+                "strong" -> 3
+                else -> return outcome(callId, false, "不支持的空间音效强度：$raw", "音效参数无效")
+            }
+            add("audio.spaceSoundMode", value)
+        }
+        args.optNonBlankString("headrest_sound")?.let { raw ->
+            val value = when (raw.trim().lowercase()) {
+                "off" -> 1
+                "surround" -> 2
+                "interactive" -> 3
+                "exclusive" -> 4
+                else -> return outcome(callId, false, "不支持的头枕音响模式：$raw", "音响参数无效")
+            }
+            add("audio.headrestSound", value)
+        }
+        args.optNonBlankString("sound_style")?.let { raw ->
+            val value = when (raw.trim().lowercase()) {
+                "fidelity" -> 1
+                "soft" -> 2
+                "dynamic" -> 3
+                "heavy" -> 4
+                "speech" -> 5
+                "custom" -> 6
+                else -> return outcome(callId, false, "不支持的音效风格 sound_style：$raw", "音响参数无效")
+            }
+            add("audio.soundStyle", value)
+        }
+
+        if (ops.isEmpty()) {
+            return outcome(callId, false, "请至少指定一个扩展车控参数", "扩展车控参数为空")
+        }
+        val messages = ArrayList<String>()
+        var allOk = true
+        for ((commandId, value) in ops) {
+            val op = backend.controlVehicleCommand(commandId, value)
+            allOk = allOk && op.ok
+            if (op.message.isNotBlank()) messages.add(op.message)
+        }
+        val message = messages.joinToString("；").ifBlank { if (allOk) "扩展车控已执行" else "扩展车控失败" }
+        return outcome(callId, allOk, message, message)
+    }
+
+    private fun executeReadCarState(callId: String, args: JSONObject): VoiceToolExecutionOutcome {
+        val what = args.optString("what").trim().lowercase()
+        if (what.isBlank()) {
+            return outcome(callId, false, "缺少要读取的车机状态 what", "读取参数为空")
+        }
+        val op = backend.readCarState(what)
+        return outcome(callId, op.ok, op.message, op.message)
     }
 
     private fun executeNavigate(callId: String, args: JSONObject): VoiceToolExecutionOutcome {

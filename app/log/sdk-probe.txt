@@ -1,5 +1,5 @@
 ==== Hubery BYD SDK Probe ====
-time=2026-12-29 20:59:06
+time=2027-01-01 14:36:03
 
 ==== 1. 环境 ====
 android.release=10
@@ -13,6 +13,7 @@ app.package=com.hubery.byd.auto
 app.versionName=2.0.1
 app.versionCode=20001
 app.channel=community
+byd.platform=DiLink3
 vehicle.dilinkVersion=13.1.22.2605271.1
 vehicle.mcuVersion=13.6.1.2604140.2
 vehicle.hardwareInfo=V03.E02.00.06
@@ -54,6 +55,10 @@ perm.android.permission.BYDAUTO_LIGHT_GET=DENIED
 perm.android.permission.BYDAUTO_LIGHT_SET=DENIED
 perm.android.permission.BYDAUTO_PM2P5_COMMON=GRANTED
 perm.android.permission.BYDAUTO_ENGINE_COMMON=DENIED
+perm.android.permission.BYDAUTO_ENERGY_COMMON=GRANTED
+perm.android.permission.BYDAUTO_ENERGY_GET=DENIED
+perm.android.permission.BYDAUTO_STATISTIC_COMMON=GRANTED
+perm.android.permission.BYDAUTO_STATISTIC_GET=DENIED
 ---- 清单声明权限与授予标志 ----
 declared.android.permission.CAMERA=DENIED
 declared.android.permission.INTERNET=GRANTED
@@ -112,6 +117,9 @@ declared.android.permission.BYDAUTO_LIGHT_SET=DENIED
 declared.android.permission.BYDAUTO_INSTRUMENT_COMMON=GRANTED
 declared.android.permission.BYDAUTO_SPEED_COMMON=GRANTED
 declared.android.permission.BYDAUTO_ENERGY_COMMON=GRANTED
+declared.android.permission.BYDAUTO_ENERGY_GET=DENIED
+declared.android.permission.BYDAUTO_STATISTIC_COMMON=GRANTED
+declared.android.permission.BYDAUTO_STATISTIC_GET=DENIED
 declared.android.permission.BYDAUTO_GEARBOX_COMMON=GRANTED
 declared.android.permission.BYDAUTO_LOCATION_COMMON=DENIED
 declared.android.permission.BYDAUTO_PM2P5_COMMON=GRANTED
@@ -151,6 +159,12 @@ NOT_FOUND (Class.forName 与 context.classLoader 均失败)
 NOT_FOUND (Class.forName 与 context.classLoader 均失败)
 
 ---- class: bydservice.android.hardware.bydauto.engine.BYDAutoEngineDevice ----
+NOT_FOUND (Class.forName 与 context.classLoader 均失败)
+
+---- class: bydservice.android.hardware.bydauto.energy.BYDAutoEnergyDevice ----
+NOT_FOUND (Class.forName 与 context.classLoader 均失败)
+
+---- class: bydservice.android.hardware.bydauto.statistic.BYDAutoStatisticDevice ----
 NOT_FOUND (Class.forName 与 context.classLoader 均失败)
 
 ---- class: android.hardware.bydauto.ac.BYDAutoAcDevice ----
@@ -428,10 +442,76 @@ interfaces=
   private final Context mContext
   private static int mDeviceType = 1000
   private static BYDAutoAcDevice mInstance
+codeSource=null
+
+---- superclass: android.hardware.bydauto.AbsBYDAutoDevice ----
+classloader=java.lang.BootClassLoader
+modifiers=public abstract
+superclass=java.lang.Object
+interfaces=android.hardware.IBYDAutoDevice
+-- constructors (1) --
+  protected AbsBYDAutoDevice(Context)
+-- methods (29) --
+  public arrayToStr(float[]) : String
+  public arrayToStr(int[]) : String
+  private checkDeviceFeatures(int, int[]) : boolean
+  protected get(int, int) : int
+  public get(int[], Class) : BYDAutoEventValue
+  protected getBuffer(int, int) : byte[]
+  public abstract getDevicetype() : int
+  protected getDouble(int, int) : double
+  protected getDoubleArray(int, int[]) : float[]
+  public abstract getGetPermission() : String
+  protected getIntArray(int, int[]) : int[]
+  public abstract getSetPermission() : String
+  public onError(int, String) : boolean
+  public onPostEvent(IBYDAutoEvent) : boolean
+  public postEvent(int, int, float, Object) : boolean
+  public postEvent(int, int, int, Object) : boolean
+  public postEvent(int, int, byte[], Object) : boolean
+  private postEventValue(IBYDAutoEvent, IBYDAutoListener) : void
+  public registerListener(IBYDAutoListener) : void
+  public registerListener(IBYDAutoListener, int[]) : void
+  protected set(int, int, double) : int
+  protected set(int, int, int) : int
+  protected set(int, int, byte[]) : int
+  protected set(int, int[], float[]) : int
+  protected set(int, int[], int[]) : int
+  public set(int[], BYDAutoEventValue) : int
+  public setMediaInfo(int, int, byte[]) : int
+  public setMediaState(int, int, int) : int
+  public unregisterListener(IBYDAutoListener) : void
+-- fields (6) --
+  private static final boolean DEBUG = false
+  private static String TAG = "AbsBYDAutoDevice"
+  private final ArrayList mAutoListener
+  private Context mContext
+  private BYDAutoDeviceManager mDeviceManager
+  private IBYDAutoListenerMap mIBYDAutoListenerMap
+codeSource=null
 -- getInstance 尝试 --
   OK getInstance(Context) -> android.hardware.bydauto.ac.BYDAutoAcDevice
+-- 实例 Context / 权限名诊断 --
+getGetPermission()=android.permission.BYDAUTO_AC_GET
+getSetPermission()=android.permission.BYDAUTO_AC_SET
+mContext.class=com.hubery.byd.auto.FakeContext
+mContext.isFakeContext=true
+mContext.checkSelfPermission(android.permission.BYDAUTO_AC_GET)=GRANTED
 -- 只读 getter 测试 --
   getAcStartState() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  -- stack trace root=java.lang.SecurityException --
+    at android.hardware.BYDAutoManager.getInt(BYDAutoManager.java:152)
+    at android.hardware.bydauto.BYDAutoDeviceManager.getInt(BYDAutoDeviceManager.java:136)
+    at android.hardware.bydauto.AbsBYDAutoDevice.get(AbsBYDAutoDevice.java:290)
+    at android.hardware.bydauto.ac.BYDAutoAcDevice.getAcStartState(BYDAutoAcDevice.java:798)
+    at java.lang.reflect.Method.invoke(Native Method)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendReadOnlyGetters(BydSdkProbe.kt:1189)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendClasses(BydSdkProbe.kt:577)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.run(BydSdkProbe.kt:190)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.runAsync$lambda$1(BydSdkProbe.kt:205)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.$r8$lambda$CLpzj7Tr7F3yAKCUdUtIDxo8R4k(Unknown Source:0)
+    at com.hubery.byd.auto.sdk.BydSdkProbe$$ExternalSyntheticLambda1.run(Unknown Source:4)
+    at java.lang.Thread.run(Thread.java:919)
   getAcWindLevel() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
   getAcWindMode() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
   getAcCycleMode() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
@@ -440,6 +520,25 @@ interfaces=
   getRearAcStartState() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
   getTemprature(1) -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
   getAcDefrostState(1) -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+-- mContext 替换为 FakeContext 后重试只读 getter --
+  getAcStartState -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  -- stack trace root=java.lang.SecurityException --
+    at android.hardware.BYDAutoManager.getInt(BYDAutoManager.java:152)
+    at android.hardware.bydauto.BYDAutoDeviceManager.getInt(BYDAutoDeviceManager.java:136)
+    at android.hardware.bydauto.AbsBYDAutoDevice.get(AbsBYDAutoDevice.java:290)
+    at android.hardware.bydauto.ac.BYDAutoAcDevice.getAcStartState(BYDAutoAcDevice.java:798)
+    at java.lang.reflect.Method.invoke(Native Method)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.retryWithPatchedContext(BydSdkProbe.kt:1219)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendReadOnlyGetters(BydSdkProbe.kt:1199)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendClasses(BydSdkProbe.kt:577)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.run(BydSdkProbe.kt:190)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.runAsync$lambda$1(BydSdkProbe.kt:205)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.$r8$lambda$CLpzj7Tr7F3yAKCUdUtIDxo8R4k(Unknown Source:0)
+    at com.hubery.byd.auto.sdk.BydSdkProbe$$ExternalSyntheticLambda1.run(Unknown Source:4)
+    at java.lang.Thread.run(Thread.java:919)
+-- FakeContext 调用轨迹（探测线程） --
+  total=1, unique=1
+  checkSelfPermission(android.permission.BYDAUTO_AC_GET) x1
 
 ---- class: android.hardware.bydauto.bodywork.BYDAutoBodyworkDevice ----
 FOUND via default
@@ -908,6 +1007,7 @@ interfaces=
   private static BYDAutoBodyworkDevice mInstance
   protected static int mSensorCalFlag = -1
   protected static int mSensorFlag = -1
+codeSource=null
 -- getInstance 尝试 --
   FAIL getInstance(Context) -> java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
 
@@ -1722,10 +1822,30 @@ interfaces=
   private final Context mContext
   private static int mDeviceType = 1023
   private static BYDAutoSettingDevice mInstance
+codeSource=null
 -- getInstance 尝试 --
   OK getInstance(Context) -> android.hardware.bydauto.setting.BYDAutoSettingDevice
+-- 实例 Context / 权限名诊断 --
+getGetPermission()=android.permission.BYDAUTO_SETTING_GET
+getSetPermission()=android.permission.BYDAUTO_SETTING_SET
+mContext.class=com.hubery.byd.auto.FakeContext
+mContext.isFakeContext=true
+mContext.checkSelfPermission(android.permission.BYDAUTO_SETTING_GET)=GRANTED
 -- 只读 getter 测试 --
   getSteeringWheelHeatingState() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  -- stack trace root=java.lang.SecurityException --
+    at android.hardware.BYDAutoManager.getInt(BYDAutoManager.java:152)
+    at android.hardware.bydauto.BYDAutoDeviceManager.getInt(BYDAutoDeviceManager.java:136)
+    at android.hardware.bydauto.AbsBYDAutoDevice.get(AbsBYDAutoDevice.java:290)
+    at android.hardware.bydauto.setting.BYDAutoSettingDevice.getSteeringWheelHeatingState(BYDAutoSettingDevice.java:7083)
+    at java.lang.reflect.Method.invoke(Native Method)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendReadOnlyGetters(BydSdkProbe.kt:1189)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendClasses(BydSdkProbe.kt:577)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.run(BydSdkProbe.kt:190)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.runAsync$lambda$1(BydSdkProbe.kt:205)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.$r8$lambda$CLpzj7Tr7F3yAKCUdUtIDxo8R4k(Unknown Source:0)
+    at com.hubery.byd.auto.sdk.BydSdkProbe$$ExternalSyntheticLambda1.run(Unknown Source:4)
+    at java.lang.Thread.run(Thread.java:919)
   getSeatHeatingState(1) -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
   getSeatVentilatingState(1) -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
   getEnergyFeedback() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
@@ -1733,6 +1853,25 @@ interfaces=
   getChargingPort() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
   getRearAcOnlineState() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
   getDualTempAreaAcOnlineState() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+-- mContext 替换为 FakeContext 后重试只读 getter --
+  getSteeringWheelHeatingState -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  -- stack trace root=java.lang.SecurityException --
+    at android.hardware.BYDAutoManager.getInt(BYDAutoManager.java:152)
+    at android.hardware.bydauto.BYDAutoDeviceManager.getInt(BYDAutoDeviceManager.java:136)
+    at android.hardware.bydauto.AbsBYDAutoDevice.get(AbsBYDAutoDevice.java:290)
+    at android.hardware.bydauto.setting.BYDAutoSettingDevice.getSteeringWheelHeatingState(BYDAutoSettingDevice.java:7083)
+    at java.lang.reflect.Method.invoke(Native Method)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.retryWithPatchedContext(BydSdkProbe.kt:1219)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendReadOnlyGetters(BydSdkProbe.kt:1199)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendClasses(BydSdkProbe.kt:577)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.run(BydSdkProbe.kt:190)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.runAsync$lambda$1(BydSdkProbe.kt:205)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.$r8$lambda$CLpzj7Tr7F3yAKCUdUtIDxo8R4k(Unknown Source:0)
+    at com.hubery.byd.auto.sdk.BydSdkProbe$$ExternalSyntheticLambda1.run(Unknown Source:4)
+    at java.lang.Thread.run(Thread.java:919)
+-- FakeContext 调用轨迹（探测线程） --
+  total=1, unique=1
+  checkSelfPermission(android.permission.BYDAUTO_SETTING_GET) x1
 
 ---- class: android.hardware.bydauto.doorlock.BYDAutoDoorLockDevice ----
 FOUND via default
@@ -1778,10 +1917,49 @@ interfaces=
   private final Context mContext
   private static int mDeviceType = 1041
   private static BYDAutoDoorLockDevice mInstance
+codeSource=null
 -- getInstance 尝试 --
   OK getInstance(Context) -> android.hardware.bydauto.doorlock.BYDAutoDoorLockDevice
+-- 实例 Context / 权限名诊断 --
+getGetPermission()=android.permission.BYDAUTO_DOOR_LOCK_GET
+getSetPermission()=android.permission.BYDAUTO_DOOR_LOCK_SET
+mContext.class=com.hubery.byd.auto.FakeContext
+mContext.isFakeContext=true
+mContext.checkSelfPermission(android.permission.BYDAUTO_DOOR_LOCK_GET)=GRANTED
 -- 只读 getter 测试 --
   getDoorLockStatus(1) -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  -- stack trace root=java.lang.SecurityException --
+    at android.hardware.BYDAutoManager.getInt(BYDAutoManager.java:152)
+    at android.hardware.bydauto.BYDAutoDeviceManager.getInt(BYDAutoDeviceManager.java:136)
+    at android.hardware.bydauto.AbsBYDAutoDevice.get(AbsBYDAutoDevice.java:290)
+    at android.hardware.bydauto.doorlock.BYDAutoDoorLockDevice.getDoorLockStatus(BYDAutoDoorLockDevice.java:211)
+    at java.lang.reflect.Method.invoke(Native Method)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendReadOnlyGetters(BydSdkProbe.kt:1189)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendClasses(BydSdkProbe.kt:577)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.run(BydSdkProbe.kt:190)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.runAsync$lambda$1(BydSdkProbe.kt:205)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.$r8$lambda$CLpzj7Tr7F3yAKCUdUtIDxo8R4k(Unknown Source:0)
+    at com.hubery.byd.auto.sdk.BydSdkProbe$$ExternalSyntheticLambda1.run(Unknown Source:4)
+    at java.lang.Thread.run(Thread.java:919)
+-- mContext 替换为 FakeContext 后重试只读 getter --
+  getDoorLockStatus -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  -- stack trace root=java.lang.SecurityException --
+    at android.hardware.BYDAutoManager.getInt(BYDAutoManager.java:152)
+    at android.hardware.bydauto.BYDAutoDeviceManager.getInt(BYDAutoDeviceManager.java:136)
+    at android.hardware.bydauto.AbsBYDAutoDevice.get(AbsBYDAutoDevice.java:290)
+    at android.hardware.bydauto.doorlock.BYDAutoDoorLockDevice.getDoorLockStatus(BYDAutoDoorLockDevice.java:211)
+    at java.lang.reflect.Method.invoke(Native Method)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.retryWithPatchedContext(BydSdkProbe.kt:1219)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendReadOnlyGetters(BydSdkProbe.kt:1199)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendClasses(BydSdkProbe.kt:577)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.run(BydSdkProbe.kt:190)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.runAsync$lambda$1(BydSdkProbe.kt:205)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.$r8$lambda$CLpzj7Tr7F3yAKCUdUtIDxo8R4k(Unknown Source:0)
+    at com.hubery.byd.auto.sdk.BydSdkProbe$$ExternalSyntheticLambda1.run(Unknown Source:4)
+    at java.lang.Thread.run(Thread.java:919)
+-- FakeContext 调用轨迹（探测线程） --
+  total=1, unique=1
+  checkSelfPermission(android.permission.BYDAUTO_DOOR_LOCK_GET) x1
 
 ---- class: android.hardware.bydauto.light.BYDAutoLightDevice ----
 FOUND via default
@@ -1923,10 +2101,49 @@ interfaces=
   private static int mRearFogLightIsOn = 0
   private static int mRightTurnLightIsOn = 0
   private static int mSideLightIsOn = 0
+codeSource=null
 -- getInstance 尝试 --
   OK getInstance(Context) -> android.hardware.bydauto.light.BYDAutoLightDevice
+-- 实例 Context / 权限名诊断 --
+getGetPermission()=android.permission.BYDAUTO_LIGHT_GET
+getSetPermission()=android.permission.BYDAUTO_LIGHT_SET
+mContext.class=com.hubery.byd.auto.FakeContext
+mContext.isFakeContext=true
+mContext.checkSelfPermission(android.permission.BYDAUTO_LIGHT_GET)=GRANTED
 -- 只读 getter 测试 --
   getDayTimeLightState() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  -- stack trace root=java.lang.SecurityException --
+    at android.hardware.BYDAutoManager.getInt(BYDAutoManager.java:152)
+    at android.hardware.bydauto.BYDAutoDeviceManager.getInt(BYDAutoDeviceManager.java:136)
+    at android.hardware.bydauto.AbsBYDAutoDevice.get(AbsBYDAutoDevice.java:290)
+    at android.hardware.bydauto.light.BYDAutoLightDevice.getDayTimeLightState(BYDAutoLightDevice.java:731)
+    at java.lang.reflect.Method.invoke(Native Method)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendReadOnlyGetters(BydSdkProbe.kt:1189)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendClasses(BydSdkProbe.kt:577)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.run(BydSdkProbe.kt:190)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.runAsync$lambda$1(BydSdkProbe.kt:205)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.$r8$lambda$CLpzj7Tr7F3yAKCUdUtIDxo8R4k(Unknown Source:0)
+    at com.hubery.byd.auto.sdk.BydSdkProbe$$ExternalSyntheticLambda1.run(Unknown Source:4)
+    at java.lang.Thread.run(Thread.java:919)
+-- mContext 替换为 FakeContext 后重试只读 getter --
+  getDayTimeLightState -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  -- stack trace root=java.lang.SecurityException --
+    at android.hardware.BYDAutoManager.getInt(BYDAutoManager.java:152)
+    at android.hardware.bydauto.BYDAutoDeviceManager.getInt(BYDAutoDeviceManager.java:136)
+    at android.hardware.bydauto.AbsBYDAutoDevice.get(AbsBYDAutoDevice.java:290)
+    at android.hardware.bydauto.light.BYDAutoLightDevice.getDayTimeLightState(BYDAutoLightDevice.java:731)
+    at java.lang.reflect.Method.invoke(Native Method)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.retryWithPatchedContext(BydSdkProbe.kt:1219)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendReadOnlyGetters(BydSdkProbe.kt:1199)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendClasses(BydSdkProbe.kt:577)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.run(BydSdkProbe.kt:190)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.runAsync$lambda$1(BydSdkProbe.kt:205)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.$r8$lambda$CLpzj7Tr7F3yAKCUdUtIDxo8R4k(Unknown Source:0)
+    at com.hubery.byd.auto.sdk.BydSdkProbe$$ExternalSyntheticLambda1.run(Unknown Source:4)
+    at java.lang.Thread.run(Thread.java:919)
+-- FakeContext 调用轨迹（探测线程） --
+  total=1, unique=1
+  checkSelfPermission(android.permission.BYDAUTO_LIGHT_GET) x1
 
 ---- class: android.hardware.bydauto.tyre.BYDAutoTyreDevice ----
 FOUND via default
@@ -2012,10 +2229,49 @@ interfaces=
   private final Context mContext
   private static int mDeviceType = 1016
   private static BYDAutoTyreDevice mInstance
+codeSource=null
 -- getInstance 尝试 --
   OK getInstance(Context) -> android.hardware.bydauto.tyre.BYDAutoTyreDevice
+-- 实例 Context / 权限名诊断 --
+getGetPermission()=android.permission.BYDAUTO_TYRE_GET
+getSetPermission()=android.permission.BYDAUTO_TYRE_SET
+mContext.class=com.hubery.byd.auto.FakeContext
+mContext.isFakeContext=true
+mContext.checkSelfPermission(android.permission.BYDAUTO_TYRE_GET)=GRANTED
 -- 只读 getter 测试 --
   getTyrePressureValue(1) -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  -- stack trace root=java.lang.SecurityException --
+    at android.hardware.BYDAutoManager.getInt(BYDAutoManager.java:152)
+    at android.hardware.bydauto.BYDAutoDeviceManager.getInt(BYDAutoDeviceManager.java:136)
+    at android.hardware.bydauto.AbsBYDAutoDevice.get(AbsBYDAutoDevice.java:290)
+    at android.hardware.bydauto.tyre.BYDAutoTyreDevice.getTyrePressureValue(BYDAutoTyreDevice.java:441)
+    at java.lang.reflect.Method.invoke(Native Method)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendReadOnlyGetters(BydSdkProbe.kt:1189)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendClasses(BydSdkProbe.kt:577)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.run(BydSdkProbe.kt:190)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.runAsync$lambda$1(BydSdkProbe.kt:205)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.$r8$lambda$CLpzj7Tr7F3yAKCUdUtIDxo8R4k(Unknown Source:0)
+    at com.hubery.byd.auto.sdk.BydSdkProbe$$ExternalSyntheticLambda1.run(Unknown Source:4)
+    at java.lang.Thread.run(Thread.java:919)
+-- mContext 替换为 FakeContext 后重试只读 getter --
+  getTyrePressureValue -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  -- stack trace root=java.lang.SecurityException --
+    at android.hardware.BYDAutoManager.getInt(BYDAutoManager.java:152)
+    at android.hardware.bydauto.BYDAutoDeviceManager.getInt(BYDAutoDeviceManager.java:136)
+    at android.hardware.bydauto.AbsBYDAutoDevice.get(AbsBYDAutoDevice.java:290)
+    at android.hardware.bydauto.tyre.BYDAutoTyreDevice.getTyrePressureValue(BYDAutoTyreDevice.java:441)
+    at java.lang.reflect.Method.invoke(Native Method)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.retryWithPatchedContext(BydSdkProbe.kt:1219)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendReadOnlyGetters(BydSdkProbe.kt:1199)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendClasses(BydSdkProbe.kt:577)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.run(BydSdkProbe.kt:190)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.runAsync$lambda$1(BydSdkProbe.kt:205)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.$r8$lambda$CLpzj7Tr7F3yAKCUdUtIDxo8R4k(Unknown Source:0)
+    at com.hubery.byd.auto.sdk.BydSdkProbe$$ExternalSyntheticLambda1.run(Unknown Source:4)
+    at java.lang.Thread.run(Thread.java:919)
+-- FakeContext 调用轨迹（探测线程） --
+  total=1, unique=1
+  checkSelfPermission(android.permission.BYDAUTO_TYRE_GET) x1
 
 ---- class: android.hardware.bydauto.pm2p5.BYDAutoPM2p5Device ----
 FOUND via default
@@ -2090,12 +2346,51 @@ interfaces=
   private final Context mContext
   private static int mDeviceType = 1008
   private static BYDAutoPM2p5Device mInstance
+codeSource=null
 -- getInstance 尝试 --
   OK getInstance(Context) -> android.hardware.bydauto.pm2p5.BYDAutoPM2p5Device
+-- 实例 Context / 权限名诊断 --
+getGetPermission()=android.permission.BYDAUTO_PM2P5_GET
+getSetPermission()=android.permission.BYDAUTO_PM2P5_SET
+mContext.class=com.hubery.byd.auto.FakeContext
+mContext.isFakeContext=true
+mContext.checkSelfPermission(android.permission.BYDAUTO_PM2P5_GET)=GRANTED
 -- 只读 getter 测试 --
   getPM2p5Value() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  -- stack trace root=java.lang.SecurityException --
+    at android.hardware.BYDAutoManager.getInt(BYDAutoManager.java:152)
+    at android.hardware.bydauto.BYDAutoDeviceManager.getInt(BYDAutoDeviceManager.java:136)
+    at android.hardware.bydauto.AbsBYDAutoDevice.get(AbsBYDAutoDevice.java:290)
+    at android.hardware.bydauto.pm2p5.BYDAutoPM2p5Device.getPM2p5Value(BYDAutoPM2p5Device.java:311)
+    at java.lang.reflect.Method.invoke(Native Method)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendReadOnlyGetters(BydSdkProbe.kt:1189)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendClasses(BydSdkProbe.kt:577)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.run(BydSdkProbe.kt:190)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.runAsync$lambda$1(BydSdkProbe.kt:205)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.$r8$lambda$CLpzj7Tr7F3yAKCUdUtIDxo8R4k(Unknown Source:0)
+    at com.hubery.byd.auto.sdk.BydSdkProbe$$ExternalSyntheticLambda1.run(Unknown Source:4)
+    at java.lang.Thread.run(Thread.java:919)
   getPM2p5Level() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
   getPM2p5OnlineState() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+-- mContext 替换为 FakeContext 后重试只读 getter --
+  getPM2p5Value -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  -- stack trace root=java.lang.SecurityException --
+    at android.hardware.BYDAutoManager.getInt(BYDAutoManager.java:152)
+    at android.hardware.bydauto.BYDAutoDeviceManager.getInt(BYDAutoDeviceManager.java:136)
+    at android.hardware.bydauto.AbsBYDAutoDevice.get(AbsBYDAutoDevice.java:290)
+    at android.hardware.bydauto.pm2p5.BYDAutoPM2p5Device.getPM2p5Value(BYDAutoPM2p5Device.java:311)
+    at java.lang.reflect.Method.invoke(Native Method)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.retryWithPatchedContext(BydSdkProbe.kt:1219)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendReadOnlyGetters(BydSdkProbe.kt:1199)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendClasses(BydSdkProbe.kt:577)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.run(BydSdkProbe.kt:190)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.runAsync$lambda$1(BydSdkProbe.kt:205)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.$r8$lambda$CLpzj7Tr7F3yAKCUdUtIDxo8R4k(Unknown Source:0)
+    at com.hubery.byd.auto.sdk.BydSdkProbe$$ExternalSyntheticLambda1.run(Unknown Source:4)
+    at java.lang.Thread.run(Thread.java:919)
+-- FakeContext 调用轨迹（探测线程） --
+  total=1, unique=1
+  checkSelfPermission(android.permission.BYDAUTO_PM2P5_GET) x1
 
 ---- class: android.hardware.bydauto.engine.BYDAutoEngineDevice ----
 FOUND via default
@@ -2197,10 +2492,434 @@ interfaces=
   private final Context mContext
   private static int mDeviceType = 1012
   private static BYDAutoEngineDevice mInstance
+codeSource=null
 -- getInstance 尝试 --
   OK getInstance(Context) -> android.hardware.bydauto.engine.BYDAutoEngineDevice
+-- 实例 Context / 权限名诊断 --
+getGetPermission()=android.permission.BYDAUTO_ENGINE_GET
+getSetPermission()=android.permission.BYDAUTO_ENGINE_SET
+mContext.class=com.hubery.byd.auto.FakeContext
+mContext.isFakeContext=true
+mContext.checkSelfPermission(android.permission.BYDAUTO_ENGINE_GET)=GRANTED
 -- 只读 getter 测试 --
   getEngineVoiceSimulatorState() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  -- stack trace root=java.lang.SecurityException --
+    at android.hardware.BYDAutoManager.getInt(BYDAutoManager.java:152)
+    at android.hardware.bydauto.BYDAutoDeviceManager.getInt(BYDAutoDeviceManager.java:136)
+    at android.hardware.bydauto.AbsBYDAutoDevice.get(AbsBYDAutoDevice.java:290)
+    at android.hardware.bydauto.engine.BYDAutoEngineDevice.getEngineVoiceSimulatorState(BYDAutoEngineDevice.java:362)
+    at java.lang.reflect.Method.invoke(Native Method)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendReadOnlyGetters(BydSdkProbe.kt:1189)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendClasses(BydSdkProbe.kt:577)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.run(BydSdkProbe.kt:190)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.runAsync$lambda$1(BydSdkProbe.kt:205)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.$r8$lambda$CLpzj7Tr7F3yAKCUdUtIDxo8R4k(Unknown Source:0)
+    at com.hubery.byd.auto.sdk.BydSdkProbe$$ExternalSyntheticLambda1.run(Unknown Source:4)
+    at java.lang.Thread.run(Thread.java:919)
+-- mContext 替换为 FakeContext 后重试只读 getter --
+  getEngineVoiceSimulatorState -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  -- stack trace root=java.lang.SecurityException --
+    at android.hardware.BYDAutoManager.getInt(BYDAutoManager.java:152)
+    at android.hardware.bydauto.BYDAutoDeviceManager.getInt(BYDAutoDeviceManager.java:136)
+    at android.hardware.bydauto.AbsBYDAutoDevice.get(AbsBYDAutoDevice.java:290)
+    at android.hardware.bydauto.engine.BYDAutoEngineDevice.getEngineVoiceSimulatorState(BYDAutoEngineDevice.java:362)
+    at java.lang.reflect.Method.invoke(Native Method)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.retryWithPatchedContext(BydSdkProbe.kt:1219)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendReadOnlyGetters(BydSdkProbe.kt:1199)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendClasses(BydSdkProbe.kt:577)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.run(BydSdkProbe.kt:190)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.runAsync$lambda$1(BydSdkProbe.kt:205)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.$r8$lambda$CLpzj7Tr7F3yAKCUdUtIDxo8R4k(Unknown Source:0)
+    at com.hubery.byd.auto.sdk.BydSdkProbe$$ExternalSyntheticLambda1.run(Unknown Source:4)
+    at java.lang.Thread.run(Thread.java:919)
+-- FakeContext 调用轨迹（探测线程） --
+  total=1, unique=1
+  checkSelfPermission(android.permission.BYDAUTO_ENGINE_GET) x1
+
+---- class: android.hardware.bydauto.energy.BYDAutoEnergyDevice ----
+FOUND via default
+classloader=java.lang.BootClassLoader
+modifiers=public final
+superclass=android.hardware.bydauto.AbsBYDAutoDevice
+interfaces=
+-- constructors (1) --
+  private BYDAutoEnergyDevice(Context)
+-- methods (24) --
+  public getAllStatus() : void
+  public getBCMState() : int
+  public getDCWorkMode() : int
+  public getDevicetype() : int
+  public getEnergyMode() : int
+  public getEnergyState() : int
+  public getFeatureList() : int[]
+  public getGetPermission() : String
+  public static synchronized getInstance(Context) : BYDAutoEnergyDevice
+  public getOperationMode() : int
+  public getPowerGenerationState() : int
+  public getPowerGenerationValue() : int
+  public getRoadSurfacKind() : int
+  public getRoadSurfaceMode() : int
+  public getSetPermission() : String
+  public getType() : int
+  public postEvent(int, int, int, Object) : boolean
+  public registerListener(AbsBYDAutoEnergyListener) : void
+  public registerListener(AbsBYDAutoEnergyListener, int[]) : void
+  public setAllStatus() : void
+  public setEnergyMode(int) : int
+  public setOperationMode(int) : int
+  public setRoadSurfaceMode(int) : int
+  public unregisterListener(AbsBYDAutoEnergyListener) : void
+-- fields (89) --
+  public static final int BCM_STATE_CLOSE = 1
+  public static final int BCM_STATE_OPEN = 0
+  public static final int DC_WORK_MODE_STATE_BOOST = 1
+  public static final int DC_WORK_MODE_STATE_CLOSE = 0
+  public static final int DC_WORK_MODE_STATE_STEP_DOWN = 2
+  private static final boolean DEBUG = true
+  public static final int ENERGY_COMMAND_BUSY = -2147482647
+  public static final int ENERGY_COMMAND_FAILED = -2147482648
+  public static final int ENERGY_COMMAND_INVALID = -2147482645
+  public static final int ENERGY_COMMAND_SUCCESS = 0
+  public static final int ENERGY_COMMAND_TIMEOUT = -2147482646
+  static final String ENERGY_GET_PERM = "android.permission.BYDAUTO_ENERGY_GET"
+  public static final int ENERGY_MODE_EV = 1
+  public static final int ENERGY_MODE_FORCE_EV = 2
+  public static final int ENERGY_MODE_FUEL = 4
+  public static final int ENERGY_MODE_HEV = 3
+  public static final int ENERGY_MODE_KEEP = 5
+  public static final int ENERGY_MODE_STOP = 0
+  public static final int ENERGY_OPERATION_ECONOMY = 1
+  public static final int ENERGY_OPERATION_KEEP = 3
+  protected static final int ENERGY_OPERATION_MODE_ECO = 2
+  protected static final int ENERGY_OPERATION_MODE_NORMAL = 1
+  protected static final int ENERGY_OPERATION_MODE_SPORT = 3
+  public static final int ENERGY_OPERATION_MUDDY = 5
+  public static final int ENERGY_OPERATION_NORMAL = 3
+  public static final int ENERGY_OPERATION_SAND = 6
+  public static final int ENERGY_OPERATION_SNOW = 4
+  public static final int ENERGY_OPERATION_SPORT = 2
+  public static final int ENERGY_POWER_GENERATING = 1
+  public static final int ENERGY_POWER_GENERATION_END = 2
+  public static final int ENERGY_POWER_GENERATION_ERROR = 3
+  public static final int ENERGY_POWER_GENERATION_INVALID = 0
+  public static final int ENERGY_POWER_GENERATION_VALUE_MAX = 31
+  public static final int ENERGY_POWER_GENERATION_VALUE_MIN = 1
+  public static final int ENERGY_ROAD_SURFACE_COMMON = 1
+  public static final int ENERGY_ROAD_SURFACE_KEEP = 0
+  public static final int ENERGY_ROAD_SURFACE_MUDDY = 3
+  public static final int ENERGY_ROAD_SURFACE_ONE = 0
+  public static final int ENERGY_ROAD_SURFACE_SAND = 4
+  public static final int ENERGY_ROAD_SURFACE_SNOW = 2
+  public static final int ENERGY_ROAD_SURFACE_THREE = 1
+  static final String ENERGY_SET_PERM = "android.permission.BYDAUTO_ENERGY_SET"
+  public static final int ENERGY_STATE_DRIVE_ASSIST_DRIVING_MODE_1 = 24
+  public static final int ENERGY_STATE_DRIVE_ASSIST_DRIVING_MODE_2 = 25
+  public static final int ENERGY_STATE_DRIVE_ASSIST_DRIVING_MODE_3 = 26
+  public static final int ENERGY_STATE_DRIVE_ASSIST_FEEDBACK_MODE_1 = 27
+  public static final int ENERGY_STATE_DRIVE_ASSIST_FEEDBACK_MODE_2 = 28
+  public static final int ENERGY_STATE_DRIVE_ASSIST_FEEDBACK_MODE_3 = 29
+  public static final int ENERGY_STATE_ELECTRIC_POWER_FOUR_WHEEL_DRIVE = 1
+  public static final int ENERGY_STATE_ELECTRIC_POWER_FOUR_WHEEL_DRIVE_FEEDBACK = 4
+  public static final int ENERGY_STATE_ELECTRIC_POWER_FRONT_WHEEL_DRIVE = 2
+  public static final int ENERGY_STATE_ELECTRIC_POWER_FRONT_WHEEL_DRIVE_FEEDBACK = 5
+  public static final int ENERGY_STATE_ELECTRIC_POWER_REAR_WHEEL_DRIVE = 3
+  public static final int ENERGY_STATE_ELECTRIC_POWER_REAR_WHEEL_DRIVE_FEEDBACK = 6
+  public static final int ENERGY_STATE_FUEL_POWER_DRIVE = 17
+  public static final int ENERGY_STATE_GENERATE_ELECTRICITY = 18
+  public static final int ENERGY_STATE_HEV_FRONT_WHEEL_DRIVE_PARALLELING = 8
+  public static final int ENERGY_STATE_HEV_THREE_POWER = 7
+  public static final int ENERGY_STATE_HEV_TWO_POWER_FOUR_WHEEL_DRIVE = 9
+  public static final int ENERGY_STATE_HIGH_SPEED_GENERATE_ELECTRICITY = 22
+  public static final int ENERGY_STATE_HYBRID_POWER_FEEDBACK_MODE_1 = 14
+  public static final int ENERGY_STATE_HYBRID_POWER_FEEDBACK_MODE_2 = 15
+  public static final int ENERGY_STATE_HYBRID_POWER_FEEDBACK_MODE_3 = 16
+  public static final int ENERGY_STATE_HYBRID_POWER_LOW_POWER_OUTPUT = 10
+  public static final int ENERGY_STATE_HYBRID_POWER_RUNNING_GENERATE_ELECTRICITY_1 = 11
+  public static final int ENERGY_STATE_HYBRID_POWER_RUNNING_GENERATE_ELECTRICITY_2 = 12
+  public static final int ENERGY_STATE_HYBRID_POWER_RUNNING_GENERATE_ELECTRICITY_3 = 13
+  public static final int ENERGY_STATE_IDLING = 23
+  public static final int ENERGY_STATE_LOW_SPEED_GENERATE_ELECTRICITY_1 = 20
+  public static final int ENERGY_STATE_LOW_SPEED_GENERATE_ELECTRICITY_2 = 21
+  public static final int ENERGY_STATE_MAX = 255
+  public static final int ENERGY_STATE_NONE = 0
+  public static final int ENERGY_STATE_SERIES_FOUR_WHEEL_DRIVE_2 = 33
+  public static final int ENERGY_STATE_SERIES_MODE_2 = 30
+  public static final int ENERGY_STATE_SERIES_MODE_3 = 31
+  public static final int ENERGY_STATE_SERIES_MODE_4 = 32
+  public static final int ENERGY_STATE_SERIES_REAR_WHEEL_DRIVE = 19
+  private static final int EV_FOUR_WHEEL_DRIVE = 1
+  private static final int EV_FRONT_WHEEL_DRIVE = 6
+  private static final int EV_REAR_WHEEL_DRIVE = 7
+  private static final int HEV_FOUR_WHEEL_DRIVE = 3
+  private static final int HEV_THREE_POWER_FOUR_WHEEL_DRIVE = 2
+  private static final int HEV_TWO_WHEEL_DRIVE = 4
+  private static final int POWER_SYSTEM_DISABLE = 8
+  private static final int PURE_FUEL = 5
+  protected static final String TAG = "BYDAutoEnergyDevice"
+  private final Context mContext
+  private static int mDeviceType = 1006
+  private static BYDAutoEnergyDevice mInstance
+codeSource=null
+-- getInstance 尝试 --
+  OK getInstance(Context) -> android.hardware.bydauto.energy.BYDAutoEnergyDevice
+-- 实例 Context / 权限名诊断 --
+getGetPermission()=android.permission.BYDAUTO_ENERGY_GET
+getSetPermission()=android.permission.BYDAUTO_ENERGY_SET
+mContext.class=com.hubery.byd.auto.FakeContext
+mContext.isFakeContext=true
+mContext.checkSelfPermission(android.permission.BYDAUTO_ENERGY_GET)=GRANTED
+-- 只读 getter 测试 --
+  getEnergyMode() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  -- stack trace root=java.lang.SecurityException --
+    at android.hardware.BYDAutoManager.getInt(BYDAutoManager.java:152)
+    at android.hardware.bydauto.BYDAutoDeviceManager.getInt(BYDAutoDeviceManager.java:136)
+    at android.hardware.bydauto.AbsBYDAutoDevice.get(AbsBYDAutoDevice.java:290)
+    at android.hardware.bydauto.energy.BYDAutoEnergyDevice.getEnergyMode(BYDAutoEnergyDevice.java:423)
+    at java.lang.reflect.Method.invoke(Native Method)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendReadOnlyGetters(BydSdkProbe.kt:1189)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendClasses(BydSdkProbe.kt:577)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.run(BydSdkProbe.kt:190)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.runAsync$lambda$1(BydSdkProbe.kt:205)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.$r8$lambda$CLpzj7Tr7F3yAKCUdUtIDxo8R4k(Unknown Source:0)
+    at com.hubery.byd.auto.sdk.BydSdkProbe$$ExternalSyntheticLambda1.run(Unknown Source:4)
+    at java.lang.Thread.run(Thread.java:919)
+  getOperationMode() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  getPowerGenerationState() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  getPowerGenerationValue() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  getRoadSurfaceMode() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+-- mContext 替换为 FakeContext 后重试只读 getter --
+  getEnergyMode -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  -- stack trace root=java.lang.SecurityException --
+    at android.hardware.BYDAutoManager.getInt(BYDAutoManager.java:152)
+    at android.hardware.bydauto.BYDAutoDeviceManager.getInt(BYDAutoDeviceManager.java:136)
+    at android.hardware.bydauto.AbsBYDAutoDevice.get(AbsBYDAutoDevice.java:290)
+    at android.hardware.bydauto.energy.BYDAutoEnergyDevice.getEnergyMode(BYDAutoEnergyDevice.java:423)
+    at java.lang.reflect.Method.invoke(Native Method)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.retryWithPatchedContext(BydSdkProbe.kt:1219)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendReadOnlyGetters(BydSdkProbe.kt:1199)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendClasses(BydSdkProbe.kt:577)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.run(BydSdkProbe.kt:190)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.runAsync$lambda$1(BydSdkProbe.kt:205)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.$r8$lambda$CLpzj7Tr7F3yAKCUdUtIDxo8R4k(Unknown Source:0)
+    at com.hubery.byd.auto.sdk.BydSdkProbe$$ExternalSyntheticLambda1.run(Unknown Source:4)
+    at java.lang.Thread.run(Thread.java:919)
+-- FakeContext 调用轨迹（探测线程） --
+  total=1, unique=1
+  checkSelfPermission(android.permission.BYDAUTO_ENERGY_GET) x1
+
+---- class: android.hardware.bydauto.statistic.BYDAutoStatisticDevice ----
+FOUND via default
+classloader=java.lang.BootClassLoader
+modifiers=public final
+superclass=android.hardware.bydauto.AbsBYDAutoDevice
+interfaces=
+-- constructors (1) --
+  private BYDAutoStatisticDevice(Context)
+-- methods (52) --
+  public getAllStatus() : void
+  public getAverageElectricConsumption(int) : double
+  public getAverageEvCurveFlag() : int
+  public getAverageEvLast200M() : int
+  public getAverageFuelConsumption(int) : double
+  public getAverageFuelCurveFlag() : int
+  public getAverageFuelLast200M() : int
+  public getAverageSpeed(int) : double
+  public getDevicetype() : int
+  public getDrivingTimeValue() : double
+  public getEVDrivingMileageConfig() : int
+  public getEVDrivingMileageMode() : int
+  public getEVMileageValue() : int
+  public getElecDrivingRangeValue() : int
+  public getElecPercentageValue() : double
+  public getElectricConsumption(int) : double
+  public getFeatureList() : int[]
+  public getFuelADValue() : int
+  public getFuelConsumption(int) : double
+  public getFuelDrivingRangeValue() : int
+  public getFuelPercentageValue() : int
+  public getGetPermission() : String
+  public getHEVMileageValue() : int
+  public static synchronized getInstance(Context) : BYDAutoStatisticDevice
+  public getInstantElecConValue() : double
+  public getInstantFuelConValue() : double
+  public getKeyBatteryLevel() : int
+  public getLast50KmEqualFuelConValue() : double
+  public getLastElecConPHMValue() : double
+  public getLastFuelConPHMValue() : double
+  public getMessage5sOnlineState(int) : int
+  public getMileageNumber(int) : int
+  public getSOCBatteryPercentage() : int
+  public getSetPermission() : String
+  public getSpeedSignalVDisValue() : int
+  public getTotalElecConPHMValue() : double
+  public getTotalElecConPhmUnit() : int
+  public getTotalElecConValue() : double
+  public getTotalFuelConPHMValue() : double
+  public getTotalFuelConValue() : double
+  public getTotalFuelConsumptionUnit() : int
+  public getTotalMileageValue() : int
+  public getTravelTime(int) : double
+  public getType() : int
+  public getWaterTemperature() : int
+  public hasFeature(String) : int
+  public postEvent(int, int, float, Object) : boolean
+  public postEvent(int, int, int, Object) : boolean
+  public registerListener(AbsBYDAutoStatisticListener) : void
+  public registerListener(AbsBYDAutoStatisticListener, int[]) : void
+  public setEVDrivingMileageMode(int) : int
+  public unregisterListener(AbsBYDAutoStatisticListener) : void
+-- fields (102) --
+  public static final double AVERAGE_ELEC_CON_PHM_MAX = 99.9
+  public static final double AVERAGE_ELEC_CON_PHM_MIN = -99.9
+  public static final double AVERAGE_FUEL_CON_PHM_MAX = 51.1
+  public static final double AVERAGE_FUEL_CON_PHM_MIN = 0.0
+  public static final double AVERAGE_SPEED_MAX = 281.5
+  public static final double AVERAGE_SPEED_MIN = 0.0
+  public static final int CURVE_FLAG_INVALID = 0
+  public static final int CURVE_FLAG_VALID = 1
+  private static final boolean DEBUG = true
+  public static final int DEVICE_HAS_THE_FEATURE = 1
+  public static final int DEVICE_NOT_HAS_THE_FEATURE = 0
+  public static final int DEVICE_THE_FEATURE_LINK_ERROR = 65535
+  public static final int DEVICE_THE_FEATURE_NEVER_GET = 2
+  public static final int DRIVING_MILEAGE_CONFIG_DISABLE = 1
+  public static final int DRIVING_MILEAGE_CONFIG_SELECTABLE = 2
+  public static final int DRIVING_MILEAGE_MODE_DYNAMIC = 2
+  public static final int DRIVING_MILEAGE_MODE_INVALID = 0
+  public static final int DRIVING_MILEAGE_MODE_STANDARD = 1
+  public static final double ELEC_CONSUMPTION_MAX = 1676721.4
+  public static final double ELEC_CONSUMPTION_MIN = -1000.0
+  public static final int EV_PH_MAX = 1346
+  public static final int EV_PH_MIN = -700
+  public static final String FEATURE_FUEL_MILEAGE = "FuelMileage"
+  public static final double FUEL_CONSUMPTION_MAX = 104857.4
+  public static final double FUEL_CONSUMPTION_MIN = 0.0
+  public static final int FUEL_PH_MAX = 510
+  public static final int FUEL_PH_MIN = 0
+  public static final int MESSAGE_3D9_SUBID_55 = 1
+  public static final int MESSAGE_3D9_SUBID_57 = 2
+  public static final int MESSAGE_OFFLINE = 0
+  public static final int MESSAGE_ONLINE = 1
+  public static final int MILEAGE_MAX = 99999
+  public static final int MILEAGE_MIN = 0
+  public static final int MILEAGE_ONE = 0
+  public static final int MILEAGE_TOTAL = 2
+  public static final int MILEAGE_TWO = 1
+  public static final int MILE_TOTAL_MAX = 99999999
+  public static final int MILE_TOTAL_MIN = 0
+  public static final int SOC_BATTERY_PERCENTAGE_MAX = 100
+  public static final int SOC_BATTERY_PERCENTAGE_MIN = 0
+  public static final int STATISTIC_COMMAND_BUSY = -2147482647
+  public static final int STATISTIC_COMMAND_FAILED = -2147482648
+  public static final int STATISTIC_COMMAND_INVALID_VALUE = -2147482645
+  public static final int STATISTIC_COMMAND_SUCCESS = 0
+  public static final int STATISTIC_COMMAND_TIMEOUT = -2147482646
+  public static final double STATISTIC_DRIVING_TIME_MAX = 99.9
+  public static final double STATISTIC_DRIVING_TIME_MIN = 0.0
+  public static final int STATISTIC_ELEC_DRIVING_RANGE_DEFAULT = 1023
+  public static final int STATISTIC_ELEC_DRIVING_RANGE_INVALID = 1000
+  public static final int STATISTIC_ELEC_DRIVING_RANGE_MAX = 999
+  public static final int STATISTIC_ELEC_DRIVING_RANGE_MIN = 0
+  public static final double STATISTIC_ELEC_PERCENTAGE_MAX = 100.0
+  public static final double STATISTIC_ELEC_PERCENTAGE_MIN = 0.0
+  public static final int STATISTIC_FUEL_AD_MAX = 4095
+  public static final int STATISTIC_FUEL_AD_MIN = 0
+  public static final int STATISTIC_FUEL_DRIVING_RANGE_MAX = 1500
+  public static final int STATISTIC_FUEL_DRIVING_RANGE_MIN = 50
+  public static final int STATISTIC_FUEL_PERCENTAGE_MAX = 100
+  public static final int STATISTIC_FUEL_PERCENTAGE_MIN = 0
+  static final String STATISTIC_GET_PERM = "android.permission.BYDAUTO_STATISTIC_GET"
+  public static final double STATISTIC_INSTANT_ELEC_CON_MAX = 2000.0
+  public static final double STATISTIC_INSTANT_ELEC_CON_MIN = -2000.0
+  public static final double STATISTIC_INSTANT_FUEL_CON_MAX = 99.9
+  public static final double STATISTIC_INSTANT_FUEL_CON_MIN = 0.0
+  public static final int STATISTIC_KEY_BATTERY_LEVEL_LOW = 1
+  public static final int STATISTIC_KEY_BATTERY_LEVEL_NORMAL = 2
+  public static final double STATISTIC_LAST_ELEC_CON_PHM_MAX = 99.9
+  public static final double STATISTIC_LAST_ELEC_CON_PHM_MIN = -99.9
+  public static final double STATISTIC_LAST_FUEL_CON_PHM_MAX = 30.0
+  public static final double STATISTIC_LAST_FUEL_CON_PHM_MIN = 0.0
+  public static final int STATISTIC_MILEAGE_MAX = 999999
+  public static final int STATISTIC_MILEAGE_MIN = 0
+  static final String STATISTIC_SET_PERM = "android.permission.BYDAUTO_STATISTIC_SET"
+  public static final double STATISTIC_TOTAL_ELEC_CONSUMPTION_MAX = 1676721.4
+  public static final double STATISTIC_TOTAL_ELEC_CONSUMPTION_MIN = -1000.0
+  public static final double STATISTIC_TOTAL_ELEC_CON_PHM_MAX = 99.9
+  public static final double STATISTIC_TOTAL_ELEC_CON_PHM_MIN = -99.9
+  public static final double STATISTIC_TOTAL_FUEL_CONSUMPTION_MAX = 99999.9
+  public static final double STATISTIC_TOTAL_FUEL_CONSUMPTION_MIN = 0.0
+  public static final double STATISTIC_TOTAL_FUEL_CON_PHM_MAX = 99.9
+  public static final double STATISTIC_TOTAL_FUEL_CON_PHM_MIN = 0.0
+  public static final int STATISTIC_TOTAL_MILEAGE_MAX = 9999999
+  public static final int STATISTIC_TOTAL_MILEAGE_MIN = 0
+  public static final int STATISTIC_WATER_TEMPERATURE_MAX = 255
+  public static final int STATISTIC_WATER_TEMPERATURE_MIN = 0
+  protected static final String TAG = "BYDAutoStatisticDevice"
+  public static final int TARGET_MILEAGE1 = 2
+  public static final int TARGET_MILEAGE2 = 3
+  public static final int TARGET_TOTAL = 1
+  public static final double TRAVEL_TIME_MAX = 99999.0
+  public static final double TRAVEL_TIME_MIN = 0.0
+  public static final int UNIT_HP_100KM = 3
+  public static final int UNIT_HP_100MILES = 4
+  public static final int UNIT_INVALID = 0
+  public static final int UNIT_KW_100KM = 1
+  public static final int UNIT_KW_100MILES = 2
+  public static final int UNIT_TOTAL_FUEL_CONSUMPTION_GAL = 2
+  public static final int UNIT_TOTAL_FUEL_CONSUMPTION_INVALID = 0
+  public static final int UNIT_TOTAL_FUEL_CONSUMPTION_L = 1
+  private final Context mContext
+  private static int mDeviceType = 1014
+  private static BYDAutoStatisticDevice mInstance
+codeSource=null
+-- getInstance 尝试 --
+  OK getInstance(Context) -> android.hardware.bydauto.statistic.BYDAutoStatisticDevice
+-- 实例 Context / 权限名诊断 --
+getGetPermission()=android.permission.BYDAUTO_STATISTIC_GET
+getSetPermission()=android.permission.BYDAUTO_STATISTIC_SET
+mContext.class=com.hubery.byd.auto.FakeContext
+mContext.isFakeContext=true
+mContext.checkSelfPermission(android.permission.BYDAUTO_STATISTIC_GET)=GRANTED
+-- 只读 getter 测试 --
+  getTotalMileageValue() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  -- stack trace root=java.lang.SecurityException --
+    at android.hardware.BYDAutoManager.getInt(BYDAutoManager.java:152)
+    at android.hardware.bydauto.BYDAutoDeviceManager.getInt(BYDAutoDeviceManager.java:136)
+    at android.hardware.bydauto.AbsBYDAutoDevice.get(AbsBYDAutoDevice.java:290)
+    at android.hardware.bydauto.statistic.BYDAutoStatisticDevice.getTotalMileageValue(BYDAutoStatisticDevice.java:377)
+    at java.lang.reflect.Method.invoke(Native Method)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendReadOnlyGetters(BydSdkProbe.kt:1189)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendClasses(BydSdkProbe.kt:577)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.run(BydSdkProbe.kt:190)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.runAsync$lambda$1(BydSdkProbe.kt:205)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.$r8$lambda$CLpzj7Tr7F3yAKCUdUtIDxo8R4k(Unknown Source:0)
+    at com.hubery.byd.auto.sdk.BydSdkProbe$$ExternalSyntheticLambda1.run(Unknown Source:4)
+    at java.lang.Thread.run(Thread.java:919)
+  getEVMileageValue() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  getHEVMileageValue() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  getElecPercentageValue() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getDouble] permission deny!
+  getElecDrivingRangeValue() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  getFuelDrivingRangeValue() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  getFuelPercentageValue() -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+-- mContext 替换为 FakeContext 后重试只读 getter --
+  getTotalMileageValue -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  -- stack trace root=java.lang.SecurityException --
+    at android.hardware.BYDAutoManager.getInt(BYDAutoManager.java:152)
+    at android.hardware.bydauto.BYDAutoDeviceManager.getInt(BYDAutoDeviceManager.java:136)
+    at android.hardware.bydauto.AbsBYDAutoDevice.get(AbsBYDAutoDevice.java:290)
+    at android.hardware.bydauto.statistic.BYDAutoStatisticDevice.getTotalMileageValue(BYDAutoStatisticDevice.java:377)
+    at java.lang.reflect.Method.invoke(Native Method)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.retryWithPatchedContext(BydSdkProbe.kt:1219)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendReadOnlyGetters(BydSdkProbe.kt:1199)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendClasses(BydSdkProbe.kt:577)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.run(BydSdkProbe.kt:190)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.runAsync$lambda$1(BydSdkProbe.kt:205)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.$r8$lambda$CLpzj7Tr7F3yAKCUdUtIDxo8R4k(Unknown Source:0)
+    at com.hubery.byd.auto.sdk.BydSdkProbe$$ExternalSyntheticLambda1.run(Unknown Source:4)
+    at java.lang.Thread.run(Thread.java:919)
+-- FakeContext 调用轨迹（探测线程） --
+  total=1, unique=1
+  checkSelfPermission(android.permission.BYDAUTO_STATISTIC_GET) x1
 
 ---- class: bydservice.android.hardware.bydauto.BYDAutoDevice ----
 NOT_FOUND (Class.forName 与 context.classLoader 均失败)
@@ -2219,5 +2938,227 @@ NOT_FOUND (Class.forName 与 context.classLoader 均失败)
 
 ---- class: bydservice.android.hardware.bydauto.AbsBYDAutoListener ----
 NOT_FOUND (Class.forName 与 context.classLoader 均失败)
+
+==== 4.1 BYDAutoManager 权限检查诊断 ====
+
+---- class: android.hardware.BYDAutoManager ----
+classloader=java.lang.BootClassLoader
+modifiers=public final
+superclass=java.lang.Object
+interfaces=
+-- constructors (1) --
+  public BYDAutoManager(Context)
+-- methods (40) --
+  static access$000(BYDAutoManager, String, List) : void
+  public disableDevice(int) : int
+  public static dispatchError(int, String) : void
+  public static dispatchNativeEvent(int, int, float) : void
+  public static dispatchNativeEvent(int, int, int) : void
+  public static dispatchNativeEvent(int, int, byte[]) : void
+  public static dispatchResponse(int, int, int) : void
+  public enableDevice(int) : int
+  public enableDevice(int, int[]) : int
+  public getBuffer(int, int) : byte[]
+  public getDouble(int, int) : float
+  public getDoubleArray(int, int[]) : float[]
+  public getInt(int, int) : int
+  public getIntArray(int, int[]) : int[]
+  private init() : boolean
+  private initPermissionStrategy(Context) : void
+  private native nativeDisableDevice(int) : int
+  private native nativeDisableObserver() : void
+  private native nativeEnableDevice(int) : int
+  private native nativeEnableDevice(int, int[]) : int
+  private native nativeEnableObserver() : void
+  private native nativeGetBuffer(int, int) : byte[]
+  private native nativeGetDouble(int, int) : float
+  private native nativeGetDoubleArray(int, int[]) : float[]
+  private native nativeGetInt(int, int) : int
+  private native nativeGetIntArray(int, int[]) : int[]
+  private native nativeInit() : void
+  private native nativeSetBuffer(int, int, byte[]) : int
+  private native nativeSetDouble(int, int, float) : int
+  private native nativeSetDoubleArray(int, int[], float[]) : int
+  private native nativeSetInt(int, int, int) : int
+  private native nativeSetIntArray(int, int[], int[]) : int
+  public registerListener(OnBYDAutoListener) : void
+  public setBuffer(int, int, byte[]) : int
+  public setDouble(int, int, double) : int
+  public setDoubleArray(int, int[], float[]) : int
+  public setInt(int, int, int) : int
+  public setIntArray(int, int[], int[]) : int
+  public unregisterListener(OnBYDAutoListener) : void
+  private updateApiStrategy(String, List) : void
+-- fields (17) --
+  public static final int BYDAUTO_COMMAND_RESULT_BUSY = -2147482647
+  public static final int BYDAUTO_COMMAND_RESULT_FAILED = -2147482648
+  public static final int BYDAUTO_COMMAND_RESULT_INVALID_VALUE = -2147482645
+  public static final int BYDAUTO_COMMAND_RESULT_PERMISSION_DENY = -2147482644
+  public static final int BYDAUTO_COMMAND_RESULT_SUCCESS = 0
+  public static final int BYDAUTO_COMMAND_RESULT_TIMEOUT = -2147482646
+  private static final boolean DEBUG = false
+  private static final String TAG = "BYDAutoManager"
+  public static final int UNKNOWN_ERROR = -2147483648
+  private Context mContext
+  private static boolean mForbidCall = false
+  private boolean mInitialized
+  public static BYDAutoManager mInstance
+  private List mItems
+  private static ArrayList mOnBYDAutoListeners
+  private StrategyListener mStrategyListener
+  private StrategyManager mStrategyService
+
+---- class: android.hardware.bydauto.BYDAutoDeviceManager ----
+classloader=java.lang.BootClassLoader
+modifiers=public abstract
+superclass=java.lang.Object
+interfaces=android.hardware.BYDAutoManager$OnBYDAutoListener
+-- constructors (1) --
+  protected BYDAutoDeviceManager(Context)
+-- methods (16) --
+  public abstract addDevice(IBYDAutoDevice) : void
+  public disableDevice(IBYDAutoDevice) : int
+  public enableDevice(IBYDAutoDevice) : int
+  public enableDevice(IBYDAutoDevice, int[]) : int
+  public getBuffer(int, int) : byte[]
+  public getDouble(int, int) : double
+  public getDoubleArray(int, int[]) : float[]
+  public static synchronized getInstance(Context) : BYDAutoDeviceManager
+  public getInt(int, int) : int
+  public getIntArray(int, int[]) : int[]
+  public abstract removeDevice(IBYDAutoDevice) : void
+  public setBuffer(int, int, byte[]) : int
+  public setDouble(int, int, double) : int
+  public setDoubleArray(int, int[], float[]) : int
+  public setInt(int, int, int) : int
+  public setIntArray(int, int[], int[]) : int
+-- fields (5) --
+  private static final boolean DEBUG = false
+  private static final Object LOCK_OBJ
+  private static final String TAG = "BYDAutoDeviceManager"
+  protected BYDAutoManager mAutoManager
+  private static BYDAutoDeviceManager mInstance
+field: android.hardware.BYDAutoManager.BYDAUTO_COMMAND_RESULT_BUSY : int = -2147482647
+field: android.hardware.BYDAutoManager.BYDAUTO_COMMAND_RESULT_FAILED : int = -2147482648
+field: android.hardware.BYDAutoManager.BYDAUTO_COMMAND_RESULT_INVALID_VALUE : int = -2147482645
+field: android.hardware.BYDAutoManager.BYDAUTO_COMMAND_RESULT_PERMISSION_DENY : int = -2147482644
+field: android.hardware.BYDAutoManager.BYDAUTO_COMMAND_RESULT_SUCCESS : int = 0
+field: android.hardware.BYDAutoManager.BYDAUTO_COMMAND_RESULT_TIMEOUT : int = -2147482646
+field: android.hardware.BYDAutoManager.DEBUG : boolean = false
+field: android.hardware.BYDAutoManager.TAG : String = BYDAutoManager
+field: android.hardware.BYDAutoManager.UNKNOWN_ERROR : int = -2147483648
+field: android.hardware.BYDAutoManager.mForbidCall : boolean = false
+field: android.hardware.BYDAutoManager.mInstance : BYDAutoManager = android.hardware.BYDAutoManager
+  patchCandidate: android.hardware.BYDAutoManager.mContext old=com.hubery.byd.auto.DiagnosticApplication
+field: android.hardware.BYDAutoManager.BYDAUTO_COMMAND_RESULT_BUSY : int = -2147482647
+field: android.hardware.BYDAutoManager.BYDAUTO_COMMAND_RESULT_FAILED : int = -2147482648
+field: android.hardware.BYDAutoManager.BYDAUTO_COMMAND_RESULT_INVALID_VALUE : int = -2147482645
+field: android.hardware.BYDAutoManager.BYDAUTO_COMMAND_RESULT_PERMISSION_DENY : int = -2147482644
+field: android.hardware.BYDAutoManager.BYDAUTO_COMMAND_RESULT_SUCCESS : int = 0
+field: android.hardware.BYDAutoManager.BYDAUTO_COMMAND_RESULT_TIMEOUT : int = -2147482646
+field: android.hardware.BYDAutoManager.DEBUG : boolean = false
+field: android.hardware.BYDAutoManager.TAG : String = BYDAutoManager
+field: android.hardware.BYDAutoManager.UNKNOWN_ERROR : int = -2147483648
+field: android.hardware.BYDAutoManager.mForbidCall : boolean = false
+field: android.hardware.BYDAutoManager.mInstance : BYDAutoManager = android.hardware.BYDAutoManager
+  patchCandidate: android.hardware.BYDAutoManager.mContext old=com.hubery.byd.auto.DiagnosticApplication
+field: android.hardware.BYDAutoManager.BYDAUTO_COMMAND_RESULT_BUSY : int = -2147482647
+field: android.hardware.BYDAutoManager.BYDAUTO_COMMAND_RESULT_FAILED : int = -2147482648
+field: android.hardware.BYDAutoManager.BYDAUTO_COMMAND_RESULT_INVALID_VALUE : int = -2147482645
+field: android.hardware.BYDAutoManager.BYDAUTO_COMMAND_RESULT_PERMISSION_DENY : int = -2147482644
+field: android.hardware.BYDAutoManager.BYDAUTO_COMMAND_RESULT_SUCCESS : int = 0
+field: android.hardware.BYDAutoManager.BYDAUTO_COMMAND_RESULT_TIMEOUT : int = -2147482646
+field: android.hardware.BYDAutoManager.DEBUG : boolean = false
+field: android.hardware.BYDAutoManager.TAG : String = BYDAutoManager
+field: android.hardware.BYDAutoManager.UNKNOWN_ERROR : int = -2147483648
+field: android.hardware.BYDAutoManager.mForbidCall : boolean = false
+field: android.hardware.BYDAutoManager.mInstance : BYDAutoManager = android.hardware.BYDAutoManager
+field: android.hardware.BYDAutoManager.mOnBYDAutoListeners : ArrayList = java.util.ArrayList
+field: android.hardware.BYDAutoManager.mOnBYDAutoListeners : ArrayList = java.util.ArrayList
+field: android.hardware.BYDAutoManager.mOnBYDAutoListeners : ArrayList = java.util.ArrayList
+field: android.hardware.bydauto.BYDAutoDeviceManager.DEBUG : boolean = false
+field: android.hardware.bydauto.BYDAutoDeviceManager.LOCK_OBJ : Object = java.lang.Object
+field: android.hardware.bydauto.BYDAutoDeviceManager.TAG : String = BYDAutoDeviceManager
+field: android.hardware.bydauto.BYDAutoDeviceManager.mInstance : BYDAutoDeviceManager = android.hardware.bydauto.BYDAutoDeviceManager$BYDAutoDeviceManagerImpl
+field: android.hardware.bydauto.BYDAutoDeviceManager.DEBUG : boolean = false
+field: android.hardware.bydauto.BYDAutoDeviceManager.LOCK_OBJ : Object = java.lang.Object
+field: android.hardware.bydauto.BYDAutoDeviceManager.TAG : String = BYDAutoDeviceManager
+field: android.hardware.bydauto.BYDAutoDeviceManager.mInstance : BYDAutoDeviceManager = android.hardware.bydauto.BYDAutoDeviceManager$BYDAutoDeviceManagerImpl
+field: android.hardware.bydauto.BYDAutoDeviceManager.DEBUG : boolean = false
+field: android.hardware.bydauto.BYDAutoDeviceManager.LOCK_OBJ : Object = java.lang.Object
+field: android.hardware.bydauto.BYDAutoDeviceManager.TAG : String = BYDAutoDeviceManager
+field: android.hardware.bydauto.BYDAutoDeviceManager.mInstance : BYDAutoDeviceManager = android.hardware.bydauto.BYDAutoDeviceManager$BYDAutoDeviceManagerImpl
+-- 尝试替换 2 个 Context 字段为 FakeContext 并重试 getter --
+  retry android.hardware.bydauto.ac.BYDAutoAcDevice.getAcStartState -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  -- stack trace root=java.lang.SecurityException --
+    at android.hardware.BYDAutoManager.getInt(BYDAutoManager.java:152)
+    at android.hardware.bydauto.BYDAutoDeviceManager.getInt(BYDAutoDeviceManager.java:136)
+    at android.hardware.bydauto.AbsBYDAutoDevice.get(AbsBYDAutoDevice.java:290)
+    at android.hardware.bydauto.ac.BYDAutoAcDevice.getAcStartState(BYDAutoAcDevice.java:798)
+    at java.lang.reflect.Method.invoke(Native Method)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendManagerDiagnostics(BydSdkProbe.kt:792)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendClasses(BydSdkProbe.kt:587)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.run(BydSdkProbe.kt:190)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.runAsync$lambda$1(BydSdkProbe.kt:205)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.$r8$lambda$CLpzj7Tr7F3yAKCUdUtIDxo8R4k(Unknown Source:0)
+    at com.hubery.byd.auto.sdk.BydSdkProbe$$ExternalSyntheticLambda1.run(Unknown Source:4)
+    at java.lang.Thread.run(Thread.java:919)
+  retry android.hardware.bydauto.energy.BYDAutoEnergyDevice.getEnergyMode -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  -- stack trace root=java.lang.SecurityException --
+    at android.hardware.BYDAutoManager.getInt(BYDAutoManager.java:152)
+    at android.hardware.bydauto.BYDAutoDeviceManager.getInt(BYDAutoDeviceManager.java:136)
+    at android.hardware.bydauto.AbsBYDAutoDevice.get(AbsBYDAutoDevice.java:290)
+    at android.hardware.bydauto.energy.BYDAutoEnergyDevice.getEnergyMode(BYDAutoEnergyDevice.java:423)
+    at java.lang.reflect.Method.invoke(Native Method)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendManagerDiagnostics(BydSdkProbe.kt:792)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendClasses(BydSdkProbe.kt:587)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.run(BydSdkProbe.kt:190)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.runAsync$lambda$1(BydSdkProbe.kt:205)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.$r8$lambda$CLpzj7Tr7F3yAKCUdUtIDxo8R4k(Unknown Source:0)
+    at com.hubery.byd.auto.sdk.BydSdkProbe$$ExternalSyntheticLambda1.run(Unknown Source:4)
+    at java.lang.Thread.run(Thread.java:919)
+  retry android.hardware.bydauto.statistic.BYDAutoStatisticDevice.getTotalMileageValue -> ERROR java.lang.reflect.InvocationTargetException <- java.lang.SecurityException: [getInt] permission deny!
+  -- stack trace root=java.lang.SecurityException --
+    at android.hardware.BYDAutoManager.getInt(BYDAutoManager.java:152)
+    at android.hardware.bydauto.BYDAutoDeviceManager.getInt(BYDAutoDeviceManager.java:136)
+    at android.hardware.bydauto.AbsBYDAutoDevice.get(AbsBYDAutoDevice.java:290)
+    at android.hardware.bydauto.statistic.BYDAutoStatisticDevice.getTotalMileageValue(BYDAutoStatisticDevice.java:377)
+    at java.lang.reflect.Method.invoke(Native Method)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendManagerDiagnostics(BydSdkProbe.kt:792)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.appendClasses(BydSdkProbe.kt:587)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.run(BydSdkProbe.kt:190)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.runAsync$lambda$1(BydSdkProbe.kt:205)
+    at com.hubery.byd.auto.sdk.BydSdkProbe.$r8$lambda$CLpzj7Tr7F3yAKCUdUtIDxo8R4k(Unknown Source:0)
+    at com.hubery.byd.auto.sdk.BydSdkProbe$$ExternalSyntheticLambda1.run(Unknown Source:4)
+    at java.lang.Thread.run(Thread.java:919)
+-- 管理类诊断期间 FakeContext 调用轨迹 --
+  (未调用 FakeContext 的权限/Context 覆盖方法)
+
+---- SDK 类所在文件尝试复制（离线反编译用） ----
+android.hardware.bydauto.AbsBYDAutoDevice.codeSource=null
+android.hardware.bydauto.energy.BYDAutoEnergyDevice.codeSource=null
+android.hardware.bydauto.statistic.BYDAutoStatisticDevice.codeSource=null
+systemFramework: /system/framework/boot-framework.vdex size=34699
+systemFramework: /system/framework/framework-res.apk size=56424064
+systemFramework: /system/framework/framework.jar size=29229046
+sdkJar.try path=/system/framework/framework.jar exists=true readable=true size=29229046
+  copy=EXISTS path=/storage/emulated/0/Download/HuberyBYDAuto/framework.jar size=29229046
+sdkJar.try path=/system/framework/bydauto.jar exists=false readable=false size=-1
+sdkJar.try path=/system/framework/bydservice.jar exists=false readable=false size=-1
+sdkJar.try path=/system/framework/bydservice-framework.jar exists=false readable=false size=-1
+sdkJar.try path=/system/framework/arm64/boot-framework.vdex exists=true readable=true size=34699
+  copy=EXISTS path=/storage/emulated/0/Download/HuberyBYDAuto/boot-framework.vdex size=34699
+sdkJar.try path=/system/framework/oat/arm64/framework.odex exists=false readable=false size=-1
+
+---- 系统应用 APK 复制（评估无 root 代理） ----
+bydPackages(80)=com.byd.CanDataCollect,com.byd.WifiHotspotConnect,com.byd.accountservice,com.byd.acquisitioncontrol,com.byd.airconditioning,com.byd.appserver,com.byd.appstartmanagement,com.byd.appstore,com.byd.authservice,com.byd.auto.permission,com.byd.auto_camera,com.byd.auto_emanual,com.byd.auto_photo,com.byd.autovoice,com.byd.autovoice.aispeech,com.byd.avc,com.byd.bluetoothcall,com.byd.bluetoothprovider,com.byd.btlogtool,com.byd.btsetting,com.byd.bydbootguide,com.byd.bydcamera,com.byd.byddatachecktool,com.byd.byddevelopmenttools,com.byd.bydlogtool,com.byd.camera.remotectrl,com.byd.cameramanager,com.byd.candatacollectextract,com.byd.car.server,com.byd.carsettings,com.byd.carsettings.plugins,com.byd.cdr,com.byd.cdrservice,com.byd.clientconfigurationservice,com.byd.clientstatuscollectionservice,com.byd.condi,com.byd.cpdwarn,com.byd.customkey,com.byd.customserver,com.byd.desservice,com.byd.dienjoycarservice,com.byd.ditrainer,com.byd.etc,com.byd.filemanager,com.byd.gpsinfo,com.byd.hicar,com.byd.higpsdata,com.byd.kuwowidget,com.byd.logswitch,com.byd.materialinfo,com.byd.mediacenter,com.byd.mediapreview,com.byd.mediatesttool,com.byd.minikaraoke,com.byd.multipletheme,com.byd.musicwidget,com.byd.negativescreen,com.byd.otaupdate,com.byd.otgupdate,com.byd.productlineota,com.byd.providers.appops,com.byd.providers.carsettings,com.byd.providers.carstatus,com.byd.pushservice,com.byd.rapidmode,com.byd.screensaver,com.byd.silentinstaller,com.byd.smarttravel,com.byd.suggest,com.byd.svtest,com.byd.systemsettings,com.byd.trafficmonitor,com.byd.updated,com.byd.upgradeserver,com.byd.wallpaperhome,com.byd.weatherdata,com.byd.widget.mediacenter,com.byd.wirelesstools,com.byd.xcall,com.hubery.byd.auto
+com.byd.autovoice sourceDir=/system/app/BydAutoVoice/BydAutoVoice.apk
+  com.byd.autovoice copy=SKIPPED size=671045440
+com.byd.airconditioning sourceDir=/system/priv-app/AirConditioning/AirConditioning.apk
+  com.byd.airconditioning copy=OK path=/storage/emulated/0/Download/HuberyBYDAuto/apks/AirConditioning.apk size=20042034
+com.byd.avc sourceDir=/system/app/AutoVideo/AutoVideo.apk
+  com.byd.avc copy=SKIPPED size=365379890
+com.byd.auto.permission sourceDir=/system/framework/AutoPermission/AutoPermission.apk
+  com.byd.auto.permission copy=OK path=/storage/emulated/0/Download/HuberyBYDAuto/apks/BydAutoPermission.apk size=167182
 
 ==== 探针结束（只读，未发送任何控制指令）====

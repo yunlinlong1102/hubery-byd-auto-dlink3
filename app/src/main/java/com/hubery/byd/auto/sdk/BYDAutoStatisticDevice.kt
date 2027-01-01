@@ -72,7 +72,8 @@ class BYDAutoStatisticDevice(context: Context) {
     companion object {
         private const val TAG = "BYDAutoStatisticDevice"
         private const val CLASS_NAME = "bydservice.android.hardware.bydauto.statistic.BYDAutoStatisticDevice"
-        const val MAX_MILEAGE = 999999
+        // DiLink3 固件常量：STATISTIC_TOTAL_MILEAGE_MAX=9999999，MILE_TOTAL_MAX=99999999。
+        const val MAX_MILEAGE = 9_999_999
 
         fun isValidMileage(value: Int): Boolean = value in 0..MAX_MILEAGE
     }

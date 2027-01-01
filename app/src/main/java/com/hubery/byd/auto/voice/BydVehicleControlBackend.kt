@@ -29,6 +29,9 @@ import com.hubery.byd.auto.sdk.BydPlatformCompat
 import com.hubery.byd.auto.service.BYDCoreService
 import com.hubery.byd.auto.service.NavBarAccessibilityService
 import com.hubery.byd.auto.util.FileLogger
+import com.hubery.byd.auto.vehicle.BydShellAcBridge
+import com.hubery.byd.auto.vehicle.BydShellQueryBridge
+import com.hubery.byd.auto.vehicle.BydShellVehicleBridge
 
 class BydVehicleControlBackend(context: Context) : VehicleControlBackend {
 
@@ -36,6 +39,9 @@ class BydVehicleControlBackend(context: Context) : VehicleControlBackend {
     private val mainHandler = Handler(Looper.getMainLooper())
 
     override fun controlWindow(target: WindowTarget, action: WindowAction): VehicleOpResult {
+        if (BydPlatformCompat.isDiLink3()) {
+            return BydShellVehicleBridge.controlWindow(appContext, target, action)
+        }
         val device = BYDCoreService.bodyworkDevice ?: BYDAutoBodyworkDevice(appContext)
         if (!device.isAvailable) {
             return VehicleOpResult(false, "当前设备未检测到比亚迪车身控制接口")
@@ -74,6 +80,9 @@ class BydVehicleControlBackend(context: Context) : VehicleControlBackend {
     }
 
     override fun controlSunroof(part: SunroofPart, action: SunroofAction): VehicleOpResult {
+        if (BydPlatformCompat.isDiLink3()) {
+            return BydShellVehicleBridge.controlSunroof(appContext, part, action)
+        }
         val device = BYDCoreService.bodyworkDevice ?: BYDAutoBodyworkDevice(appContext)
         if (!device.isAvailable) {
             return VehicleOpResult(false, "当前设备未检测到比亚迪车身控制接口")
@@ -113,6 +122,10 @@ class BydVehicleControlBackend(context: Context) : VehicleControlBackend {
     override fun controlAc(request: AcControlRequest): VehicleOpResult {
         if (!request.hasAnyField()) {
             return VehicleOpResult(false, "未指定有效的空调控制参数")
+        }
+        // DiLink3 普通 App 无 BYD 签名权限，改用本机 ADB shell helper（uid 2000）+ native autoservice
+        if (BydPlatformCompat.isDiLink3()) {
+            return BydShellAcBridge.controlAc(appContext, request)
         }
         val ac = BYDCoreService.acDevice ?: BYDAutoAcDevice(appContext)
         if (!ac.isAvailable) {
@@ -357,6 +370,9 @@ class BydVehicleControlBackend(context: Context) : VehicleControlBackend {
         level: Int?,
         massageMode: MassageMode?
     ): VehicleOpResult {
+        if (BydPlatformCompat.isDiLink3()) {
+            return BydShellVehicleBridge.controlSeat(appContext, seat, feature, level, massageMode)
+        }
         val setting = BYDCoreService.settingDevice ?: BYDAutoSettingDevice(appContext)
         if (!setting.isAvailable) {
             return VehicleOpResult(false, "当前设备未检测到比亚迪座椅控制接口")
@@ -578,6 +594,9 @@ class BydVehicleControlBackend(context: Context) : VehicleControlBackend {
     }
 
     override fun controlVehicleFeature(request: VehicleFeatureRequest): VehicleOpResult {
+        if (BydPlatformCompat.isDiLink3()) {
+            return BydShellVehicleBridge.controlVehicleFeature(appContext, request)
+        }
         if (!request.hasAnyField()) {
             return VehicleOpResult(false, "请至少指定一个车辆扩展功能参数")
         }
@@ -807,6 +826,24 @@ class BydVehicleControlBackend(context: Context) : VehicleControlBackend {
         )
     }
 
+    override fun readCarState(what: String): VehicleOpResult {
+        val key = what.trim().lowercase()
+        if (key == "media_volume" || key == "volume") {
+            return BydShellQueryBridge.readState(appContext, key)
+        }
+        if (!BydPlatformCompat.isDiLink3()) {
+            return VehicleOpResult(false, "该读取命令当前仅支持 DiLink3 的 ADB helper")
+        }
+        return BydShellQueryBridge.readState(appContext, key)
+    }
+
+    override fun controlVehicleCommand(commandId: String, value: Int): VehicleOpResult {
+        if (!BydPlatformCompat.isDiLink3()) {
+            return VehicleOpResult(false, "该通用车控命令当前仅支持 DiLink3")
+        }
+        return BydShellVehicleBridge.controlGeneric(appContext, commandId, value)
+    }
+
     override fun controlMedia(
         action: MediaAction,
         volumePercent: Int?,
@@ -915,6 +952,11 @@ class BydVehicleControlBackend(context: Context) : VehicleControlBackend {
     }
 
     override fun queryVehicleStatus(scope: StatusScope): VehicleOpResult {
+        if (BydPlatformCompat.isDiLink3() &&
+            (scope == StatusScope.TYRE || scope == StatusScope.PM25 || scope == StatusScope.ALL)
+        ) {
+            return BydShellQueryBridge.queryStatus(appContext, scope)
+        }
         val state = VehicleStateManager.getInstance()
         val ac = BYDCoreService.acDevice
         val body = BYDCoreService.bodyworkDevice

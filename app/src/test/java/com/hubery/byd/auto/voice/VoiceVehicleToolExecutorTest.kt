@@ -69,6 +69,10 @@ class VoiceVehicleToolExecutorTest {
             return opResult
         }
 
+        override fun controlVehicleCommand(commandId: String, value: Int): VehicleOpResult = opResult
+
+        override fun readCarState(what: String): VehicleOpResult = opResult
+
         override fun navigatePreset(destination: NavPreset): VehicleOpResult {
             lastNav = destination
             return opResult

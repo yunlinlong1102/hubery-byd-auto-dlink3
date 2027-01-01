@@ -347,6 +347,11 @@ public class LocalAdbClient {
         return exec(str, 0);
     }
 
+    /** 调用方已确认在后台线程时使用，允许超过 exec() 默认的 5 秒上限。 */
+    public String execWithTimeout(String str, int timeoutMs) {
+        return _execAdbCmd(str, timeoutMs);
+    }
+
     public String exec(final String str, final int i10) {
         final int finalTimeout = (i10 > 5000 || i10 == 0) ? 5000 : i10;
         if (Looper.myLooper() != Looper.getMainLooper()) {
